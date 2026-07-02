@@ -55,15 +55,12 @@ img,svg{display:block}
 .btn-outline:hover{border-color:var(--blue-500);color:var(--blue-300);background:var(--blue-glow)}
 .btn-ghost{background:transparent;color:var(--gray-300);padding:9px 16px}
 .btn-ghost:hover{color:var(--white);background:var(--bg-hover)}
-.btn-danger{background:transparent;color:#f87171;border-color:rgba(239,68,68,0.4)}
-.btn-danger:hover{background:rgba(239,68,68,0.12);border-color:#ef4444;color:#fca5a5}
 .btn-lg{padding:14px 28px;font-size:15px}
 .btn-sm{padding:7px 13px;font-size:12.5px}
 .btn-block{width:100%}
 .btn:disabled{opacity:0.45;cursor:not-allowed}
 .btn:disabled:hover{letter-spacing:0.01em}
 .btn .ic{width:16px;height:16px;flex-shrink:0}
-.btn .ic-lg{width:18px;height:18px}
 
 /* ---- Forms ---- */
 .form-group{margin-bottom:18px}
@@ -110,10 +107,10 @@ img,svg{display:block}
 .splash-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue-600),var(--blue-400));animation:progressFill 1.4s var(--ease-expo) 2.4s forwards}
 .splash-leave-active{transition:opacity 0.6s var(--ease-expo),transform 0.6s var(--ease-expo)}
 .splash-leave-to{opacity:0;transform:scale(1.03)}
-.page-enter-active{transition:opacity 0.5s var(--ease-expo),transform 0.5s var(--ease-expo)}
+.page-enter-active{transition:opacity 0.4s var(--ease-expo),transform 0.4s var(--ease-expo)}
 .page-enter-from{opacity:0;transform:translateY(20px)}
-.page-leave-active{transition:opacity 0.3s var(--ease-expo),transform 0.3s var(--ease-expo)}
-.page-leave-to{opacity:0;transform:translateY(-8px)}
+.page-leave-active{transition:opacity 0.3s var(--ease-expo)}
+.page-leave-to{opacity:0}
 
 /* ---- Public navbar ---- */
 .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;display:flex;align-items:center;background:rgba(6,13,26,0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:background 0.4s var(--ease-expo),border-color 0.4s var(--ease-expo)}
@@ -276,12 +273,17 @@ img,svg{display:block}
 .collapse-toggle:hover{background:var(--blue-600);border-color:var(--blue-600);color:var(--white)}
 .collapse-toggle svg{width:12px;height:12px;transition:transform 0.3s var(--ease-expo)}
 .sidebar.collapsed .collapse-toggle svg{transform:rotate(180deg)}
+.mobile-overlay{position:fixed;inset:0;background:rgba(3,8,16,0.6);z-index:150;opacity:0;pointer-events:none;transition:opacity 0.3s var(--ease-expo)}
+.mobile-overlay.show{opacity:1;pointer-events:auto}
 
 .main-area{flex:1;margin-left:var(--sidebar-w);display:flex;flex-direction:column;min-height:100vh;transition:margin-left 0.3s var(--ease-expo)}
 .main-area.expanded{margin-left:var(--sidebar-w-collapsed)}
 .app-header{height:var(--header-h);background:var(--bg-primary);border-bottom:1px solid var(--gray-700);display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:150;backdrop-filter:blur(12px)}
+.hamburger{display:none;width:36px;height:36px;border-radius:6px;align-items:center;justify-content:center;color:var(--gray-300);cursor:pointer;transition:all 0.25s var(--ease-expo);flex-shrink:0}
+.hamburger:hover{background:var(--bg-hover);color:var(--white)}
+.hamburger svg{width:20px;height:20px}
 .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0;flex-shrink:0}
-.breadcrumb-item{color:var(--gray-400);transition:color 0.2s var(--ease-expo);cursor:pointer;white-space:nowrap}
+.breadcrumb-item{color:var(--gray-400);transition:color 0.2s var(--ease-expo);cursor:pointer;white-space:nowrap;text-transform:capitalize}
 .breadcrumb-item:hover{color:var(--blue-300)}
 .breadcrumb-item.current{color:var(--gray-200);font-weight:600;cursor:default}
 .breadcrumb-sep{color:var(--gray-700);font-size:11px}
@@ -312,9 +314,10 @@ img,svg{display:block}
 .panel-title .count-badge{font-family:var(--font-mono);font-size:11px;background:var(--blue-glow);color:var(--blue-300);border:1px solid rgba(59,130,246,0.3);padding:2px 8px;border-radius:10px;font-weight:500}
 .panel-sub{font-family:var(--font-mono);font-size:11px;color:var(--gray-500);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px}
 
-/* ---- KPI cards ---- */
+/* ---- KPI cards with staggered animation ---- */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
 .kpi-card{background:var(--bg-surface);border:1px solid var(--gray-700);border-top:2px solid var(--blue-500);border-radius:8px;padding:20px;opacity:0;animation:fadeInUp 0.6s var(--ease-expo) forwards}
+.kpi-card:nth-child(1){animation-delay:0.05s}.kpi-card:nth-child(2){animation-delay:0.15s}.kpi-card:nth-child(3){animation-delay:0.25s}.kpi-card:nth-child(4){animation-delay:0.35s}
 .kpi-card.green{border-top-color:var(--status-active)}
 .kpi-card.amber{border-top-color:var(--status-repair)}
 .kpi-card.blue{border-top-color:var(--blue-400)}
@@ -366,10 +369,11 @@ img,svg{display:block}
 /* ---- Tables ---- */
 .table-wrap{background:var(--bg-surface);border:1px solid var(--gray-700);border-radius:8px;overflow:hidden}
 .table-scroll{overflow-x:auto}
-table.data-table{width:100%;border-collapse:collapse;font-size:13px}
-.data-table thead th{background:var(--bg-elevated);font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray-400);font-weight:500;padding:12px 14px;text-align:left;border-bottom:1px solid var(--gray-700);white-space:nowrap}
+table.data-table{width:100%;border-collapse:collapse;font-size:13px;min-width:900px}
+.data-table thead th{background:var(--bg-elevated);font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray-400);font-weight:500;padding:12px 14px;text-align:left;border-bottom:1px solid var(--gray-700);white-space:nowrap;position:sticky;top:0}
 .data-table tbody td{padding:12px 14px;border-bottom:1px solid var(--gray-700);color:var(--gray-200);vertical-align:middle}
-.data-table tbody tr{transition:background 0.2s var(--ease-expo)}
+.data-table tbody tr{transition:background 0.2s var(--ease-expo);opacity:0;animation:fadeInUp 0.35s var(--ease-expo) forwards}
+.data-table tbody tr:nth-child(1){animation-delay:0.03s}.data-table tbody tr:nth-child(2){animation-delay:0.06s}.data-table tbody tr:nth-child(3){animation-delay:0.09s}.data-table tbody tr:nth-child(4){animation-delay:0.12s}.data-table tbody tr:nth-child(5){animation-delay:0.15s}.data-table tbody tr:nth-child(6){animation-delay:0.18s}.data-table tbody tr:nth-child(7){animation-delay:0.21s}.data-table tbody tr:nth-child(8){animation-delay:0.24s}.data-table tbody tr:nth-child(9){animation-delay:0.27s}.data-table tbody tr:nth-child(10){animation-delay:0.3s}
 .data-table tbody tr:hover{background:var(--bg-hover)}
 .data-table tbody tr:last-child td{border-bottom:none}
 .data-table .ck{width:36px;text-align:center}
@@ -402,8 +406,9 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 .filter-group select:focus,.filter-group input:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-glow)}
 .filter-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
 .filter-tag{display:inline-flex;align-items:center;gap:6px;background:var(--blue-glow);border:1px solid rgba(59,130,246,0.3);color:var(--blue-300);font-size:11px;font-family:var(--font-mono);padding:4px 10px;border-radius:12px;letter-spacing:0.04em}
-.filter-tag .x{cursor:pointer;opacity:0.7;transition:opacity 0.2s}
+.filter-tag .x{cursor:pointer;opacity:0.7;transition:opacity 0.2s;display:flex;align-items:center}
 .filter-tag .x:hover{opacity:1}
+.filter-tag .x svg{width:10px;height:10px}
 
 /* ---- View toggle ---- */
 .view-toggle{display:flex;background:var(--bg-deep);border:1px solid var(--gray-700);border-radius:6px;padding:3px}
@@ -413,13 +418,14 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 
 /* ---- Equipos grid view ---- */
 .eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.eq-card{background:var(--bg-surface);border:1px solid var(--gray-700);border-left:3px solid var(--gray-700);border-radius:8px;padding:16px;cursor:pointer;transition:all 0.3s var(--ease-expo)}
+.eq-card{background:var(--bg-surface);border:1px solid var(--gray-700);border-left:3px solid var(--gray-700);border-radius:8px;padding:16px;cursor:pointer;transition:all 0.3s var(--ease-expo);opacity:0;animation:fadeInUp 0.4s var(--ease-expo) forwards}
+.eq-card:nth-child(1){animation-delay:0.03s}.eq-card:nth-child(2){animation-delay:0.06s}.eq-card:nth-child(3){animation-delay:0.09s}.eq-card:nth-child(4){animation-delay:0.12s}.eq-card:nth-child(5){animation-delay:0.15s}.eq-card:nth-child(6){animation-delay:0.18s}.eq-card:nth-child(7){animation-delay:0.21s}.eq-card:nth-child(8){animation-delay:0.24s}.eq-card:nth-child(9){animation-delay:0.27s}.eq-card:nth-child(10){animation-delay:0.3s}
 .eq-card:hover{transform:translateY(-2px);border-color:var(--gray-600);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
-.eq-card.st-active{border-left-color:var(--status-active)}
-.eq-card.st-repair{border-left-color:var(--status-repair)}
-.eq-card.st-retired{border-left-color:var(--status-retired)}
-.eq-card.st-storage{border-left-color:var(--status-storage)}
-.eq-card.st-loan{border-left-color:var(--status-loan)}
+.eq-card.st-activo{border-left-color:var(--status-active)}
+.eq-card.st-reparacion{border-left-color:var(--status-repair)}
+.eq-card.st-baja{border-left-color:var(--status-retired)}
+.eq-card.st-almacen{border-left-color:var(--status-storage)}
+.eq-card.st-prestamo{border-left-color:var(--status-loan)}
 .eq-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
 .eq-card-type{display:flex;align-items:center;gap:8px;color:var(--blue-400)}
 .eq-card-type svg{width:18px;height:18px}
@@ -438,12 +444,10 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 .detail-title{font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--white);letter-spacing:-0.01em;line-height:1.1}
 .detail-sub{font-family:var(--font-mono);font-size:13px;color:var(--gray-400);margin-top:6px;letter-spacing:0.06em}
 .detail-actions{display:flex;gap:10px;flex-wrap:wrap}
-
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--gray-700);margin-bottom:24px;overflow-x:auto}
 .tab{padding:12px 18px;font-size:13px;color:var(--gray-400);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.25s var(--ease-expo);white-space:nowrap;font-weight:500}
 .tab:hover{color:var(--gray-200)}
 .tab.active{color:var(--blue-400);border-bottom-color:var(--blue-500)}
-
 .data-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px}
 .data-field{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px solid var(--gray-800)}
 .data-field .dl{font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-500)}
@@ -480,7 +484,7 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 .alert-sub{font-size:12px;color:var(--gray-400)}
 .alert-sub .sn-tag{margin-left:4px}
 
-/* ---- Activity timeline (dashboard) ---- */
+/* ---- Activity timeline ---- */
 .activity-item{position:relative;padding:0 0 20px 24px}
 .activity-item:last-child{padding-bottom:0}
 .activity-item::before{content:"";position:absolute;left:5px;top:4px;bottom:-4px;width:1px;background:var(--gray-700)}
@@ -489,13 +493,14 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 .activity-text{font-size:13px;color:var(--gray-300)}
 .activity-time{font-family:var(--font-mono);font-size:11px;color:var(--gray-500);margin-top:3px;letter-spacing:0.04em}
 
-/* ---- Tabs card (mantenimientos) ---- */
-.mt-card{background:var(--bg-surface);border:1px solid var(--gray-700);border-left:3px solid var(--gray-700);border-radius:8px;padding:18px;margin-bottom:12px;transition:all 0.3s var(--ease-expo)}
+/* ---- Mantenimientos cards ---- */
+.mt-card{background:var(--bg-surface);border:1px solid var(--gray-700);border-left:3px solid var(--gray-700);border-radius:8px;padding:18px;margin-bottom:12px;transition:all 0.3s var(--ease-expo);opacity:0;animation:fadeInUp 0.4s var(--ease-expo) forwards}
+.mt-card:nth-child(1){animation-delay:0.05s}.mt-card:nth-child(2){animation-delay:0.12s}.mt-card:nth-child(3){animation-delay:0.19s}.mt-card:nth-child(4){animation-delay:0.26s}.mt-card:nth-child(5){animation-delay:0.33s}
 .mt-card:hover{border-color:var(--gray-600);box-shadow:0 6px 20px rgba(0,0,0,0.25)}
-.mt-card.st-pending{border-left-color:var(--status-repair)}
-.mt-card.st-progress{border-left-color:var(--blue-400)}
-.mt-card.st-done{border-left-color:var(--status-active)}
-.mt-card.st-cancel{border-left-color:var(--status-retired)}
+.mt-card.st-Pendiente{border-left-color:var(--status-repair)}
+.mt-card.st-En{border-left-color:var(--blue-400)}
+.mt-card.st-Completado{border-left-color:var(--status-active)}
+.mt-card.st-Cancelado{border-left-color:var(--status-retired)}
 .mt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .mt-title{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--white)}
 .mt-eq{font-size:12px;color:var(--gray-400);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -507,7 +512,8 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 
 /* ---- Reportes ---- */
 .report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.report-card{background:var(--bg-surface);border:1px solid var(--gray-700);border-radius:8px;padding:24px;transition:all 0.3s var(--ease-expo);display:flex;flex-direction:column}
+.report-card{background:var(--bg-surface);border:1px solid var(--gray-700);border-radius:8px;padding:24px;transition:all 0.3s var(--ease-expo);display:flex;flex-direction:column;opacity:0;animation:fadeInUp 0.5s var(--ease-expo) forwards}
+.report-card:nth-child(1){animation-delay:0.1s}.report-card:nth-child(2){animation-delay:0.2s}.report-card:nth-child(3){animation-delay:0.3s}
 .report-card:hover{border-color:var(--blue-500);transform:translateY(-3px);box-shadow:0 10px 30px rgba(59,130,246,0.12)}
 .report-icon{width:48px;height:48px;border-radius:8px;background:var(--blue-glow);border:1px solid rgba(59,130,246,0.25);color:var(--blue-400);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .report-icon svg{width:24px;height:24px}
@@ -517,7 +523,7 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 
 /* ---- Modal ---- */
 .modal-overlay{position:fixed;inset:0;background:rgba(3,8,16,0.75);backdrop-filter:blur(6px);z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.25s var(--ease-expo)}
-.modal-box{background:var(--bg-surface);border:1px solid var(--gray-700);border-radius:10px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,0.6);animation:modalIn 0.35s var(--ease-back)}
+.modal-box{background:var(--bg-surface);border:1px solid var(--gray-700);border-radius:10px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,0.6);animation:scaleIn 0.35s var(--ease-back)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--gray-700)}
 .modal-head h3{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--white)}
 .modal-close{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--gray-400);cursor:pointer;transition:all 0.2s var(--ease-expo)}
@@ -527,7 +533,7 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 
 /* ---- Search modal ---- */
 .search-modal{position:fixed;inset:0;background:rgba(3,8,16,0.8);backdrop-filter:blur(8px);z-index:5000;display:flex;align-items:flex-start;justify-content:center;padding-top:12vh;padding-left:20px;padding-right:20px;animation:fadeIn 0.2s var(--ease-expo)}
-.search-box{width:100%;max-width:580px;background:var(--bg-surface);border:1px solid var(--gray-700);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,0.6);overflow:hidden;animation:modalIn 0.3s var(--ease-back)}
+.search-box{width:100%;max-width:580px;background:var(--bg-surface);border:1px solid var(--gray-700);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,0.6);overflow:hidden;animation:scaleIn 0.3s var(--ease-back)}
 .search-input-wrap{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--gray-700)}
 .search-input-wrap svg{width:20px;height:20px;color:var(--gray-500);flex-shrink:0}
 .search-input-wrap input{flex:1;background:transparent;border:none;color:var(--gray-100);font-size:16px;outline:none}
@@ -545,7 +551,7 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 
 /* ---- Toast ---- */
 .toast-stack{position:fixed;bottom:20px;right:20px;z-index:6000;display:flex;flex-direction:column;gap:10px;max-width:360px}
-.toast{background:var(--bg-elevated);border:1px solid var(--gray-700);border-left:3px solid var(--blue-500);border-radius:8px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,0.4);position:relative;overflow:hidden;animation:toastIn 0.35s var(--ease-back)}
+.toast{background:var(--bg-elevated);border:1px solid var(--gray-700);border-left:3px solid var(--blue-500);border-radius:8px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,0.4);position:relative;overflow:hidden;animation:slideInRight 0.35s var(--ease-back)}
 .toast.success{border-left-color:var(--status-active)}
 .toast.error{border-left-color:var(--status-retired)}
 .toast.info{border-left-color:var(--blue-500)}
@@ -566,7 +572,29 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 .toast.error .toast-progress{background:var(--status-retired)}
 .toast.warning .toast-progress{background:var(--status-repair)}
 .toast-leave-active{transition:all 0.3s var(--ease-expo)}
-.toast-leave-to{opacity:0;transform:translateX(40px)}
+.toast-leave-to{animation:slideOutRight 0.3s var(--ease-expo) forwards}
+
+/* ---- Skeleton loading ---- */
+.skeleton{background:var(--bg-elevated);border-radius:6px;animation:skeletonPulse 1.5s ease-in-out infinite}
+.sk-kpi{height:120px}
+.sk-panel{height:280px}
+.sk-line{height:14px;margin-bottom:10px}
+.sk-line.w70{width:70%}.sk-line.w50{width:50%}.sk-line.w90{width:90%}
+.sk-row{height:48px;margin-bottom:8px}
+.sk-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.sk-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.sk-grid-60-40{display:grid;grid-template-columns:60% 1fr;gap:16px;margin-bottom:24px}
+
+/* ---- Spinner ---- */
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:var(--white);border-radius:50%;animation:spin 0.7s linear infinite}
+.spinner.blue{border-color:rgba(59,130,246,0.3);border-top-color:var(--blue-400)}
+.btn-loading{display:inline-flex;gap:6px;align-items:center}
+
+/* ---- Empty state ---- */
+.empty-state{padding:48px 20px;text-align:center;color:var(--gray-500)}
+.empty-state svg{width:40px;height:40px;margin:0 auto 16px;color:var(--gray-700)}
+.empty-state .et{font-size:15px;color:var(--gray-300);margin-bottom:6px}
+.empty-state .es{font-size:13px;color:var(--gray-500)}
 
 /* ---- Drag & drop zone ---- */
 .dropzone{border:1.5px dashed var(--gray-700);border-radius:8px;padding:32px;text-align:center;transition:all 0.3s var(--ease-expo);cursor:pointer;background:var(--bg-deep)}
@@ -578,14 +606,8 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 /* ---- QR ---- */
 .qr-wrap{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px}
 .qr-svg{background:var(--white);padding:16px;border-radius:8px;border:1px solid var(--gray-700)}
-.qr-svg rect{fill:var(--bg-void)}
+.qr-svg rect.b{fill:var(--bg-void)}
 .qr-desc{text-align:center;font-size:13px;color:var(--gray-400);max-width:320px}
-
-/* ---- Empty state ---- */
-.empty-state{padding:48px 20px;text-align:center;color:var(--gray-500)}
-.empty-state svg{width:40px;height:40px;margin:0 auto 16px;color:var(--gray-700)}
-.empty-state .et{font-size:15px;color:var(--gray-300);margin-bottom:6px}
-.empty-state .es{font-size:13px;color:var(--gray-500)}
 
 /* ---- Keyframes ---- */
 @keyframes drawStroke{to{stroke-dashoffset:0}}
@@ -597,22 +619,31 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
 @keyframes progressFill{to{width:100%}}
 @keyframes scanline{to{top:100%}}
 @keyframes pulse{0%{opacity:1;box-shadow:0 0 0 0 rgba(59,130,246,0.6)}100%{opacity:0.6;box-shadow:0 0 0 9px rgba(59,130,246,0)}}
-@keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(34,197,94,0.6)}100%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOutRight{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(120%)}}
+@keyframes skeletonPulse{0%,100%{opacity:0.4}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
 @keyframes toastProgress{from{width:100%}to{width:0%}}
-@keyframes sync{to{transform:rotate(360deg)}}
 
 /* ---- Responsive ---- */
 @media (max-width:1024px){
   .auth{grid-template-columns:1fr}.auth-left{display:none}.auth-right{padding:4rem 2rem}.auth-back{left:2rem;top:1.5rem}
-  .sidebar{transform:translateX(-100%)}.sidebar.mobile-open{transform:translateX(0)}
-  .main-area{margin-left:0}.main-area.expanded{margin-left:0}
+  .sidebar{transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,0.5)}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .sidebar.collapsed{width:var(--sidebar-w)}
+  .sidebar.collapsed .sidebar-brand .brand-text,.sidebar.collapsed .nav-item .label,.sidebar.collapsed .user-meta,.sidebar.collapsed .connection-indicator .ci-label,.sidebar.collapsed .logout-btn .label{opacity:1;width:auto}
+  .sidebar.collapsed .nav-item{justify-content:flex-start;padding:10px 16px}
+  .sidebar.collapsed .logout-btn{justify-content:flex-start}
+  .sidebar.collapsed .collapse-toggle{display:none}
+  .main-area,.main-area.expanded{margin-left:0}
+  .hamburger{display:flex}
   .chart-grid,.chart-grid.half{grid-template-columns:1fr}
   .kpi-grid{grid-template-columns:1fr 1fr}
   .search-bar{display:none}
+  .collapse-toggle{display:none}
 }
 @media (max-width:768px){
   .hero{padding-top:calc(var(--nav-h) + 2rem)}.hero-grid{grid-template-columns:1fr;gap:2.5rem;padding:0 1.25rem}.hero-right{display:none}
@@ -627,6 +658,7 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px}
   .data-grid{grid-template-columns:1fr}
   .breadcrumb{display:none}
   .page-title{font-size:22px}
+  .app-header{padding:0 16px;gap:10px}
 }
 </style>
 </head>
@@ -655,11 +687,13 @@ const I = {
   printer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 18h12v3H6z"/><circle cx="17.5" cy="13" r="0.6" fill="currentColor"/></svg>',
   server:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><circle cx="7" cy="7.5" r="0.7" fill="currentColor"/><circle cx="7" cy="16.5" r="0.7" fill="currentColor"/></svg>',
   switch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 12h2M10 12h2M14 12h2M18 12h0"/></svg>',
+  router:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 18h.01M10 18h.01"/><path d="M15 10a4 4 0 0 0-4-4M12 14a6 6 0 0 1 6-6"/></svg>',
+  ups:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h4M8 15h4M14 11v8M14 11h2v4h-2z"/></svg>',
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
   chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
-  chevronDown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>',
   logout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
   download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>',
@@ -682,53 +716,59 @@ const I = {
   move:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>',
   archive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>',
 };
 const iconFor = (name) => I[name] || '';
 const typeIcon = (tipo) => {
-  const map = {Laptop:'laptop',Desktop:'desktop',Monitor:'monitor',Impresora:'printer',Servidor:'server',Switch:'switch',Router:'switch',UPS:'server',Teléfono:'monitor',Tablet:'laptop',Otro:'monitor'};
+  const map = {Laptop:'laptop',Desktop:'desktop',Monitor:'monitor',Impresora:'printer',Servidor:'server',Switch:'switch',Router:'router',UPS:'ups'};
   return I[map[tipo] || 'monitor'];
 };
 
 /* ============================================================
-   SEED DATABASE
+   SEED DATABASE — realistic data, SN-AAAA-TIPO-NNNN format
    ============================================================ */
 const DB = {
   equipos: [
-    {id:1,tipo:'Laptop',marca:'Dell',modelo:'Latitude 5540',sn:'SN-2024-LP-0847',codigoInterno:'INV-LP-001',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 3',sala:'Sistemas'},responsable:'María García',proveedor:'Dell Technologies',factura:'FAC-2024-0142',costo:18500,fechaAdquisicion:'2024-01-10',fechaGarantia:'2027-01-10',vidaUtil:5,especificaciones:{cpu:'Intel i7-1365U',ram:'16GB DDR5',ssd:'512GB NVMe',pantalla:'15.6" FHD'},notas:'Equipo principal del área de sistemas.'},
-    {id:2,tipo:'Laptop',marca:'Lenovo',modelo:'ThinkPad X1 Carbon',sn:'SN-2024-LP-0312',codigoInterno:'INV-LP-002',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Desarrollo'},responsable:'Carlos Pérez',proveedor:'Lenovo Argentina',factura:'FAC-2024-0089',costo:22300,fechaAdquisicion:'2024-02-05',fechaGarantia:'2027-02-05',vidaUtil:5,especificaciones:{cpu:'Intel i7-1365U',ram:'32GB DDR5',ssd:'1TB NVMe',pantalla:'14" WUXGA'},notas:''},
-    {id:3,tipo:'Laptop',marca:'HP',modelo:'EliteBook 840 G10',sn:'SN-2024-LP-0518',codigoInterno:'INV-LP-003',estado:'reparacion',ubicacion:{edificio:'Edificio B',piso:'Piso 1',sala:'Taller'},responsable:'Ana Torres',proveedor:'HP Inc.',factura:'FAC-2024-0231',costo:16800,fechaAdquisicion:'2024-01-22',fechaGarantia:'2026-01-22',vidaUtil:5,especificaciones:{cpu:'Intel i5-1335U',ram:'16GB DDR5',ssd:'512GB NVMe',pantalla:'14" FHD'},notas:'Teclado con teclas sueltas, en reparación.'},
-    {id:4,tipo:'Laptop',marca:'Apple',modelo:'MacBook Pro 14',sn:'SN-2024-LP-0901',codigoInterno:'INV-LP-004',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Desarrollo'},responsable:'Luis Ramírez',proveedor:'Apple Store',factura:'FAC-2024-0356',costo:38900,fechaAdquisicion:'2024-03-15',fechaGarantia:'2027-03-15',vidaUtil:5,especificaciones:{cpu:'Apple M3 Pro',ram:'18GB',ssd:'512GB SSD',pantalla:'14" Liquid Retina XDR'},notas:''},
-    {id:5,tipo:'Laptop',marca:'Acer',modelo:'TravelMate P2',sn:'SN-2024-LP-0233',codigoInterno:'INV-LP-005',estado:'almacen',ubicacion:{edificio:'Edificio B',piso:'Piso 1',sala:'Almacén'},responsable:'—',proveedor:'Acer LATAM',factura:'FAC-2023-0788',costo:9200,fechaAdquisicion:'2023-08-12',fechaGarantia:'2025-08-12',vidaUtil:5,especificaciones:{cpu:'Intel i3-1215U',ram:'8GB DDR4',ssd:'256GB NVMe',pantalla:'15.6" HD'},notas:'Disponible para reasignación.'},
-    {id:6,tipo:'Desktop',marca:'HP',modelo:'ProDesk 600 G9',sn:'SN-2024-DT-0456',codigoInterno:'INV-DT-001',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 3',sala:'Contabilidad'},responsable:'Sofía Méndez',proveedor:'HP Inc.',factura:'FAC-2024-0178',costo:12400,fechaAdquisicion:'2024-01-30',fechaGarantia:'2027-01-30',vidaUtil:5,especificaciones:{cpu:'Intel i5-13500',ram:'16GB DDR5',ssd:'512GB NVMe'},notas:''},
-    {id:7,tipo:'Desktop',marca:'Dell',modelo:'OptiPlex 7090',sn:'SN-2024-DT-0178',codigoInterno:'INV-DT-002',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 3',sala:'RRHH'},responsable:'Pedro Castillo',proveedor:'Dell Technologies',factura:'FAC-2024-0099',costo:13200,fechaAdquisicion:'2024-02-10',fechaGarantia:'2027-02-10',vidaUtil:5,especificaciones:{cpu:'Intel i7-13700',ram:'16GB DDR5',ssd:'512GB NVMe'},notas:''},
-    {id:8,tipo:'Desktop',marca:'Lenovo',modelo:'ThinkCentre M70',sn:'SN-2024-DT-0789',codigoInterno:'INV-DT-003',estado:'baja',ubicacion:{edificio:'Edificio B',piso:'Piso 1',sala:'Almacén'},responsable:'—',proveedor:'Lenovo Argentina',factura:'FAC-2021-0455',costo:8800,fechaAdquisicion:'2021-06-15',fechaGarantia:'2024-06-15',vidaUtil:5,especificaciones:{cpu:'Intel i5-10400',ram:'8GB DDR4',ssd:'256GB'},notas:'Dado de baja por obsolescencia.'},
-    {id:9,tipo:'Monitor',marca:'Dell',modelo:'P2422H',sn:'SN-2024-MN-0145',codigoInterno:'INV-MN-001',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 3',sala:'Sistemas'},responsable:'María García',proveedor:'Dell Technologies',factura:'FAC-2024-0143',costo:3400,fechaAdquisicion:'2024-01-10',fechaGarantia:'2027-01-10',vidaUtil:7,especificaciones:{pantalla:'24" FHD 1920x1080',panel:'IPS',conectividad:'HDMI, DisplayPort, USB'},notas:''},
-    {id:10,tipo:'Monitor',marca:'Samsung',modelo:'S27A800',sn:'SN-2024-MN-0267',codigoInterno:'INV-MN-002',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Desarrollo'},responsable:'Carlos Pérez',proveedor:'Samsung Argentina',factura:'FAC-2024-0201',costo:5200,fechaAdquisicion:'2024-02-05',fechaGarantia:'2026-02-05',vidaUtil:7,especificaciones:{pantalla:'27" QHD 2560x1440',panel:'IPS',conectividad:'HDMI, DisplayPort'},notas:''},
-    {id:11,tipo:'Monitor',marca:'LG',modelo:'24MP400',sn:'SN-2024-MN-0389',codigoInterno:'INV-MN-003',estado:'prestamo',ubicacion:{edificio:'Edificio A',piso:'Piso 1',sala:'Recepción'},responsable:'Laura Díaz',proveedor:'LG Electronics',factura:'FAC-2024-0288',costo:2800,fechaAdquisicion:'2024-02-20',fechaGarantia:'2026-02-20',vidaUtil:7,especificaciones:{pantalla:'24" FHD 1920x1080',panel:'IPS',conectividad:'HDMI, VGA'},notas:'En préstamo al área de Recepción.'},
-    {id:12,tipo:'Impresora',marca:'HP',modelo:'LaserJet M404',sn:'SN-2024-IM-0122',codigoInterno:'INV-IM-001',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 1',sala:'Recepción'},responsable:'Laura Díaz',proveedor:'HP Inc.',factura:'FAC-2024-0067',costo:6800,fechaAdquisicion:'2024-01-18',fechaGarantia:'2026-01-18',vidaUtil:7,especificaciones:{tipo:'Láser monocromo',velocidad:'40 ppm',conectividad:'USB, Ethernet'},notas:'Mantenimiento correctivo pendiente.'},
-    {id:13,tipo:'Impresora',marca:'Brother',modelo:'MFC-L8900CDW',sn:'SN-2024-IM-0455',codigoInterno:'INV-IM-002',estado:'activo',ubicacion:{edificio:'Edificio B',piso:'Piso 2',sala:'Redes'},responsable:'Carlos López',proveedor:'Brother LATAM',factura:'FAC-2024-0312',costo:12400,fechaAdquisicion:'2024-03-01',fechaGarantia:'2027-03-01',vidaUtil:7,especificaciones:{tipo:'Láser color',velocidad:'33 ppm',conectividad:'USB, Ethernet, Wi-Fi'},notas:''},
-    {id:14,tipo:'Servidor',marca:'Dell',modelo:'PowerEdge R750',sn:'SN-2024-SV-0001',codigoInterno:'INV-SV-001',estado:'activo',ubicacion:{edificio:'Edificio B',piso:'Piso 2',sala:'Data Center'},responsable:'Carlos López',proveedor:'Dell Technologies',factura:'FAC-2024-0001',costo:185000,fechaAdquisicion:'2024-01-05',fechaGarantia:'2029-01-05',vidaUtil:8,especificaciones:{cpu:'2x Intel Xeon Silver 4314',ram:'128GB DDR4 ECC',almacenamiento:'4x 2TB NVMe RAID 10',red:'2x 10GbE'},notas:'Servidor principal de aplicaciones.'},
-    {id:15,tipo:'Switch',marca:'Cisco',modelo:'Catalyst 9300',sn:'SN-2024-RD-0007',codigoInterno:'INV-RD-001',estado:'activo',ubicacion:{edificio:'Edificio B',piso:'Piso 2',sala:'Redes'},responsable:'Carlos López',proveedor:'Cisco Systems',factura:'FAC-2024-0007',costo:48600,fechaAdquisicion:'2024-01-08',fechaGarantia:'2029-01-08',vidaUtil:10,especificaciones:{puertos:'48x 1GbE + 4x 10GbE',stacking:'Sí',poe:'PoE+'},notas:'Core de red principal.'},
+    {id:1,tipo:'Laptop',marca:'Dell',modelo:'Latitude 5440',sn:'SN-2024-LP-0001',codigoInterno:'INV-LP-001',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Sistemas'},responsable:'María García',proveedor:'Dell Technologies',factura:'FAC-2024-0142',costo:16500,fechaAdquisicion:'2024-01-10',fechaGarantia:'2027-01-10',vidaUtil:5,especificaciones:{cpu:'Intel Core i7-1365U',ram:'16GB DDR5',ssd:'512GB NVMe',pantalla:'14" FHD 1920x1080'},notas:'Equipo principal del área de sistemas.'},
+    {id:2,tipo:'Laptop',marca:'Lenovo',modelo:'ThinkPad X1 Carbon Gen 11',sn:'SN-2024-LP-0002',codigoInterno:'INV-LP-002',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Desarrollo'},responsable:'Carlos Pérez',proveedor:'Lenovo Argentina',factura:'FAC-2024-0089',costo:24000,fechaAdquisicion:'2024-02-05',fechaGarantia:'2027-02-05',vidaUtil:5,especificaciones:{cpu:'Intel Core i7-1365U',ram:'32GB DDR5',ssd:'1TB NVMe',pantalla:'14" WUXGA 1920x1200'},notas:''},
+    {id:3,tipo:'Laptop',marca:'HP',modelo:'EliteBook 840 G10',sn:'SN-2024-LP-0003',codigoInterno:'INV-LP-003',estado:'reparacion',ubicacion:{edificio:'Edificio B',piso:'Piso 1',sala:'Taller'},responsable:'Ana Torres',proveedor:'HP Inc.',factura:'FAC-2024-0231',costo:17500,fechaAdquisicion:'2024-01-22',fechaGarantia:'2026-01-22',vidaUtil:5,especificaciones:{cpu:'Intel Core i5-1335U',ram:'16GB DDR5',ssd:'512GB NVMe',pantalla:'14" FHD 1920x1080'},notas:'En reparación: reemplazo de teclado.'},
+    {id:4,tipo:'Laptop',marca:'Apple',modelo:'MacBook Pro 14 M3',sn:'SN-2024-LP-0004',codigoInterno:'INV-LP-004',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Desarrollo'},responsable:'Luis Ramírez',proveedor:'Apple Store',factura:'FAC-2024-0356',costo:38900,fechaAdquisicion:'2024-03-15',fechaGarantia:'2027-03-15',vidaUtil:5,especificaciones:{cpu:'Apple M3 Pro',ram:'18GB Unified',ssd:'512GB SSD',pantalla:'14" Liquid Retina XDR'},notas:''},
+    {id:5,tipo:'Laptop',marca:'Acer',modelo:'TravelMate P4 TMP414',sn:'SN-2023-LP-0005',codigoInterno:'INV-LP-005',estado:'almacen',ubicacion:{edificio:'Edificio B',piso:'Piso 1',sala:'Almacén'},responsable:'—',proveedor:'Acer LATAM',factura:'FAC-2023-0788',costo:9200,fechaAdquisicion:'2023-08-12',fechaGarantia:'2025-08-12',vidaUtil:5,especificaciones:{cpu:'Intel Core i3-1215U',ram:'8GB DDR4',ssd:'256GB NVMe',pantalla:'14" FHD'},notas:'Disponible para reasignación.'},
+    {id:6,tipo:'Desktop',marca:'HP',modelo:'ProDesk 600 G9',sn:'SN-2024-DT-0001',codigoInterno:'INV-DT-001',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 3',sala:'Contabilidad'},responsable:'Sofía Méndez',proveedor:'HP Inc.',factura:'FAC-2024-0178',costo:12400,fechaAdquisicion:'2024-01-30',fechaGarantia:'2027-01-30',vidaUtil:5,especificaciones:{cpu:'Intel Core i5-13500',ram:'16GB DDR5',ssd:'512GB NVMe'},notas:''},
+    {id:7,tipo:'Desktop',marca:'Dell',modelo:'OptiPlex 7010',sn:'SN-2024-DT-0002',codigoInterno:'INV-DT-002',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 3',sala:'RRHH'},responsable:'Pedro Castillo',proveedor:'Dell Technologies',factura:'FAC-2024-0099',costo:13200,fechaAdquisicion:'2024-02-10',fechaGarantia:'2027-02-10',vidaUtil:5,especificaciones:{cpu:'Intel Core i7-13700',ram:'16GB DDR5',ssd:'512GB NVMe'},notas:''},
+    {id:8,tipo:'Desktop',marca:'Lenovo',modelo:'ThinkCentre M90a',sn:'SN-2023-DT-0003',codigoInterno:'INV-DT-003',estado:'baja',ubicacion:{edificio:'Edificio B',piso:'Piso 1',sala:'Almacén'},responsable:'—',proveedor:'Lenovo Argentina',factura:'FAC-2021-0455',costo:11800,fechaAdquisicion:'2021-06-15',fechaGarantia:'2024-06-15',vidaUtil:5,especificaciones:{cpu:'Intel Core i5-10400',ram:'8GB DDR4',ssd:'256GB SATA'},notas:'Dado de baja por obsolescencia.'},
+    {id:9,tipo:'Monitor',marca:'Dell',modelo:'P2422H',sn:'SN-2024-MN-0001',codigoInterno:'INV-MN-001',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Sistemas'},responsable:'María García',proveedor:'Dell Technologies',factura:'FAC-2024-0143',costo:3400,fechaAdquisicion:'2024-01-10',fechaGarantia:'2027-01-10',vidaUtil:7,especificaciones:{pantalla:'24" FHD 1920x1080',panel:'IPS',conectividad:'HDMI, DisplayPort, USB-C'},notas:''},
+    {id:10,tipo:'Monitor',marca:'Dell',modelo:'U2723QE',sn:'SN-2024-MN-0002',codigoInterno:'INV-MN-002',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Desarrollo'},responsable:'Carlos Pérez',proveedor:'Dell Technologies',factura:'FAC-2024-0201',costo:6800,fechaAdquisicion:'2024-02-05',fechaGarantia:'2027-02-05',vidaUtil:7,especificaciones:{pantalla:'27" 4K UHD 3840x2160',panel:'IPS Black',conectividad:'HDMI, DisplayPort, USB-C 90W'},notas:''},
+    {id:11,tipo:'Monitor',marca:'Samsung',modelo:'S27A800',sn:'SN-2024-MN-0003',codigoInterno:'INV-MN-003',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 3',sala:'Contabilidad'},responsable:'Sofía Méndez',proveedor:'Samsung Argentina',factura:'FAC-2024-0288',costo:5200,fechaAdquisicion:'2024-02-20',fechaGarantia:'2026-02-20',vidaUtil:7,especificaciones:{pantalla:'27" QHD 2560x1440',panel:'IPS',conectividad:'HDMI, DisplayPort'},notas:''},
+    {id:12,tipo:'Monitor',marca:'LG',modelo:'24MP400-B',sn:'SN-2023-MN-0004',codigoInterno:'INV-MN-004',estado:'prestamo',ubicacion:{edificio:'Edificio A',piso:'Piso 1',sala:'Recepción'},responsable:'Laura Díaz',proveedor:'LG Electronics',factura:'FAC-2023-0512',costo:2800,fechaAdquisicion:'2023-07-01',fechaGarantia:'2025-07-01',vidaUtil:7,especificaciones:{pantalla:'24" FHD 1920x1080',panel:'IPS',conectividad:'HDMI, VGA'},notas:'En préstamo al área de Recepción.'},
+    {id:13,tipo:'Impresora',marca:'HP',modelo:'LaserJet Pro M404',sn:'SN-2024-IM-0001',codigoInterno:'INV-IM-001',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 1',sala:'Recepción'},responsable:'Laura Díaz',proveedor:'HP Inc.',factura:'FAC-2024-0067',costo:6800,fechaAdquisicion:'2024-01-18',fechaGarantia:'2026-01-18',vidaUtil:7,especificaciones:{tipo:'Láser monocromo',velocidad:'40 ppm',resolucion:'1200x1200 dpi',conectividad:'USB, Ethernet'},notas:'Mantenimiento correctivo reciente.'},
+    {id:14,tipo:'Impresora',marca:'Brother',modelo:'MFC-L8900CDW',sn:'SN-2024-IM-0002',codigoInterno:'INV-IM-002',estado:'activo',ubicacion:{edificio:'Edificio B',piso:'Piso 2',sala:'Redes'},responsable:'Carlos López',proveedor:'Brother LATAM',factura:'FAC-2024-0312',costo:12400,fechaAdquisicion:'2024-03-01',fechaGarantia:'2027-03-01',vidaUtil:7,especificaciones:{tipo:'Láser color',velocidad:'33 ppm',resolucion:'2400x600 dpi',conectividad:'USB, Ethernet, Wi-Fi'},notas:''},
+    {id:15,tipo:'Servidor',marca:'Dell',modelo:'PowerEdge R750',sn:'SN-2024-SR-0001',codigoInterno:'INV-SR-001',estado:'activo',ubicacion:{edificio:'Edificio B',piso:'Piso 2',sala:'Data Center'},responsable:'Carlos López',proveedor:'Dell Technologies',factura:'FAC-2024-0001',costo:185000,fechaAdquisicion:'2024-01-05',fechaGarantia:'2029-01-05',vidaUtil:8,especificaciones:{cpu:'2x Intel Xeon Silver 4314',ram:'128GB DDR4 ECC',almacenamiento:'4x 2TB NVMe RAID 10',red:'2x 10GbE'},notas:'Servidor principal de aplicaciones.'},
+    {id:16,tipo:'Switch',marca:'Cisco',modelo:'Catalyst 9300',sn:'SN-2024-SW-0001',codigoInterno:'INV-SW-001',estado:'activo',ubicacion:{edificio:'Edificio B',piso:'Piso 2',sala:'Redes'},responsable:'Carlos López',proveedor:'Cisco Systems',factura:'FAC-2024-0007',costo:48600,fechaAdquisicion:'2024-01-08',fechaGarantia:'2029-01-08',vidaUtil:10,especificaciones:{puertos:'48x 1GbE + 4x 10GbE',stacking:'StackWise-480',poe:'PoE+ 740W'},notas:'Core de red principal.'},
+    {id:17,tipo:'Router',marca:'Cisco',modelo:'ISR 4331',sn:'SN-2023-RT-0001',codigoInterno:'INV-RT-001',estado:'almacen',ubicacion:{edificio:'Edificio B',piso:'Piso 1',sala:'Almacén'},responsable:'—',proveedor:'Cisco Systems',factura:'FAC-2023-0312',costo:32000,fechaAdquisicion:'2023-05-20',fechaGarantia:'2026-05-20',vidaUtil:8,especificaciones:{cpu:'Multi-core 2.1GHz',interfaces:'3x WAN, 2x LAN',throughput:'300 Mbps'},notas:'Backup de router principal.'},
+    {id:18,tipo:'UPS',marca:'APC',modelo:'Smart-UPS 1500VA',sn:'SN-2024-UPS-0001',codigoInterno:'INV-UPS-001',estado:'activo',ubicacion:{edificio:'Edificio B',piso:'Piso 2',sala:'Data Center'},responsable:'Carlos López',proveedor:'Schneider Electric',factura:'FAC-2024-0045',costo:8900,fechaAdquisicion:'2024-01-12',fechaGarantia:'2027-01-12',vidaUtil:6,especificaciones:{capacidad:'1500VA / 1000W',salidas:'8x NEMA 5-15R',tecnologia:'Line-Interactive'},notas:'Protección del servidor principal.'},
   ],
   movimientos: [
-    {id:1,equipoId:1,tipo:'asignacion',titulo:'Asignación a María García',fecha:'2024-01-15',descripcion:'Entrega inicial al departamento de sistemas',responsable:'Carlos López'},
-    {id:2,equipoId:1,tipo:'transferencia',titulo:'Transferencia de Piso 2 a Piso 3',fecha:'2024-06-20',descripcion:'Cambio de oficina por reestructuración',responsable:'María García'},
-    {id:3,equipoId:1,tipo:'reparacion',titulo:'Envío a reparación',fecha:'2024-09-10',descripcion:'Teclado con teclas sueltas, reemplazo necesario',responsable:'Ana Martínez'},
-    {id:4,equipoId:1,tipo:'retorno',titulo:'Retorno de reparación',fecha:'2024-09-18',descripcion:'Teclado reemplazado, funcionamiento verificado',responsable:'Ana Martínez'},
+    {id:1,equipoId:1,tipo:'asignacion',titulo:'Asignación a María García',fecha:'2024-01-15',descripcion:'Entrega inicial al departamento de Sistemas',responsable:'Carlos López'},
+    {id:2,equipoId:1,tipo:'transferencia',titulo:'Transferencia de Piso 1 a Piso 2',fecha:'2024-06-20',descripcion:'Cambio de oficina por reestructuración organizativa',responsable:'María García'},
+    {id:3,equipoId:1,tipo:'reparacion',titulo:'Envío a reparación',fecha:'2024-09-10',descripcion:'Teclado con teclas sueltas, reemplazo necesario bajo garantía',responsable:'Ana Martínez'},
+    {id:4,equipoId:1,tipo:'retorno',titulo:'Retorno de reparación',fecha:'2024-09-18',descripcion:'Teclado reemplazado, funcionamiento verificado por técnico',responsable:'Ana Martínez'},
+    {id:5,equipoId:15,tipo:'asignacion',titulo:'Instalación en Data Center',fecha:'2024-01-06',descripcion:'Puesta en producción como servidor de aplicaciones principal',responsable:'Carlos López'},
+    {id:6,equipoId:4,tipo:'asignacion',titulo:'Asignación a Luis Ramírez',fecha:'2024-03-20',descripcion:'Entrega para desarrollo de aplicaciones móviles',responsable:'María García'},
   ],
   mantenimientos: [
-    {id:1,equipoId:1,tipo:'Preventivo',descripcion:'Limpieza general, actualización de BIOS, verificación de disco',fechaProgramada:'2024-03-15',fechaEjecucion:'2024-03-15',tecnico:'Carlos López',estado:'Completado',costo:0},
-    {id:2,equipoId:12,tipo:'Correctivo',descripcion:'Reemplazo de fuser unit, calibración de bandeja',fechaProgramada:'2024-09-10',fechaEjecucion:'2024-09-12',tecnico:'Ana Martínez',estado:'Completado',costo:85},
-    {id:3,equipoId:14,tipo:'Preventivo',descripcion:'Limpieza de filtros, revisión de ventiladores, actualización de firmware iDRAC',fechaProgramada:'2025-02-01',fechaEjecucion:null,tecnico:'Carlos López',estado:'Pendiente',costo:0},
-    {id:4,equipoId:3,tipo:'Correctivo',descripcion:'Reemplazo de teclado y revisión de hinges',fechaProgramada:'2025-01-12',fechaEjecucion:null,tecnico:'Ana Martínez',estado:'En proceso',costo:120},
-    {id:5,equipoId:15,tipo:'Preventivo',descripcion:'Actualización de IOS, revisión de puertos, backup de configuración',fechaProgramada:'2025-01-20',fechaEjecucion:null,tecnico:'Carlos López',estado:'Pendiente',costo:0},
+    {id:1,equipoId:1,tipo:'Preventivo',descripcion:'Limpieza general de ventiladores, actualización de BIOS, verificación de estado de SSD con CrystalDiskInfo',fechaProgramada:'2024-03-15',fechaEjecucion:'2024-03-15',tecnico:'Carlos López',estado:'Completado',costo:0},
+    {id:2,equipoId:13,tipo:'Correctivo',descripcion:'Reemplazo de fuser unit (unidad fusora) y calibración de bandeja de alimentación',fechaProgramada:'2024-09-10',fechaEjecucion:'2024-09-12',tecnico:'Ana Martínez',estado:'Completado',costo:85},
+    {id:3,equipoId:15,tipo:'Preventivo',descripcion:'Limpieza de filtros, revisión de ventiladores redundantes, actualización de firmware iDRAC y revisión de RAID',fechaProgramada:'2025-02-01',fechaEjecucion:null,tecnico:'Carlos López',estado:'Pendiente',costo:0},
+    {id:4,equipoId:3,tipo:'Correctivo',descripcion:'Reemplazo de teclado completo y revisión de hinges de pantalla',fechaProgramada:'2025-01-12',fechaEjecucion:null,tecnico:'Ana Martínez',estado:'En proceso',costo:120},
+    {id:5,equipoId:16,tipo:'Preventivo',descripcion:'Actualización de IOS XE, revisión de puertos PoE, backup de configuración a TFTP',fechaProgramada:'2025-01-20',fechaEjecucion:null,tecnico:'Carlos López',estado:'Pendiente',costo:0},
   ],
   usuarios: [
-    {id:1,nombre:'María García',email:'maria@empresa.com',rol:'admin',estado:'activo',ultimoAcceso:'2025-01-15 09:42'},
-    {id:2,nombre:'Carlos López',email:'carlos@empresa.com',rol:'tecnico',estado:'activo',ultimoAcceso:'2025-01-14 17:23'},
-    {id:3,nombre:'Ana Martínez',email:'ana@empresa.com',rol:'tecnico',estado:'activo',ultimoAcceso:'2025-01-15 08:15'},
-    {id:4,nombre:'Pedro Castillo',email:'pedro@empresa.com',rol:'consulta',estado:'activo',ultimoAcceso:'2025-01-13 14:30'},
-    {id:5,nombre:'Sofía Méndez',email:'sofia@empresa.com',rol:'consulta',estado:'inactivo',ultimoAcceso:'2024-12-20 11:00'},
+    {id:1,nombre:'María García',email:'maria.garcia@empresa.com',rol:'admin',estado:'activo',ultimoAcceso:'2025-01-15 09:42'},
+    {id:2,nombre:'Carlos López',email:'carlos.lopez@empresa.com',rol:'tecnico',estado:'activo',ultimoAcceso:'2025-01-14 17:23'},
+    {id:3,nombre:'Ana Martínez',email:'ana.martinez@empresa.com',rol:'tecnico',estado:'activo',ultimoAcceso:'2025-01-15 08:15'},
+    {id:4,nombre:'Pedro Castillo',email:'pedro.castillo@empresa.com',rol:'consulta',estado:'activo',ultimoAcceso:'2025-01-13 14:30'},
+    {id:5,nombre:'Sofía Méndez',email:'sofia.mendez@empresa.com',rol:'consulta',estado:'inactivo',ultimoAcceso:'2024-12-20 11:00'},
   ],
   ubicaciones: [
     {edificio:'Edificio A',pisos:[
@@ -742,28 +782,29 @@ const DB = {
     ]},
   ],
   actividades: [
-    {texto:'Laptop asignada a María García',tiempo:'hace 2 horas'},
-    {texto:'Mantenimiento completado: Servidor SRV-01',tiempo:'hace 5 horas'},
-    {texto:'Nuevo equipo registrado: Monitor Samsung 27"',tiempo:'hace 1 día'},
-    {texto:'Transferencia: Impresora de Piso 3 a Piso 5',tiempo:'hace 1 día'},
-    {texto:'Equipo dado de baja: Desktop HP ProDesk',tiempo:'hace 3 días'},
+    {texto:'Laptop Dell Latitude 5440 asignada a María García',tiempo:'hace 2 horas'},
+    {texto:'Mantenimiento completado: HP LaserJet Pro M404',tiempo:'hace 5 horas'},
+    {texto:'Nuevo equipo registrado: Monitor Dell U2723QE',tiempo:'hace 1 día'},
+    {texto:'Transferencia: Impresora Brother de Redes a Contabilidad',tiempo:'hace 1 día'},
+    {texto:'Equipo dado de baja: Lenovo ThinkCentre M90a',tiempo:'hace 3 días'},
   ],
   alertas: [
-    {severidad:'amber',titulo:'Garantía próxima a vencer',sub:'Dell Latitude 5540',sn:'SN-2024-LP-0847',detalle:'Vence en 12 días'},
-    {severidad:'red',titulo:'Mantenimiento pendiente',sub:'HP LaserJet M404',sn:'SN-2024-IM-0122',detalle:'Programado para hace 3 días'},
-    {severidad:'gray',titulo:'Equipo sin movimiento',sub:'Lenovo ThinkCentre',sn:'SN-2024-DT-0789',detalle:'94 días sin actividad'},
+    {severidad:'amber',titulo:'Garantía próxima a vencer',sub:'Acer TravelMate P4',sn:'SN-2023-LP-0005',detalle:'Vence en 89 días'},
+    {severidad:'red',titulo:'Mantenimiento vencido',sub:'Cisco Catalyst 9300',sn:'SN-2024-SW-0001',detalle:'Programado para hace 3 días'},
+    {severidad:'gray',titulo:'Equipo sin movimiento',sub:'Lenovo ThinkCentre M90a',sn:'SN-2023-DT-0003',detalle:'94 días sin actividad'},
   ],
 };
 
 /* ============================================================
-   AUTH STORE
+   AUTH STORE (provide/inject)
    ============================================================ */
+const AUTH_KEY = Symbol('auth');
 const auth = reactive({
   user: (() => { try { return JSON.parse(localStorage.getItem('invtec_user') || 'null'); } catch(e){ return null; } })(),
   login(email) {
     const dbUser = DB.usuarios.find(u => u.email === email);
     const user = dbUser ? { id:dbUser.id, nombre:dbUser.nombre, email:dbUser.email, rol:dbUser.rol }
-                        : { id:0, nombre:'Invitado', email, rol:'admin' };
+                        : { id:0, nombre:'Invitado Demo', email, rol:'admin' };
     this.user = user;
     localStorage.setItem('invtec_user', JSON.stringify(user));
     return user;
@@ -772,8 +813,9 @@ const auth = reactive({
 });
 
 /* ============================================================
-   TOAST SYSTEM (provide/inject)
+   TOAST STORE (provide/inject)
    ============================================================ */
+const TOAST_KEY = Symbol('toast');
 const toastStore = reactive({ items: [] });
 let _tid = 0;
 function _pushToast(type, message, title) {
@@ -798,10 +840,12 @@ const toast = {
    ============================================================ */
 const ui = reactive({
   sidebarCollapsed: localStorage.getItem('invtec_sidebar') === '1',
+  sidebarMobileOpen: false,
   searchOpen: false,
   online: true,
 });
 function toggleSidebar(){ ui.sidebarCollapsed = !ui.sidebarCollapsed; localStorage.setItem('invtec_sidebar', ui.sidebarCollapsed ? '1' : '0'); }
+function toggleMobileSidebar(){ ui.sidebarMobileOpen = !ui.sidebarMobileOpen; }
 
 /* ============================================================
    HELPERS
@@ -816,7 +860,9 @@ const estadoMeta = (e) => ({
 const eqById = (id) => DB.equipos.find(e => e.id === Number(id));
 const formatMoney = (n) => '$' + Number(n||0).toLocaleString('es-AR');
 const capitalize = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const formatNum = (n) => Number(n||0).toLocaleString('es-AR');
 
+/* QR generator — deterministic visual pattern from text */
 function generateQR(text, size=21) {
   let h = 0;
   for (let i=0;i<text.length;i++) h = ((h*31 + text.charCodeAt(i)) & 0x7fffffff);
@@ -844,7 +890,8 @@ const LogoMark = { template:`<svg class="logo-mark" viewBox="0 0 100 100" aria-h
 
 const ToastHost = {
   setup(){
-    return { toastStore, toast };
+    const toastApi = inject(TOAST_KEY);
+    return { toastStore, toastApi };
   },
   template:`
   <div class="toast-stack">
@@ -852,7 +899,7 @@ const ToastHost = {
       <div v-for="t in toastStore.items" :key="t.id" :class="['toast', t.type]">
         <span class="toast-icon" v-html="$icon(t.type==='success'?'checkCircle':t.type==='error'?'alert':t.type==='warning'?'alert':'info')"></span>
         <div class="toast-body"><div class="toast-title">{{t.title}}</div><div class="toast-msg">{{t.message}}</div></div>
-        <button class="toast-close" @click="toast.remove(t.id)" v-html="$icon('x')"></button>
+        <button class="toast-close" @click="toastApi.remove(t.id)" v-html="$icon('x')"></button>
         <div class="toast-progress"></div>
       </div>
     </transition-group>
@@ -965,9 +1012,9 @@ const LandingPage = {
           </div>
         </div>
         <div class="hero-right">
-          <div class="float-tag t1"><span class="float-tag-type">LAPTOP</span><span class="float-tag-sn">SN-LP-0042-X1</span></div>
-          <div class="float-tag t2"><span class="float-tag-type">SERVIDOR</span><span class="float-tag-sn">SN-SV-1108-R3</span></div>
-          <div class="float-tag t3"><span class="float-tag-type">MONITOR</span><span class="float-tag-sn">SN-MN-0217-P2</span></div>
+          <div class="float-tag t1"><span class="float-tag-type">LAPTOP</span><span class="float-tag-sn">SN-2024-LP-0001</span></div>
+          <div class="float-tag t2"><span class="float-tag-type">SERVIDOR</span><span class="float-tag-sn">SN-2024-SR-0001</span></div>
+          <div class="float-tag t3"><span class="float-tag-type">MONITOR</span><span class="float-tag-sn">SN-2024-MN-0002</span></div>
           <div class="mockup-window">
             <div class="mockup-titlebar">
               <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
@@ -984,9 +1031,9 @@ const LandingPage = {
                 <div class="mockup-bar" v-for="(h,i) in bars" :key="i" :style="{height:h+'%',animationDelay:(0.8+i*0.08)+'s'}"></div>
               </div>
               <div class="mockup-list">
-                <div class="mockup-list-item"><span class="sdot active"></span><span class="lname">Dell OptiPlex 7090</span><span class="lstat">Activo</span></div>
-                <div class="mockup-list-item"><span class="sdot warn"></span><span class="lname">HP ProLiant DL380</span><span class="lstat">Reparación</span></div>
-                <div class="mockup-list-item"><span class="sdot idle"></span><span class="lname">Lenovo ThinkPad X1</span><span class="lstat">Almacén</span></div>
+                <div class="mockup-list-item"><span class="sdot active"></span><span class="lname">Dell Latitude 5440</span><span class="lstat">Activo</span></div>
+                <div class="mockup-list-item"><span class="sdot warn"></span><span class="lname">HP EliteBook 840 G10</span><span class="lstat">Reparación</span></div>
+                <div class="mockup-list-item"><span class="sdot idle"></span><span class="lname">Acer TravelMate P4</span><span class="lstat">Almacén</span></div>
               </div>
             </div>
           </div>
@@ -1073,7 +1120,7 @@ const LoginPage = {
         loading.value = false;
         toast.success('Sesión iniciada correctamente');
         router.push('/dashboard');
-      },700);
+      },800);
     };
     return { form, loading, submit };
   },
@@ -1107,10 +1154,7 @@ const LoginPage = {
             <a class="form-link" href="#" @click.prevent>¿Olvidaste tu contraseña?</a>
           </div>
           <button type="submit" class="btn btn-primary btn-lg btn-block" :disabled="loading">
-            <span v-if="loading" style="display:inline-flex;gap:6px;align-items:center">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="animation:sync 0.8s linear infinite"><path d="M21 12a9 9 0 1 1-6.2-8.5"/></svg>
-              Ingresando…
-            </span>
+            <span v-if="loading" class="btn-loading"><span class="spinner"></span> Ingresando…</span>
             <span v-else>Iniciar Sesión</span>
           </button>
         </form>
@@ -1141,7 +1185,7 @@ const RegisterPage = {
         loading.value = false;
         toast.success('Cuenta creada correctamente');
         router.push('/dashboard');
-      },800);
+      },900);
     };
     return { form, roles, showLenHint, showMismatch, isValid, loading, submit };
   },
@@ -1194,10 +1238,7 @@ const RegisterPage = {
             </label>
           </div>
           <button type="submit" class="btn btn-primary btn-lg btn-block" :disabled="!isValid || loading">
-            <span v-if="loading" style="display:inline-flex;gap:6px;align-items:center">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="animation:sync 0.8s linear infinite"><path d="M21 12a9 9 0 1 1-6.2-8.5"/></svg>
-              Creando…
-            </span>
+            <span v-if="loading" class="btn-loading"><span class="spinner"></span> Creando…</span>
             <span v-else>Crear cuenta</span>
           </button>
         </form>
@@ -1215,6 +1256,7 @@ const Sidebar = {
   setup(){
     const route = VueRouter.useRoute();
     const router = VueRouter.useRouter();
+    const auth = inject(AUTH_KEY);
     const navItems = computed(() => {
       const items = [
         {to:'/dashboard',label:'Dashboard',ic:'grid'},
@@ -1225,18 +1267,24 @@ const Sidebar = {
       if(auth.user && auth.user.rol === 'admin') items.push({to:'/admin/usuarios',label:'Usuarios',ic:'users'});
       return items;
     });
-    const doLogout = () => { auth.logout(); toast.info('Sesión cerrada'); router.push('/login'); };
+    const doLogout = () => {
+      auth.logout();
+      ui.sidebarMobileOpen = false;
+      toast.info('Sesión cerrada');
+      router.push('/login');
+    };
     const isActive = (to) => route.path === to || (to !== '/dashboard' && route.path.startsWith(to));
-    return { navItems, doLogout, isActive, auth, ui };
+    const onNav = () => { ui.sidebarMobileOpen = false; };
+    return { navItems, doLogout, isActive, onNav, auth, ui };
   },
   template:`
-  <aside class="sidebar" :class="{collapsed:ui.sidebarCollapsed}">
+  <aside class="sidebar" :class="{collapsed:ui.sidebarCollapsed, 'mobile-open':ui.sidebarMobileOpen}">
     <div class="sidebar-brand">
       <logo-mark/><span class="brand-text">IN<span class="brand-v">V</span>TEC</span>
     </div>
     <div class="sidebar-nav">
       <div class="sidebar-section-label">NAVEGACIÓN</div>
-      <router-link v-for="item in navItems" :key="item.to" :to="item.to" class="nav-item" :class="{active:isActive(item.to)}">
+      <router-link v-for="item in navItems" :key="item.to" :to="item.to" class="nav-item" :class="{active:isActive(item.to)}" @click="onNav">
         <span class="ic" v-html="$icon(item.ic)"></span>
         <span class="label">{{item.label}}</span>
         <span class="nav-tooltip">{{item.label}}</span>
@@ -1267,21 +1315,24 @@ const Sidebar = {
 const AppHeader = {
   setup(){
     const route = VueRouter.useRoute();
+    const auth = inject(AUTH_KEY);
     const crumbs = computed(() => {
       const parts = route.path.split('/').filter(Boolean);
       const out = [{label:'Inicio',path:'/'}];
       let acc = '';
       parts.forEach(p => {
         acc += '/' + p;
-        out.push({label: capitalize(p.length>10 && /^\d+$/.test(p) ? 'Detalle' : p.replace(/-/g,' ')), path: acc});
+        const label = /^\d+$/.test(p) ? 'Detalle' : p.replace(/-/g,' ');
+        out.push({label: capitalize(label), path: acc});
       });
       return out;
     });
     const openSearch = () => { ui.searchOpen = true; };
-    return { crumbs, openSearch, auth, route };
+    return { crumbs, openSearch, auth, ui, toggleMobileSidebar };
   },
   template:`
   <header class="app-header">
+    <div class="hamburger" @click="toggleMobileSidebar" v-html="$icon('menu')"></div>
     <div class="breadcrumb">
       <template v-for="(c,i) in crumbs" :key="c.path">
         <router-link v-if="i<crumbs.length-1" :to="c.path" class="breadcrumb-item">{{c.label}}</router-link>
@@ -1311,10 +1362,12 @@ const AppHeader = {
 const AppLayout = {
   components:{Sidebar,AppHeader},
   setup(){
+    provide(AUTH_KEY, auth);
+    provide(TOAST_KEY, toast);
     onMounted(()=>{
       const onKey = (e) => {
         if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); ui.searchOpen = true; }
-        if(e.key==='Escape'){ ui.searchOpen = false; }
+        if(e.key==='Escape'){ ui.searchOpen = false; ui.sidebarMobileOpen = false; }
       };
       window.addEventListener('keydown', onKey);
       onBeforeUnmount(()=>window.removeEventListener('keydown', onKey));
@@ -1323,6 +1376,7 @@ const AppLayout = {
   },
   template:`
   <div class="app-shell">
+    <div class="mobile-overlay" :class="{show:ui.sidebarMobileOpen}" @click="ui.sidebarMobileOpen=false"></div>
     <sidebar/>
     <div class="main-area" :class="{expanded:ui.sidebarCollapsed}">
       <app-header/>
@@ -1342,41 +1396,66 @@ const AppLayout = {
    ============================================================ */
 const DashboardView = {
   setup(){
-    const kpis = [
-      {label:'Total Equipos',value:'1,247',icon:'monitor',cls:'',trend:'+12 este mes',trendCls:'up'},
-      {label:'Activos',value:'892',icon:'checkCircle',cls:'green',trend:'71.5% del total',trendCls:'up'},
-      {label:'En Reparación',value:'34',icon:'wrench',cls:'amber',trend:'+4 esta semana',trendCls:'down'},
-      {label:'Costo Total',value:'$2,147,800',icon:'dollar',cls:'blue',trend:'Valor en stock',trendCls:''},
-    ];
-    const barData = [
-      {label:'Laptop',value:450},{label:'Desktop',value:320},{label:'Monitor',value:210},
-      {label:'Impresora',value:120},{label:'Servidor',value:85},{label:'Red',value:62},
-    ];
-    const maxBar = Math.max(...barData.map(b=>b.value));
-    const donutData = [
-      {label:'Activo',value:71.5,color:'var(--status-active)'},
-      {label:'Almacén',value:14.2,color:'var(--status-storage)'},
-      {label:'Reparación',value:8.8,color:'var(--status-repair)'},
-      {label:'Préstamo',value:3.5,color:'var(--status-loan)'},
-      {label:'Baja',value:2,color:'var(--status-retired)'},
-    ];
-    const r = 70, C = 2*Math.PI*r;
-    let cum = 0;
-    const segments = donutData.map((s,i) => {
-      const len = (s.value/100)*C;
-      const seg = {...s, len, offset:-cum, dasharray:len+' '+(C-len), explode:i===0};
-      cum += len;
-      return seg;
+    const loading = ref(true);
+    onMounted(()=>{ setTimeout(()=> loading.value=false, 700); });
+
+    const totalEquipos = computed(()=> DB.equipos.length);
+    const activos = computed(()=> DB.equipos.filter(e=>e.estado==='activo').length);
+    const enReparacion = computed(()=> DB.equipos.filter(e=>e.estado==='reparacion').length);
+    const costoTotal = computed(()=> DB.equipos.reduce((s,e)=>s+e.costo,0));
+
+    const kpis = computed(()=>[
+      {label:'Total Equipos',value:formatNum(totalEquipos.value),icon:'monitor',cls:'',trend:'+2 este mes',trendCls:'up'},
+      {label:'Activos',value:formatNum(activos.value),icon:'checkCircle',cls:'green',trend:Math.round(activos.value/totalEquipos.value*100)+'% del total',trendCls:'up'},
+      {label:'En Reparación',value:formatNum(enReparacion.value),icon:'wrench',cls:'amber',trend:'Requieren atención',trendCls:'down'},
+      {label:'Costo Total',value:formatMoney(costoTotal.value),icon:'dollar',cls:'blue',trend:'Valor en inventario',trendCls:''},
+    ]);
+
+    const barData = computed(()=>{
+      const tipos = ['Laptop','Desktop','Monitor','Impresora','Servidor','Switch','Router','UPS'];
+      return tipos.map(t=>({label:t, value: DB.equipos.filter(e=>e.tipo===t).length})).filter(b=>b.value>0);
     });
-    onMounted(()=>{
-      nextTick(()=>{
-        document.querySelectorAll('.bar-fill').forEach((el,i)=>{
-          const v = barData[i].value;
-          setTimeout(()=>{ el.style.width = (v/maxBar*100)+'%'; }, 80 + i*90);
-        });
+    const maxBar = computed(()=> Math.max(...barData.value.map(b=>b.value)));
+
+    const donutData = computed(()=>{
+      const estados = [
+        {key:'activo',label:'Activo',color:'var(--status-active)'},
+        {key:'almacen',label:'Almacén',color:'var(--status-storage)'},
+        {key:'reparacion',label:'Reparación',color:'var(--status-repair)'},
+        {key:'prestamo',label:'Préstamo',color:'var(--status-loan)'},
+        {key:'baja',label:'Baja',color:'var(--status-retired)'},
+      ];
+      return estados.map(s=>{
+        const count = DB.equipos.filter(e=>e.estado===s.key).length;
+        return {...s, count, value: totalEquipos.value ? (count/totalEquipos.value*100) : 0};
+      }).filter(s=>s.count>0);
+    });
+    const r = 70, C = 2*Math.PI*r;
+    const segments = computed(()=>{
+      let cum = 0;
+      return donutData.value.map((s,i) => {
+        const len = (s.value/100)*C;
+        const seg = {...s, len, offset:-cum, dasharray:len+' '+(C-len), explode:i===0};
+        cum += len;
+        return seg;
       });
     });
-    return { kpis, barData, maxBar, segments, C, r, donutData, alertas:DB.alertas, actividades:DB.actividades };
+
+    onMounted(()=>{
+      watch(loading, (nv)=>{
+        if(!nv){
+          nextTick(()=>{
+            document.querySelectorAll('.bar-fill').forEach((el,i)=>{
+              if(barData.value[i]){
+                setTimeout(()=>{ el.style.width = (barData.value[i].value/maxBar.value*100)+'%'; }, 80 + i*90);
+              }
+            });
+          });
+        }
+      });
+    });
+
+    return { loading, kpis, barData, maxBar, segments, C, r, donutData, alertas:DB.alertas, actividades:DB.actividades, formatNum, formatMoney };
   },
   template:`
   <div>
@@ -1387,94 +1466,109 @@ const DashboardView = {
       </div>
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi-card" v-for="(k,i) in kpis" :key="i" :class="k.cls" :style="{animationDelay:(0.1+i*0.1)+'s'}">
-        <div class="kpi-head">
-          <div class="kpi-label">{{k.label}}</div>
-          <div class="kpi-icon" :class="k.cls" v-html="$icon(k.icon)"></div>
-        </div>
-        <div class="kpi-value" :class="k.cls">{{k.value}}</div>
-        <div class="kpi-trend" :class="k.trendCls">
-          <span v-if="k.trendCls==='up'" v-html="$icon('check')"></span>
-          {{k.trend}}
-        </div>
+    <template v-if="loading">
+      <div class="sk-grid-4">
+        <div class="skeleton sk-kpi" v-for="i in 4" :key="i"></div>
       </div>
-    </div>
+      <div class="sk-grid-60-40">
+        <div class="skeleton sk-panel"></div>
+        <div class="skeleton sk-panel"></div>
+      </div>
+      <div class="sk-grid-2">
+        <div class="skeleton sk-panel"></div>
+        <div class="skeleton sk-panel"></div>
+      </div>
+    </template>
 
-    <div class="chart-grid">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">Distribución por tipo</div>
-            <div class="panel-sub">Cantidad de equipos por categoría</div>
+    <template v-else>
+      <div class="kpi-grid">
+        <div class="kpi-card" v-for="(k,i) in kpis" :key="i" :class="k.cls">
+          <div class="kpi-head">
+            <div class="kpi-label">{{k.label}}</div>
+            <div class="kpi-icon" :class="k.cls" v-html="$icon(k.icon)"></div>
           </div>
-        </div>
-        <div class="bar-chart">
-          <div class="bar-row" v-for="(b,i) in barData" :key="i">
-            <div class="bar-label">{{b.label}}</div>
-            <div class="bar-track"><div class="bar-fill" :style="{transitionDelay:(0.1+i*0.09)+'s'}"></div></div>
-            <div class="bar-value">{{b.value}}</div>
+          <div class="kpi-value" :class="k.cls">{{k.value}}</div>
+          <div class="kpi-trend" :class="k.trendCls">
+            <span v-if="k.trendCls==='up'" v-html="$icon('check')"></span>
+            {{k.trend}}
           </div>
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">Equipos por estado</div>
-            <div class="panel-sub">Distribución porcentual</div>
+      <div class="chart-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Distribución por tipo</div>
+              <div class="panel-sub">Cantidad de equipos por categoría</div>
+            </div>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-row" v-for="(b,i) in barData" :key="i">
+              <div class="bar-label">{{b.label}}</div>
+              <div class="bar-track"><div class="bar-fill" :style="{transitionDelay:(0.1+i*0.09)+'s'}"></div></div>
+              <div class="bar-value">{{b.value}}</div>
+            </div>
           </div>
         </div>
-        <div class="donut-wrap">
-          <svg class="donut-svg" viewBox="0 0 200 200">
-            <g transform="rotate(-90 100 100)">
-              <circle v-for="(s,i) in segments" :key="i" cx="100" cy="100" :r="r" fill="none"
-                :stroke="s.color" stroke-width="22" :stroke-dasharray="s.dasharray"
-                :stroke-dashoffset="s.offset" class="seg"
-                :transform="s.explode ? 'translate(0,0)' : ''"/>
-            </g>
-            <text class="donut-center" x="100" y="98">1,247</text>
-            <text class="donut-center-label" x="100" y="115">EQUIPOS</text>
-          </svg>
-          <div class="donut-legend">
-            <div class="legend-item" v-for="(s,i) in donutData" :key="i">
-              <span class="legend-dot" :style="{background:s.color}"></span>
-              <span class="legend-label">{{s.label}}</span>
-              <span class="legend-val">{{s.value}}%</span>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Equipos por estado</div>
+              <div class="panel-sub">Distribución porcentual</div>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 200 200">
+              <g transform="rotate(-90 100 100)">
+                <circle v-for="(s,i) in segments" :key="i" cx="100" cy="100" :r="r" fill="none"
+                  :stroke="s.color" stroke-width="22" :stroke-dasharray="s.dasharray"
+                  :stroke-dashoffset="s.offset" class="seg"/>
+              </g>
+              <text class="donut-center" x="100" y="98">{{formatNum($root.db.equipos.length)}}</text>
+              <text class="donut-center-label" x="100" y="115">EQUIPOS</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item" v-for="(s,i) in donutData" :key="i">
+                <span class="legend-dot" :style="{background:s.color}"></span>
+                <span class="legend-label">{{s.label}}</span>
+                <span class="legend-val">{{Math.round(s.value)}}%</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="chart-grid half">
-      <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title">Alertas <span class="count-badge">{{alertas.length}}</span></div>
+      <div class="chart-grid half">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Alertas <span class="count-badge">{{alertas.length}}</span></div>
+          </div>
+          <div>
+            <div v-for="(a,i) in alertas" :key="i" :class="['alert-row','sev-'+a.severidad]">
+              <div :class="['alert-icon', a.severidad==='amber'?'amber':a.severidad==='red'?'red':'gray']" v-html="$icon('alert')"></div>
+              <div class="alert-body">
+                <div class="alert-title">{{a.titulo}}</div>
+                <div class="alert-sub">{{a.sub}} · <span class="sn-tag">{{a.sn}}</span> · {{a.detalle}}</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <div v-for="(a,i) in alertas" :key="i" :class="['alert-row','sev-'+a.severidad]">
-            <div :class="['alert-icon', a.severidad==='amber'?'amber':a.severidad==='red'?'red':'gray']" v-html="$icon('alert')"></div>
-            <div class="alert-body">
-              <div class="alert-title">{{a.titulo}}</div>
-              <div class="alert-sub">{{a.sub}} · <span class="sn-tag">{{a.sn}}</span> · {{a.detalle}}</div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Actividad reciente</div>
+          </div>
+          <div>
+            <div class="activity-item" v-for="(a,i) in actividades" :key="i">
+              <div class="activity-text">{{a.texto}}</div>
+              <div class="activity-time">{{a.tiempo}}</div>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title">Actividad reciente</div>
-        </div>
-        <div>
-          <div class="activity-item" v-for="(a,i) in actividades" :key="i">
-            <div class="activity-text">{{a.texto}}</div>
-            <div class="activity-time">{{a.tiempo}}</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </template>
   </div>`
 };
 
@@ -1484,6 +1578,9 @@ const DashboardView = {
 const EquiposListView = {
   setup(){
     const router = VueRouter.useRouter();
+    const loading = ref(true);
+    onMounted(()=>{ setTimeout(()=> loading.value=false, 600); });
+
     const viewMode = ref('table');
     const filters = reactive({tipos:[],estados:[],edificio:'',piso:'',sala:'',fechaDesde:'',fechaHasta:''});
     const allSelected = ref(false);
@@ -1491,16 +1588,10 @@ const EquiposListView = {
     const page = ref(1);
     const perPage = 10;
 
-    const tipoOptions = ['Laptop','Desktop','Monitor','Impresora','Servidor','Switch','Otro'];
+    const tipoOptions = ['Laptop','Desktop','Monitor','Impresora','Servidor','Switch','Router','UPS'];
     const estadoOptions = [{v:'activo',l:'Activo'},{v:'reparacion',l:'Reparación'},{v:'baja',l:'Baja'},{v:'almacen',l:'Almacén'},{v:'prestamo',l:'Préstamo'}];
-    const pisosForEdificio = computed(()=>{
-      const ed = DB.ubicaciones.find(u=>u.edificio===filters.edificio);
-      return ed ? ed.pisos : [];
-    });
-    const salasForPiso = computed(()=>{
-      const p = pisosForEdificio.value.find(x=>x.piso===filters.piso);
-      return p ? p.salas : [];
-    });
+    const pisosForEdificio = computed(()=>{ const ed=DB.ubicaciones.find(u=>u.edificio===filters.edificio); return ed?ed.pisos:[]; });
+    const salasForPiso = computed(()=>{ const p=pisosForEdificio.value.find(x=>x.piso===filters.piso); return p?p.salas:[]; });
 
     const filtered = computed(()=>{
       return DB.equipos.filter(e => {
@@ -1520,6 +1611,8 @@ const EquiposListView = {
     });
     const totalPages = computed(()=> Math.max(1, Math.ceil(filtered.value.length/perPage)));
 
+    watch(filtered, ()=>{ page.value = 1; allSelected.value = false; selected.value = []; });
+
     const activeFilterTags = computed(()=>{
       const tags = [];
       filters.tipos.forEach(t=>tags.push({k:'tipo',v:t,label:t}));
@@ -1536,29 +1629,20 @@ const EquiposListView = {
       else if(t.k==='estado') filters.estados = filters.estados.filter(x=>x!==t.v);
       else filters[t.k] = '';
     };
-    const clearFilters = () => {
-      filters.tipos=[]; filters.estados=[]; filters.edificio=''; filters.piso=''; filters.sala=''; filters.fechaDesde=''; filters.fechaHasta='';
-    };
+    const clearFilters = () => { filters.tipos=[]; filters.estados=[]; filters.edificio=''; filters.piso=''; filters.sala=''; filters.fechaDesde=''; filters.fechaHasta=''; };
     const toggleTipo = (t) => { const i=filters.tipos.indexOf(t); if(i>-1) filters.tipos.splice(i,1); else filters.tipos.push(t); };
     const toggleEstado = (s) => { const i=filters.estados.indexOf(s); if(i>-1) filters.estados.splice(i,1); else filters.estados.push(s); };
 
-    const toggleAll = () => {
-      if(allSelected.value){ selected.value = []; allSelected.value=false; }
-      else { selected.value = paged.value.map(e=>e.id); allSelected.value=true; }
-    };
-    const toggleOne = (id) => {
-      const i=selected.value.indexOf(id);
-      if(i>-1) selected.value.splice(i,1); else selected.value.push(id);
-      allSelected.value = paged.value.length>0 && paged.value.every(e=>selected.value.includes(e.id));
-    };
+    const toggleAll = () => { if(allSelected.value){ selected.value=[]; allSelected.value=false; } else { selected.value=paged.value.map(e=>e.id); allSelected.value=true; } };
+    const toggleOne = (id) => { const i=selected.value.indexOf(id); if(i>-1) selected.value.splice(i,1); else selected.value.push(id); allSelected.value = paged.value.length>0 && paged.value.every(e=>selected.value.includes(e.id)); };
     const exportData = () => { toast.info('Exportando listado…'); setTimeout(()=>toast.success('Exportación completada (demo)'),900); };
     const goNew = () => router.push('/equipos/nuevo');
     const goDetail = (id) => router.push('/equipos/'+id);
     const editEq = (id,e) => { e.stopPropagation(); router.push('/equipos/'+id+'/editar'); };
     const delEq = (id,e) => { e.stopPropagation(); toast.warning('Función de eliminación no disponible en demo'); };
-    const goToPage = (p) => { if(p>=1 && p<=totalPages.value) page.value = p; };
+    const goToPage = (p) => { if(p>=1 && p<=totalPages.value) page.value=p; };
 
-    return { DB, viewMode, filters, tipoOptions, estadoOptions, pisosForEdificio, salasForPiso,
+    return { DB, loading, viewMode, filters, tipoOptions, estadoOptions, pisosForEdificio, salasForPiso,
       filtered, paged, totalPages, page, perPage, activeFilterTags, removeTag, clearFilters,
       toggleTipo, toggleEstado, allSelected, selected, toggleAll, toggleOne,
       exportData, goNew, goDetail, editEq, delEq, goToPage, estadoMeta };
@@ -1633,62 +1717,78 @@ const EquiposListView = {
       </span>
     </div>
 
-    <div v-if="viewMode==='table'" class="table-wrap">
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th class="ck"><input type="checkbox" class="row-ck" :checked="allSelected" @change="toggleAll"/></th>
-              <th>Nº Serie</th><th>Tipo</th><th>Marca / Modelo</th><th>Estado</th><th>Ubicación</th><th>Responsable</th><th style="text-align:right">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="e in paged" :key="e.id" @click="goDetail(e.id)" style="cursor:pointer">
-              <td class="ck" @click.stop><input type="checkbox" class="row-ck" :checked="selected.includes(e.id)" @change="toggleOne(e.id)"/></td>
-              <td><span class="sn-tag">{{e.sn}}</span></td>
-              <td><div class="type-cell"><span class="tic" v-html="$root.typeIconHtml(e.tipo)"></span><span class="tn">{{e.tipo}}</span></div></td>
-              <td><strong style="color:var(--gray-100)">{{e.marca}}</strong> {{e.modelo}}</td>
-              <td><span :class="['badge', estadoMeta(e.estado).cls]"><span class="bdot"></span>{{estadoMeta(e.estado).label}}</span></td>
-              <td style="font-size:12.5px;color:var(--gray-400)">{{e.ubicacion.sala}} · {{e.ubicacion.piso}}</td>
-              <td style="font-size:12.5px">{{e.responsable}}</td>
-              <td style="text-align:right" @click.stop>
-                <div class="row-actions" style="justify-content:flex-end">
-                  <div class="ra" @click="goDetail(e.id)" title="Ver detalle" v-html="$icon('eye')"></div>
-                  <div class="ra" @click="editEq(e.id,$event)" title="Editar" v-html="$icon('edit')"></div>
-                  <div class="ra danger" @click="delEq(e.id,$event)" title="Eliminar" v-html="$icon('trash')"></div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <template v-if="loading">
+      <div class="panel" style="padding:16px">
+        <div class="skeleton sk-row" v-for="i in 8" :key="i"></div>
       </div>
-      <div class="pagination">
-        <div class="pagination-info">Mostrando {{(page-1)*perPage+1}}–{{Math.min(page*perPage, filtered.length)}} de {{filtered.length}}</div>
-        <div class="pagination-pages">
-          <div :class="['pg-btn',{disabled:page<=1}]" @click="goToPage(page-1)">‹</div>
-          <template v-for="p in totalPages" :key="p">
-            <div v-if="p===1 || p===totalPages || (p>=page-1 && p<=page+1)" :class="['pg-btn',{active:p===page}]" @click="goToPage(p)">{{p}}</div>
-            <div v-else-if="p===page-2 || p===page+2" class="pg-btn" style="cursor:default">…</div>
-          </template>
-          <div :class="['pg-btn',{disabled:page>=totalPages}]" @click="goToPage(page+1)">›</div>
-        </div>
-      </div>
-    </div>
+    </template>
 
-    <div v-else class="eq-grid">
-      <div v-for="e in paged" :key="e.id" :class="['eq-card','st-'+e.estado]" @click="goDetail(e.id)">
-        <div class="eq-card-head">
-          <div class="eq-card-type"><span v-html="$root.typeIconHtml(e.tipo)"></span><span class="tn">{{e.tipo}}</span></div>
-          <span :class="['badge', estadoMeta(e.estado).cls]"><span class="bdot"></span>{{estadoMeta(e.estado).label}}</span>
-        </div>
-        <div class="eq-card-title">{{e.marca}} {{e.modelo}}</div>
-        <div class="eq-card-sn"><span class="sn-tag">{{e.sn}}</span></div>
-        <div class="eq-card-meta">
-          <div class="mrow"><span v-html="$icon('pin')"></span>{{e.ubicacion.sala}} · {{e.ubicacion.piso}}</div>
-          <div class="mrow"><span v-html="$icon('user')"></span>{{e.responsable}}</div>
+    <template v-else>
+      <div v-if="!filtered.length" class="panel">
+        <div class="empty-state">
+          <span v-html="$icon('inbox')"></span>
+          <div class="et">No se encontraron equipos</div>
+          <div class="es">Probá ajustar los filtros de búsqueda</div>
         </div>
       </div>
-    </div>
+
+      <div v-else-if="viewMode==='table'" class="table-wrap">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="ck"><input type="checkbox" class="row-ck" :checked="allSelected" @change="toggleAll"/></th>
+                <th>Nº Serie</th><th>Tipo</th><th>Marca / Modelo</th><th>Estado</th><th>Ubicación</th><th>Responsable</th><th style="text-align:right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="e in paged" :key="e.id" @click="goDetail(e.id)" style="cursor:pointer">
+                <td class="ck" @click.stop><input type="checkbox" class="row-ck" :checked="selected.includes(e.id)" @change="toggleOne(e.id)"/></td>
+                <td><span class="sn-tag">{{e.sn}}</span></td>
+                <td><div class="type-cell"><span class="tic" v-html="$root.typeIconHtml(e.tipo)"></span><span class="tn">{{e.tipo}}</span></div></td>
+                <td><strong style="color:var(--gray-100)">{{e.marca}}</strong> {{e.modelo}}</td>
+                <td><span :class="['badge', estadoMeta(e.estado).cls]"><span class="bdot"></span>{{estadoMeta(e.estado).label}}</span></td>
+                <td style="font-size:12.5px;color:var(--gray-400)">{{e.ubicacion.sala}} · {{e.ubicacion.piso}}</td>
+                <td style="font-size:12.5px">{{e.responsable}}</td>
+                <td style="text-align:right" @click.stop>
+                  <div class="row-actions" style="justify-content:flex-end">
+                    <div class="ra" @click="goDetail(e.id)" title="Ver detalle" v-html="$icon('eye')"></div>
+                    <div class="ra" @click="editEq(e.id,$event)" title="Editar" v-html="$icon('edit')"></div>
+                    <div class="ra danger" @click="delEq(e.id,$event)" title="Eliminar" v-html="$icon('trash')"></div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <div class="pagination-info">Mostrando {{(page-1)*perPage+1}}–{{Math.min(page*perPage, filtered.length)}} de {{filtered.length}}</div>
+          <div class="pagination-pages">
+            <div :class="['pg-btn',{disabled:page<=1}]" @click="goToPage(page-1)">‹</div>
+            <template v-for="p in totalPages" :key="p">
+              <div v-if="p===1 || p===totalPages || (p>=page-1 && p<=page+1)" :class="['pg-btn',{active:p===page}]" @click="goToPage(p)">{{p}}</div>
+              <div v-else-if="p===page-2 || p===page+2" class="pg-btn" style="cursor:default">…</div>
+            </template>
+            <div :class="['pg-btn',{disabled:page>=totalPages}]" @click="goToPage(page+1)">›</div>
+          </div>
+        </div>
+      </div>
+
+      <div v-else class="eq-grid">
+        <div v-for="e in paged" :key="e.id" :class="['eq-card','st-'+e.estado]" @click="goDetail(e.id)">
+          <div class="eq-card-head">
+            <div class="eq-card-type"><span v-html="$root.typeIconHtml(e.tipo)"></span><span class="tn">{{e.tipo}}</span></div>
+            <span :class="['badge', estadoMeta(e.estado).cls]"><span class="bdot"></span>{{estadoMeta(e.estado).label}}</span>
+          </div>
+          <div class="eq-card-title">{{e.marca}} {{e.modelo}}</div>
+          <div class="eq-card-sn"><span class="sn-tag">{{e.sn}}</span></div>
+          <div class="eq-card-meta">
+            <div class="mrow"><span v-html="$icon('pin')"></span>{{e.ubicacion.sala}} · {{e.ubicacion.piso}}</div>
+            <div class="mrow"><span v-html="$icon('user')"></span>{{e.responsable}}</div>
+          </div>
+        </div>
+      </div>
+    </template>
   </div>`
 };
 
@@ -1699,6 +1799,9 @@ const EquipoDetailView = {
   setup(){
     const route = VueRouter.useRoute();
     const router = VueRouter.useRouter();
+    const loading = ref(true);
+    onMounted(()=>{ setTimeout(()=> loading.value=false, 500); });
+
     const eq = computed(() => eqById(route.params.id) || DB.equipos[0]);
     const movs = computed(() => DB.movimientos.filter(m=>m.equipoId===eq.value.id));
     const mts = computed(() => DB.mantenimientos.filter(m=>m.equipoId===eq.value.id));
@@ -1706,7 +1809,7 @@ const EquipoDetailView = {
     const movIcon = (t) => ({asignacion:'user',transferencia:'move',reparacion:'wrench',retorno:'checkCircle'}[t]||'info');
     const printLabel = () => toast.info('Enviando etiqueta a impresora…');
     const downloadQR = () => toast.success('QR descargado (demo)');
-    return { eq, movs, mts, activeTab, movIcon, estadoMeta, formatMoney, printLabel, downloadQR, goBack:()=>router.push('/equipos') };
+    return { loading, eq, movs, mts, activeTab, movIcon, estadoMeta, formatMoney, printLabel, downloadQR, goBack:()=>router.push('/equipos') };
   },
   template:`
   <div>
@@ -1731,81 +1834,97 @@ const EquipoDetailView = {
       <div :class="['tab',{active:activeTab==='qr'}]" @click="activeTab='qr'">Código QR</div>
     </div>
 
-    <div v-if="activeTab==='info'" class="panel">
-      <div class="panel-head"><div class="panel-title">Información del equipo</div></div>
-      <div class="data-grid">
-        <div class="data-field"><span class="dl">Tipo</span><span class="dv">{{eq.tipo}}</span></div>
-        <div class="data-field"><span class="dl">Marca</span><span class="dv">{{eq.marca}}</span></div>
-        <div class="data-field"><span class="dl">Modelo</span><span class="dv">{{eq.modelo}}</span></div>
-        <div class="data-field"><span class="dl">Número de serie</span><span class="dv mono">{{eq.sn}}</span></div>
-        <div class="data-field"><span class="dl">Código interno</span><span class="dv mono">{{eq.codigoInterno}}</span></div>
-        <div class="data-field"><span class="dl">Estado</span><span class="dv"><span :class="['badge','lg',estadoMeta(eq.estado).cls]"><span class="bdot"></span>{{estadoMeta(eq.estado).label}}</span></span></div>
-        <div class="data-field"><span class="dl">Ubicación</span><span class="dv">{{eq.ubicacion.edificio}} · {{eq.ubicacion.piso}} · {{eq.ubicacion.sala}}</span></div>
-        <div class="data-field"><span class="dl">Responsable</span><span class="dv">{{eq.responsable}}</span></div>
-        <div class="data-field"><span class="dl">Proveedor</span><span class="dv">{{eq.proveedor}}</span></div>
-        <div class="data-field"><span class="dl">Factura</span><span class="dv mono">{{eq.factura}}</span></div>
-        <div class="data-field"><span class="dl">Costo</span><span class="dv mono">{{formatMoney(eq.costo)}}</span></div>
-        <div class="data-field"><span class="dl">Fecha de adquisición</span><span class="dv mono">{{eq.fechaAdquisicion}}</span></div>
-        <div class="data-field"><span class="dl">Garantía hasta</span><span class="dv mono">{{eq.fechaGarantia}}</span></div>
-        <div class="data-field"><span class="dl">Vida útil</span><span class="dv">{{eq.vidaUtil}} años</span></div>
-      </div>
-      <div style="margin-top:24px">
-        <div class="panel-sub" style="margin-bottom:10px">ESPECIFICACIONES TÉCNICAS</div>
-        <div class="spec-block">
-          <div v-for="(v,k) in eq.especificaciones" :key="k"><span class="sk">{{k}}:</span> <span class="sv">{{v}}</span></div>
-        </div>
-      </div>
-      <div v-if="eq.notas" style="margin-top:20px">
-        <div class="panel-sub" style="margin-bottom:8px">NOTAS</div>
-        <div style="font-size:13.5px;color:var(--gray-300);line-height:1.6">{{eq.notas}}</div>
-      </div>
-    </div>
+    <template v-if="loading">
+      <div class="panel"><div class="skeleton sk-line w90" v-for="i in 8" :key="i"></div></div>
+    </template>
 
-    <div v-if="activeTab==='mov'" class="panel">
-      <div class="panel-head"><div class="panel-title">Historial de movimientos</div></div>
-      <div class="timeline">
-        <div class="timeline-item" v-for="m in movs" :key="m.id">
-          <span class="tl-icon" v-html="$icon(movIcon(m.tipo))"></span>
-          <div class="tl-title">{{m.titulo}}</div>
-          <div class="tl-meta">{{m.fecha}} · Responsable: {{m.responsable}}</div>
-          <div class="tl-desc">{{m.descripcion}}</div>
+    <template v-else>
+      <div v-if="activeTab==='info'" class="panel">
+        <div class="panel-head"><div class="panel-title">Información del equipo</div></div>
+        <div class="data-grid">
+          <div class="data-field"><span class="dl">Tipo</span><span class="dv">{{eq.tipo}}</span></div>
+          <div class="data-field"><span class="dl">Marca</span><span class="dv">{{eq.marca}}</span></div>
+          <div class="data-field"><span class="dl">Modelo</span><span class="dv">{{eq.modelo}}</span></div>
+          <div class="data-field"><span class="dl">Número de serie</span><span class="dv mono">{{eq.sn}}</span></div>
+          <div class="data-field"><span class="dl">Código interno</span><span class="dv mono">{{eq.codigoInterno}}</span></div>
+          <div class="data-field"><span class="dl">Estado</span><span class="dv"><span :class="['badge','lg',estadoMeta(eq.estado).cls]"><span class="bdot"></span>{{estadoMeta(eq.estado).label}}</span></span></div>
+          <div class="data-field"><span class="dl">Ubicación</span><span class="dv">{{eq.ubicacion.edificio}} · {{eq.ubicacion.piso}} · {{eq.ubicacion.sala}}</span></div>
+          <div class="data-field"><span class="dl">Responsable</span><span class="dv">{{eq.responsable}}</span></div>
+          <div class="data-field"><span class="dl">Proveedor</span><span class="dv">{{eq.proveedor}}</span></div>
+          <div class="data-field"><span class="dl">Factura</span><span class="dv mono">{{eq.factura}}</span></div>
+          <div class="data-field"><span class="dl">Costo</span><span class="dv mono">{{formatMoney(eq.costo)}}</span></div>
+          <div class="data-field"><span class="dl">Fecha de adquisición</span><span class="dv mono">{{eq.fechaAdquisicion}}</span></div>
+          <div class="data-field"><span class="dl">Garantía hasta</span><span class="dv mono">{{eq.fechaGarantia}}</span></div>
+          <div class="data-field"><span class="dl">Vida útil</span><span class="dv">{{eq.vidaUtil}} años</span></div>
+        </div>
+        <div style="margin-top:24px">
+          <div class="panel-sub" style="margin-bottom:10px">ESPECIFICACIONES TÉCNICAS</div>
+          <div class="spec-block">
+            <div v-for="(v,k) in eq.especificaciones" :key="k"><span class="sk">{{k}}:</span> <span class="sv">{{v}}</span></div>
+          </div>
+        </div>
+        <div v-if="eq.notas" style="margin-top:20px">
+          <div class="panel-sub" style="margin-bottom:8px">NOTAS</div>
+          <div style="font-size:13.5px;color:var(--gray-300);line-height:1.6">{{eq.notas}}</div>
         </div>
       </div>
-    </div>
 
-    <div v-if="activeTab==='mt'" class="panel">
-      <div class="panel-head"><div class="panel-title">Mantenimientos registrados</div></div>
-      <div class="table-wrap">
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead><tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th>Técnico</th><th>Estado</th><th style="text-align:right">Costo</th></tr></thead>
-            <tbody>
-              <tr v-for="m in mts" :key="m.id">
-                <td style="font-family:var(--font-mono);font-size:12px">{{m.fechaEjecucion || m.fechaProgramada}}</td>
-                <td><span :class="['badge', m.tipo==='Preventivo'?'blue':'gray']">{{m.tipo}}</span></td>
-                <td style="max-width:320px">{{m.descripcion}}</td>
-                <td>{{m.tecnico}}</td>
-                <td><span :class="['badge', m.estado==='Completado'?'active':m.estado==='Pendiente'?'repair':m.estado==='En proceso'?'blue':'gray']"><span class="bdot"></span>{{m.estado}}</span></td>
-                <td style="text-align:right;font-family:var(--font-mono)">{{m.costo ? formatMoney(m.costo) : '—'}}</td>
-              </tr>
-            </tbody>
-          </table>
+      <div v-if="activeTab==='mov'" class="panel">
+        <div class="panel-head"><div class="panel-title">Historial de movimientos</div></div>
+        <div v-if="movs.length" class="timeline">
+          <div class="timeline-item" v-for="m in movs" :key="m.id">
+            <span class="tl-icon" v-html="$icon(movIcon(m.tipo))"></span>
+            <div class="tl-title">{{m.titulo}}</div>
+            <div class="tl-meta">{{m.fecha}} · Responsable: {{m.responsable}}</div>
+            <div class="tl-desc">{{m.descripcion}}</div>
+          </div>
+        </div>
+        <div v-else class="empty-state">
+          <span v-html="$icon('move')"></span>
+          <div class="et">Sin movimientos registrados</div>
+          <div class="es">Este equipo aún no tiene historial de movimientos</div>
         </div>
       </div>
-    </div>
 
-    <div v-if="activeTab==='qr'" class="panel">
-      <div class="qr-wrap">
-        <svg class="qr-svg" :viewBox="'0 0 210 210'" width="200" height="200">
-          <rect v-for="(c,i) in $root.qrCells(eq.sn)" :key="i" v-if="c" :x="(i%21)*9+6" :y="Math.floor(i/21)*9+6" width="9" height="9"/>
-        </svg>
-        <div class="qr-desc">Escaneá este código para acceder rápidamente a la ficha de este equipo. El código contiene el identificador único <strong style="color:var(--gray-300)">{{eq.sn}}</strong>.</div>
-        <div style="display:flex;gap:10px">
-          <button class="btn btn-outline" @click="downloadQR"><span class="ic" v-html="$icon('download')"></span>Descargar QR</button>
-          <button class="btn btn-primary" @click="printLabel"><span class="ic" v-html="$icon('printer')"></span>Imprimir etiqueta</button>
+      <div v-if="activeTab==='mt'" class="panel">
+        <div class="panel-head"><div class="panel-title">Mantenimientos registrados</div></div>
+        <div v-if="mts.length" class="table-wrap">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th>Técnico</th><th>Estado</th><th style="text-align:right">Costo</th></tr></thead>
+              <tbody>
+                <tr v-for="m in mts" :key="m.id">
+                  <td style="font-family:var(--font-mono);font-size:12px">{{m.fechaEjecucion || m.fechaProgramada}}</td>
+                  <td><span :class="['badge', m.tipo==='Preventivo'?'blue':'gray']">{{m.tipo}}</span></td>
+                  <td style="max-width:320px">{{m.descripcion}}</td>
+                  <td>{{m.tecnico}}</td>
+                  <td><span :class="['badge', m.estado==='Completado'?'active':m.estado==='Pendiente'?'repair':m.estado==='En proceso'?'blue':'gray']"><span class="bdot"></span>{{m.estado}}</span></td>
+                  <td style="text-align:right;font-family:var(--font-mono)">{{m.costo ? formatMoney(m.costo) : '—'}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div v-else class="empty-state">
+          <span v-html="$icon('wrench')"></span>
+          <div class="et">Sin mantenimientos registrados</div>
+          <div class="es">Este equipo aún no tiene mantenimientos asociados</div>
         </div>
       </div>
-    </div>
+
+      <div v-if="activeTab==='qr'" class="panel">
+        <div class="qr-wrap">
+          <svg class="qr-svg" :viewBox="'0 0 210 210'" width="200" height="200">
+            <rect v-for="(c,i) in $root.qrCells(eq.sn)" :key="i" v-if="c" :x="(i%21)*9+6" :y="Math.floor(i/21)*9+6" width="9" height="9" class="b"/>
+          </svg>
+          <div class="qr-desc">Escaneá este código para acceder rápidamente a la ficha de este equipo. El código contiene el identificador único <strong style="color:var(--gray-300)">{{eq.sn}}</strong>.</div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-outline" @click="downloadQR"><span class="ic" v-html="$icon('download')"></span>Descargar QR</button>
+            <button class="btn btn-primary" @click="printLabel"><span class="ic" v-html="$icon('printer')"></span>Imprimir etiqueta</button>
+          </div>
+        </div>
+      </div>
+    </template>
   </div>`
 };
 
@@ -1836,7 +1955,7 @@ const EquipoFormView = {
       });
     }
 
-    const tipoOptions = ['Laptop','Desktop','Monitor','Impresora','Servidor','Switch','Router','UPS','Teléfono','Tablet','Otro'];
+    const tipoOptions = ['Laptop','Desktop','Monitor','Impresora','Servidor','Switch','Router','UPS'];
     const estadoOptions = [{v:'activo',l:'Activo'},{v:'almacen',l:'En Almacén'},{v:'reparacion',l:'En Reparación'},{v:'prestamo',l:'En Préstamo'}];
     const pisosForEdificio = computed(()=>{ const ed=DB.ubicaciones.find(u=>u.edificio===form.edificio); return ed?ed.pisos:[]; });
     const salasForPiso = computed(()=>{ const p=pisosForEdificio.value.find(x=>x.piso===form.piso); return p?p.salas:[]; });
@@ -1854,7 +1973,11 @@ const EquipoFormView = {
     });
     const isValid = computed(()=> !form.tipo || !form.marca || !form.modelo || !form.sn ? false : Object.keys(errors.value).length===0);
     const snToUpper = () => { form.sn = form.sn.toUpperCase(); };
-    const genCodigo = () => { form.codigoInterno = 'INV-'+(form.tipo||'EQ').slice(0,2).toUpperCase()+'-'+Math.floor(Math.random()*900+100); toast.info('Código generado'); };
+    const genCodigo = () => {
+      const tipoMap = {Laptop:'LP',Desktop:'DT',Monitor:'MN',Impresora:'IM',Servidor:'SR',Switch:'SW',Router:'RT',UPS:'UP'};
+      form.codigoInterno = 'INV-'+(tipoMap[form.tipo]||'EQ')+'-'+String(Math.floor(Math.random()*900+100));
+      toast.info('Código generado');
+    };
 
     const saving = ref(false);
     const save = () => {
@@ -1902,7 +2025,7 @@ const EquipoFormView = {
           </div>
           <div class="form-group">
             <label class="form-label">Modelo <span class="req">*</span></label>
-            <input class="form-input" :class="{err:errors.modelo}" v-model="form.modelo" placeholder="Latitude 5540"/>
+            <input class="form-input" :class="{err:errors.modelo}" v-model="form.modelo" placeholder="Latitude 5440"/>
             <div class="form-error" v-if="errors.modelo">{{errors.modelo}}</div>
           </div>
         </div>
@@ -1911,7 +2034,7 @@ const EquipoFormView = {
             <label class="form-label">Número de serie <span class="req">*</span></label>
             <input class="form-input" :class="{err:errors.sn}" v-model="form.sn" @input="snToUpper" placeholder="SN-2024-LP-0001" style="font-family:var(--font-mono);text-transform:uppercase"/>
             <div class="form-error" v-if="errors.sn">{{errors.sn}}</div>
-            <div class="form-hint" v-else>Formato: solo mayúsculas, números y guiones</div>
+            <div class="form-hint" v-else>Formato: SN-AAAA-TIPO-NNNN (LP, DT, MN, IM, SR, SW, RT, UPS)</div>
           </div>
           <div class="form-group">
             <label class="form-label">Código interno <span class="opt">(opcional)</span></label>
@@ -2016,10 +2139,7 @@ const EquipoFormView = {
       <div style="display:flex;gap:12px;justify-content:flex-end;position:sticky;bottom:0;padding:16px 0;background:linear-gradient(transparent,var(--bg-deep) 30%)">
         <button type="button" class="btn btn-ghost" @click="goBack">Cancelar</button>
         <button type="submit" class="btn btn-primary btn-lg" :disabled="!isValid || saving">
-          <span v-if="saving" style="display:inline-flex;gap:6px;align-items:center">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="animation:sync 0.8s linear infinite"><path d="M21 12a9 9 0 1 1-6.2-8.5"/></svg>
-            Guardando…
-          </span>
+          <span v-if="saving" class="btn-loading"><span class="spinner"></span> Guardando…</span>
           <span v-else>{{isEdit?'Guardar cambios':'Registrar equipo'}}</span>
         </button>
       </div>
@@ -2032,6 +2152,8 @@ const EquipoFormView = {
    ============================================================ */
 const MantenimientosView = {
   setup(){
+    const loading = ref(true);
+    onMounted(()=>{ setTimeout(()=> loading.value=false, 500); });
     const tab = ref('pendientes');
     const counts = {
       pendientes: DB.mantenimientos.filter(m=>m.estado==='Pendiente').length,
@@ -2043,11 +2165,11 @@ const MantenimientosView = {
       if(tab.value==='completados') return DB.mantenimientos.filter(m=>m.estado==='Completado');
       return DB.mantenimientos.filter(m=>m.estado!=='Completado');
     });
-    const stCls = (s) => ({'Pendiente':'st-pending','En proceso':'st-progress','Completado':'st-done','Cancelado':'st-cancel'}[s]||'st-pending');
+    const stCls = (s) => 'st-'+s.split(' ')[0];
     const stBadge = (s) => ({'Pendiente':'repair','En proceso':'blue','Completado':'active','Cancelado':'retired'}[s]||'gray');
     const eqName = (id) => { const e=eqById(id); return e ? e.marca+' '+e.modelo : '—'; };
     const eqSn = (id) => { const e=eqById(id); return e ? e.sn : '—'; };
-    return { tab, counts, filtered, stCls, stBadge, eqName, eqSn, formatMoney };
+    return { loading, tab, counts, filtered, stCls, stBadge, eqName, eqSn, formatMoney };
   },
   template:`
   <div>
@@ -2067,31 +2189,41 @@ const MantenimientosView = {
       <div :class="['tab',{active:tab==='todos'}]" @click="tab='todos'">Todos ({{counts.todos}})</div>
     </div>
 
-    <div v-if="filtered.length">
-      <div v-for="m in filtered" :key="m.id" :class="['mt-card', stCls(m.estado)]">
-        <div class="mt-head">
-          <div>
-            <div class="mt-title">{{m.tipo}} · {{eqName(m.equipoId)}}</div>
-            <div class="mt-eq"><span class="sn-tag">{{eqSn(m.equipoId)}}</span></div>
+    <template v-if="loading">
+      <div class="panel" v-for="i in 3" :key="i" style="margin-bottom:12px">
+        <div class="skeleton sk-line w50" style="height:18px;margin-bottom:12px"></div>
+        <div class="skeleton sk-line w90"></div>
+        <div class="skeleton sk-line w70"></div>
+      </div>
+    </template>
+
+    <template v-else>
+      <div v-if="filtered.length">
+        <div v-for="m in filtered" :key="m.id" :class="['mt-card', stCls(m.estado)]">
+          <div class="mt-head">
+            <div>
+              <div class="mt-title">{{m.tipo}} · {{eqName(m.equipoId)}}</div>
+              <div class="mt-eq"><span class="sn-tag">{{eqSn(m.equipoId)}}</span></div>
+            </div>
+            <span :class="['badge', stBadge(m.estado)]"><span class="bdot"></span>{{m.estado}}</span>
           </div>
-          <span :class="['badge', stBadge(m.estado)]"><span class="bdot"></span>{{m.estado}}</span>
-        </div>
-        <div class="mt-desc">{{m.descripcion}}</div>
-        <div class="mt-meta">
-          <div class="mr"><span v-html="$icon('calendar')"></span><span class="ml">Programado:</span>{{m.fechaProgramada}}</div>
-          <div class="mr" v-if="m.fechaEjecucion"><span v-html="$icon('check')"></span><span class="ml">Ejecutado:</span>{{m.fechaEjecucion}}</div>
-          <div class="mr"><span v-html="$icon('user')"></span><span class="ml">Técnico:</span>{{m.tecnico}}</div>
-          <div class="mr" v-if="m.costo"><span v-html="$icon('dollar')"></span><span class="ml">Costo:</span>{{formatMoney(m.costo)}}</div>
+          <div class="mt-desc">{{m.descripcion}}</div>
+          <div class="mt-meta">
+            <div class="mr"><span v-html="$icon('calendar')"></span><span class="ml">Programado:</span>{{m.fechaProgramada}}</div>
+            <div class="mr" v-if="m.fechaEjecucion"><span v-html="$icon('check')"></span><span class="ml">Ejecutado:</span>{{m.fechaEjecucion}}</div>
+            <div class="mr"><span v-html="$icon('user')"></span><span class="ml">Técnico:</span>{{m.tecnico}}</div>
+            <div class="mr" v-if="m.costo"><span v-html="$icon('dollar')"></span><span class="ml">Costo:</span>{{formatMoney(m.costo)}}</div>
+          </div>
         </div>
       </div>
-    </div>
-    <div v-else class="panel">
-      <div class="empty-state">
-        <span v-html="$icon('wrench')"></span>
-        <div class="et">No hay mantenimientos en esta categoría</div>
-        <div class="es">Los mantenimientos programados aparecerán aquí</div>
+      <div v-else class="panel">
+        <div class="empty-state">
+          <span v-html="$icon('wrench')"></span>
+          <div class="et">No hay mantenimientos en esta categoría</div>
+          <div class="es">Los mantenimientos programados aparecerán aquí</div>
+        </div>
       </div>
-    </div>
+    </template>
   </div>`
 };
 
@@ -2100,6 +2232,8 @@ const MantenimientosView = {
    ============================================================ */
 const ReportesView = {
   setup(){
+    const loading = ref(true);
+    onMounted(()=>{ setTimeout(()=> loading.value=false, 400); });
     const reports = [
       {ic:'file',t:'Inventario completo',d:'Exportá el listado completo de equipos con todos los campos: identificación, ubicación, responsable, especificaciones, costos y fechas.'},
       {ic:'shield',t:'Equipos por estado',d:'Distribución y detalle filtrado por estado operativo. Identificá equipos activos, en reparación, almacén, préstamo o dados de baja.'},
@@ -2111,7 +2245,7 @@ const ReportesView = {
       toast.info('Generando reporte…');
       setTimeout(()=>{ generating.value=null; toast.success('Reporte generado: '+reports[idx].t+' ('+fmt+')'); }, 1100);
     };
-    return { reports, generating, generate };
+    return { loading, reports, generating, generate };
   },
   template:`
   <div>
@@ -2122,29 +2256,31 @@ const ReportesView = {
       </div>
     </div>
 
-    <div class="report-grid">
-      <div class="report-card" v-for="(r,i) in reports" :key="i">
-        <div class="report-icon" v-html="$icon(r.ic)"></div>
-        <h3>{{r.t}}</h3>
-        <p>{{r.d}}</p>
-        <div class="report-formats">
-          <button class="btn btn-outline btn-sm" @click="generate(i,'Excel')" :disabled="generating===i+'-Excel'">
-            <span v-if="generating===i+'-Excel'" style="display:inline-flex;gap:5px;align-items:center">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="animation:sync 0.8s linear infinite"><path d="M21 12a9 9 0 1 1-6.2-8.5"/></svg>
-              Generando…
-            </span>
-            <span v-else><span class="ic" v-html="$icon('file')"></span>Excel</span>
-          </button>
-          <button class="btn btn-primary btn-sm" @click="generate(i,'PDF')" :disabled="generating===i+'-PDF'">
-            <span v-if="generating===i+'-PDF'" style="display:inline-flex;gap:5px;align-items:center">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="animation:sync 0.8s linear infinite"><path d="M21 12a9 9 0 1 1-6.2-8.5"/></svg>
-              Generando…
-            </span>
-            <span v-else><span class="ic" v-html="$icon('download')"></span>PDF</span>
-          </button>
+    <template v-if="loading">
+      <div class="report-grid">
+        <div class="skeleton sk-panel" v-for="i in 3" :key="i" style="height:240px"></div>
+      </div>
+    </template>
+
+    <template v-else>
+      <div class="report-grid">
+        <div class="report-card" v-for="(r,i) in reports" :key="i">
+          <div class="report-icon" v-html="$icon(r.ic)"></div>
+          <h3>{{r.t}}</h3>
+          <p>{{r.d}}</p>
+          <div class="report-formats">
+            <button class="btn btn-outline btn-sm" @click="generate(i,'Excel')" :disabled="generating===i+'-Excel'">
+              <span v-if="generating===i+'-Excel'" class="btn-loading"><span class="spinner blue"></span> Generando…</span>
+              <span v-else><span class="ic" v-html="$icon('file')"></span>Excel</span>
+            </button>
+            <button class="btn btn-primary btn-sm" @click="generate(i,'PDF')" :disabled="generating===i+'-PDF'">
+              <span v-if="generating===i+'-PDF'" class="btn-loading"><span class="spinner"></span> Generando…</span>
+              <span v-else><span class="ic" v-html="$icon('download')"></span>PDF</span>
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </template>
   </div>`
 };
 
@@ -2153,11 +2289,12 @@ const ReportesView = {
    ============================================================ */
 const UsuariosView = {
   setup(){
-    const showModal = ref(false);
+    const loading = ref(true);
+    onMounted(()=>{ setTimeout(()=> loading.value=false, 400); });
     const rolBadge = (r) => ({admin:'blue',tecnico:'active',consulta:'gray'}[r]||'gray');
     const rolLabel = (r) => ({admin:'Administrador',tecnico:'Técnico',consulta:'Consulta'}[r]||r);
     const nuevo = () => { toast.info('Modal de creación (demo)'); };
-    return { DB, showModal, rolBadge, rolLabel, nuevo };
+    return { DB, loading, rolBadge, rolLabel, nuevo };
   },
   template:`
   <div>
@@ -2171,35 +2308,43 @@ const UsuariosView = {
       </div>
     </div>
 
-    <div class="table-wrap">
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead>
-            <tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Último acceso</th><th style="text-align:right">Acciones</th></tr>
-          </thead>
-          <tbody>
-            <tr v-for="u in DB.usuarios" :key="u.id">
-              <td>
-                <div style="display:flex;align-items:center;gap:10px">
-                  <div class="user-avatar" style="width:30px;height:30px;font-size:13px">{{u.nombre.charAt(0)}}</div>
-                  <strong style="color:var(--gray-100)">{{u.nombre}}</strong>
-                </div>
-              </td>
-              <td style="font-family:var(--font-mono);font-size:12.5px">{{u.email}}</td>
-              <td><span :class="['badge', rolBadge(u.rol)]"><span class="bdot"></span>{{rolLabel(u.rol)}}</span></td>
-              <td><span :class="['badge', u.estado==='activo'?'active':'gray']"><span class="bdot"></span>{{u.estado==='activo'?'Activo':'Inactivo'}}</span></td>
-              <td style="font-family:var(--font-mono);font-size:12px;color:var(--gray-400)">{{u.ultimoAcceso}}</td>
-              <td style="text-align:right">
-                <div class="row-actions" style="justify-content:flex-end">
-                  <div class="ra" title="Editar" v-html="$icon('edit')"></div>
-                  <div class="ra danger" title="Eliminar" v-html="$icon('trash')"></div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <template v-if="loading">
+      <div class="panel" style="padding:16px">
+        <div class="skeleton sk-row" v-for="i in 5" :key="i"></div>
       </div>
-    </div>
+    </template>
+
+    <template v-else>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Último acceso</th><th style="text-align:right">Acciones</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="u in DB.usuarios" :key="u.id">
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div class="user-avatar" style="width:30px;height:30px;font-size:13px">{{u.nombre.charAt(0)}}</div>
+                    <strong style="color:var(--gray-100)">{{u.nombre}}</strong>
+                  </div>
+                </td>
+                <td style="font-family:var(--font-mono);font-size:12.5px">{{u.email}}</td>
+                <td><span :class="['badge', rolBadge(u.rol)]"><span class="bdot"></span>{{rolLabel(u.rol)}}</span></td>
+                <td><span :class="['badge', u.estado==='activo'?'active':'gray']"><span class="bdot"></span>{{u.estado==='activo'?'Activo':'Inactivo'}}</span></td>
+                <td style="font-family:var(--font-mono);font-size:12px;color:var(--gray-400)">{{u.ultimoAcceso}}</td>
+                <td style="text-align:right">
+                  <div class="row-actions" style="justify-content:flex-end">
+                    <div class="ra" title="Editar" v-html="$icon('edit')"></div>
+                    <div class="ra danger" title="Eliminar" v-html="$icon('trash')"></div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </template>
   </div>`
 };
 
@@ -2222,6 +2367,9 @@ const SearchModal = {
     const close = () => { ui.searchOpen=false; q.value=''; };
     const go = (id) => { close(); router.push('/equipos/'+id); };
     const onInput = (e) => { if(e.key==='Enter' && results.value.length) go(results.value[0].id); };
+    onMounted(()=>{
+      nextTick(()=>{ const inp = document.querySelector('.search-input-wrap input'); if(inp) inp.focus(); });
+    });
     return { q, results, close, go, onInput, estadoMeta };
   },
   template:`
@@ -2229,7 +2377,7 @@ const SearchModal = {
     <div class="search-box">
       <div class="search-input-wrap">
         <span v-html="$icon('search')"></span>
-        <input ref="qinput" type="text" v-model="q" placeholder="Buscar equipos, series, ubicaciones…" @keydown.esc="close" @keydown.enter="onInput"/>
+        <input type="text" v-model="q" placeholder="Buscar equipos, series, ubicaciones…" @keydown.esc="close" @keydown.enter="onInput"/>
         <span class="esc">ESC</span>
       </div>
       <div class="search-results">
@@ -2260,14 +2408,15 @@ const SearchModal = {
 const App = {
   components:{SplashScreen,ToastHost,SearchModal},
   setup(){
-    provide('toast', toast);
+    provide(AUTH_KEY, auth);
+    provide(TOAST_KEY, toast);
     const showSplash = ref(true);
     onMounted(()=>{ setTimeout(()=>{ showSplash.value=false; }, 4000); });
     const scrollToId = (id) => { const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); };
     const iconSvg = (name) => iconFor(name);
     const typeIconHtml = (tipo) => typeIcon(tipo);
     const qrCells = (text) => generateQR(text);
-    return { showSplash, scrollToId, iconSvg, typeIconHtml, qrCells, toggleSidebar, toastStore, ui };
+    return { showSplash, scrollToId, iconSvg, typeIconHtml, qrCells, toggleSidebar, toastStore, ui, db:DB };
   },
   template:`
   <div class="noise-overlay"></div>
