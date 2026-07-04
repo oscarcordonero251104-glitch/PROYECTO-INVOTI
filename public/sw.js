@@ -1,9 +1,10 @@
 /* INVTEC Service Worker — offline-first PWA */
-const CACHE = 'invtec-v2';
+const CACHE = 'invtec-v3';
 const ASSETS = [
   '/invtec.html',
   '/manifest.json',
   '/logo-enatrel.png',
+  '/logo-enatrel-dark.png',
   'https://unpkg.com/vue@3/dist/vue.global.prod.js',
   'https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js',
   'https://unpkg.com/dexie@3/dist/dexie.min.js',

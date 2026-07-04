@@ -12,7 +12,7 @@
   "categories": ["productivity", "business", "utilities"],
   "icons": [
     {
-      "src": "/logo-enatrel.png",
+      "src": "/logo-enatrel-dark.png",
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
