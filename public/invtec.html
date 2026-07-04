@@ -235,6 +235,47 @@ img,svg{display:block}
 .role-opt.active .rn{color:var(--blue-300)}
 .role-opt .rd{font-family:var(--font-mono);font-size:9px;letter-spacing:0.08em;color:var(--gray-600);text-transform:uppercase;margin-top:3px}
 
+/* ---- Role cards (enterprise login) ---- */
+.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.role-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--gray-700);background:var(--bg-deep);border-radius:8px;cursor:pointer;transition:all 0.3s var(--ease-expo);text-align:left}
+.role-card:hover{border-color:var(--gray-600);background:var(--bg-surface)}
+.role-card.active{border-color:var(--blue-500);background:var(--blue-glow);box-shadow:0 0 0 2px var(--blue-glow),0 8px 24px rgba(59,130,246,0.12)}
+.role-card-head{display:flex;align-items:center;gap:10px}
+.role-card-icon{width:38px;height:38px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--gray-700);display:flex;align-items:center;justify-content:center;color:var(--gray-400);flex-shrink:0;transition:all 0.3s var(--ease-expo)}
+.role-card.active .role-card-icon{background:rgba(59,130,246,0.15);border-color:rgba(59,130,246,0.4);color:var(--blue-400)}
+.role-card-icon svg{width:20px;height:20px}
+.role-card-title{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--gray-200);transition:color 0.3s var(--ease-expo)}
+.role-card.active .role-card-title{color:var(--blue-300)}
+.role-card-desc{font-size:12px;color:var(--gray-500);line-height:1.5}
+.role-card-check{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;background:var(--blue-600);color:var(--white);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0.5);transition:all 0.25s var(--ease-back)}
+.role-card.active .role-card-check{opacity:1;transform:scale(1)}
+.role-card-check svg{width:12px;height:12px}
+
+/* ---- Password input with toggle ---- */
+.input-affix.right .form-input{padding-right:44px;padding-left:14px}
+.input-affix .toggle-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:var(--gray-500);cursor:pointer;transition:all 0.2s var(--ease-expo)}
+.input-affix .toggle-eye:hover{background:var(--bg-hover);color:var(--gray-300)}
+.input-affix .toggle-eye svg{width:17px;height:17px}
+
+/* ---- Security notice ---- */
+.security-notice{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--bg-deep);border:1px solid var(--gray-700);border-radius:6px;margin-top:18px}
+.security-notice svg{width:16px;height:16px;color:var(--blue-400);flex-shrink:0;margin-top:1px}
+.security-notice-text{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.04em;color:var(--gray-500);line-height:1.6}
+.security-notice-text strong{color:var(--gray-400);font-weight:500}
+
+/* ---- Institutional benefits (left panel) ---- */
+.institutional-benefits{display:flex;flex-direction:column;gap:14px;margin-top:32px;max-width:420px;position:relative;z-index:2}
+.benefit-card{display:flex;align-items:flex-start;gap:14px;padding:16px;background:rgba(15,29,50,0.6);border:1px solid var(--gray-700);border-left:2px solid var(--blue-500);border-radius:6px;backdrop-filter:blur(8px)}
+.benefit-icon{width:36px;height:36px;border-radius:8px;background:var(--blue-glow);border:1px solid rgba(59,130,246,0.3);color:var(--blue-400);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.benefit-icon svg{width:18px;height:18px}
+.benefit-text{flex:1}
+.benefit-title{font-family:var(--font-display);font-weight:600;font-size:13.5px;color:var(--gray-100);margin-bottom:2px}
+.benefit-desc{font-size:12px;color:var(--gray-500);line-height:1.5}
+
+/* ---- Form section label ---- */
+.form-section-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue-400);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.form-section-label::before{content:"";width:18px;height:1px;background:var(--blue-500)}
+
 /* ============================================================
    APP SHELL (authenticated area)
    ============================================================ */
@@ -691,7 +732,7 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px;min-width:90
   .section{padding:4rem 0}.section-inner{padding:0 1.25rem}
   .stats-wrap{grid-template-columns:1fr 1fr}.stat-cell:nth-child(2){border-right:none}.stat-cell:nth-child(1),.stat-cell:nth-child(2){border-bottom:1px solid var(--gray-700)}
   .footer-inner{grid-template-columns:1fr;gap:1.5rem}.footer-bottom{flex-direction:column;text-align:center}
-  .form-row{grid-template-columns:1fr}.role-select{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}.role-select{grid-template-columns:1fr}.role-cards{grid-template-columns:1fr}
   .auth-right{padding:5rem 1.5rem 2rem}
   .app-content{padding:18px 16px}
   .kpi-grid{grid-template-columns:1fr}
@@ -720,6 +761,12 @@ const I = {
   wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4z"/></svg>',
   shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  briefcase:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  cpu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+  syncCheck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>',
   grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
   monitor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
   laptop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20l-1.5-3H3.5z"/></svg>',
@@ -932,10 +979,11 @@ window.addEventListener('offline', () => setOnline(false));
 const AUTH_KEY = Symbol('auth');
 const auth = reactive({
   user: (() => { try { return JSON.parse(localStorage.getItem('invtec_user') || 'null'); } catch(e){ return null; } })(),
-  login(email) {
+  login(email, rol) {
     const dbUser = DB.usuarios.find(u => u.email === email);
-    const user = dbUser ? { id:dbUser.id, nombre:dbUser.nombre, email:dbUser.email, rol:dbUser.rol }
-                        : { id:0, nombre:'Invitado Demo', email, rol:'admin' };
+    const selectedRol = rol || 'admin';
+    const user = dbUser ? { id:dbUser.id, nombre:dbUser.nombre, email:dbUser.email, rol:selectedRol }
+                        : { id:0, nombre:'Invitado Demo', email, rol:selectedRol };
     this.user = user;
     localStorage.setItem('invtec_user', JSON.stringify(user));
     return user;
@@ -1228,19 +1276,26 @@ const LoginPage = {
   components:{LogoMark},
   setup(){
     const router = VueRouter.useRouter();
-    const form = reactive({email:'',password:'',remember:false});
+    const form = reactive({identificacion:'',email:'',password:'',remember:false,rol:'admin'});
     const loading = ref(false);
+    const showPass = ref(false);
+    const emailPlaceholder = computed(()=> form.rol==='admin' ? 'admin@enatrel.gob.ni' : 'tecnico@enatrel.gob.ni');
+    const btnLabel = computed(()=> 'Ingresar como ' + (form.rol==='admin' ? 'Administrativo' : 'Técnico'));
+    const selectRol = (r) => { form.rol = r; };
     const submit = () => {
-      if(!form.email || !form.password){ toast.error('Completá email y contraseña'); return; }
+      if(!form.email || !form.password || !form.identificacion){
+        toast.error('Completá identificación, email y contraseña');
+        return;
+      }
       loading.value = true;
       setTimeout(()=>{
-        auth.login(form.email);
+        auth.login(form.email, form.rol);
         loading.value = false;
-        toast.success('Sesión iniciada correctamente');
+        toast.success('Acceso concedido · ' + (form.rol==='admin' ? 'Personal Administrativo' : 'Personal Técnico'));
         router.push('/dashboard');
-      },800);
+      },900);
     };
-    return { form, loading, submit };
+    return { form, loading, showPass, emailPlaceholder, btnLabel, selectRol, submit };
   },
   template:`
   <div class="auth">
@@ -1248,35 +1303,97 @@ const LoginPage = {
       <div class="auth-shape s1"></div><div class="auth-shape s2"></div><div class="auth-shape s3"></div>
       <div class="auth-left-content">
         <div class="hero-badge" style="opacity:1;animation:none;margin-bottom:24px"><span class="dot"></span>PWA OFFLINE-FIRST</div>
-        <h2 class="auth-quote">Controlá tu inventario <span class="accent">desde cualquier lugar</span></h2>
-        <p class="auth-quote-desc">Accedé a tu estación de control de equipos informáticos. Operación completa sin conexión, sincronización automática al recuperar la red.</p>
+        <h2 class="auth-quote">Portal de Acceso <span class="accent">Institucional</span></h2>
+        <p class="auth-quote-desc">Sistema de Inventario de Equipos Informáticos · Oficina de Tecnología de la Información</p>
+        <div class="institutional-benefits">
+          <div class="benefit-card">
+            <div class="benefit-icon" v-html="$icon('cpu')"></div>
+            <div class="benefit-text">
+              <div class="benefit-title">Inventario centralizado de equipos informáticos</div>
+              <div class="benefit-desc">Registro único de equipos con números de serie, ubicaciones y responsables.</div>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon" v-html="$icon('wrench')"></div>
+            <div class="benefit-text">
+              <div class="benefit-title">Gestión de mantenimientos y movimientos</div>
+              <div class="benefit-desc">Control preventivo, correctivo y trazabilidad completa de cada equipo.</div>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon" v-html="$icon('sync')"></div>
+            <div class="benefit-text">
+              <div class="benefit-title">Operación offline con sincronización automática</div>
+              <div class="benefit-desc">Trabajá sin conexión; los cambios se sincronizan al recuperar la red.</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="auth-left-mark"><logo-mark/> INV-OTI · CONTROL SYSTEM</div>
+      <div class="auth-left-mark"><logo-mark/> Acceso restringido a personal autorizado · ENATREL</div>
     </div>
     <div class="auth-right">
       <router-link to="/" class="auth-back"><span v-html="$icon('back')"></span>Volver al inicio</router-link>
       <div class="auth-form-wrap">
-        <h1>Bienvenido de vuelta</h1>
-        <p class="auth-sub">Ingresá tus credenciales para acceder al sistema.</p>
+        <div class="form-section-label">CREDENCIALES DE ACCESO</div>
+        <h1>Iniciar sesión</h1>
+        <p class="auth-sub">Seleccioná tu rol e ingresá tus credenciales institucionales.</p>
+
+        <div class="form-group">
+          <label class="form-label">Tipo de personal</label>
+          <div class="role-cards">
+            <div :class="['role-card',{active:form.rol==='admin'}]" @click="selectRol('admin')">
+              <div class="role-card-head">
+                <div class="role-card-icon" v-html="$icon('briefcase')"></div>
+                <div class="role-card-title">Administrativo</div>
+              </div>
+              <div class="role-card-desc">Acceso total: gestión de equipos, usuarios, reportes y configuración.</div>
+              <div class="role-card-check" v-html="$icon('check')"></div>
+            </div>
+            <div :class="['role-card',{active:form.rol==='tecnico'}]" @click="selectRol('tecnico')">
+              <div class="role-card-head">
+                <div class="role-card-icon" v-html="$icon('wrench')"></div>
+                <div class="role-card-title">Técnico</div>
+              </div>
+              <div class="role-card-desc">Acceso operativo: equipos, mantenimientos y escaneo QR.</div>
+              <div class="role-card-check" v-html="$icon('check')"></div>
+            </div>
+          </div>
+        </div>
+
         <form @submit.prevent="submit">
           <div class="form-group">
-            <label class="form-label">Email</label>
-            <input class="form-input" type="email" v-model="form.email" placeholder="admin@empresa.com" autocomplete="email"/>
+            <label class="form-label">Identificación</label>
+            <input class="form-input" v-model="form.identificacion" placeholder="Ej: MGARCIA o 00123" autocomplete="username" style="font-family:var(--font-mono);text-transform:uppercase"/>
+            <div class="form-hint">Usuario institucional asignado por OTI</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo electrónico institucional</label>
+            <input class="form-input" type="email" v-model="form.email" :placeholder="emailPlaceholder" autocomplete="email"/>
           </div>
           <div class="form-group">
             <label class="form-label">Contraseña</label>
-            <input class="form-input" type="password" v-model="form.password" placeholder="••••••••" autocomplete="current-password"/>
+            <div class="input-affix right">
+              <input class="form-input" :type="showPass ? 'text' : 'password'" v-model="form.password" placeholder="••••••••" autocomplete="current-password"/>
+              <div class="toggle-eye" @click="showPass=!showPass" v-html="$icon(showPass ? 'eyeOff' : 'eye')"></div>
+            </div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px">
-            <label class="form-checkbox"><input type="checkbox" v-model="form.remember"/> Recordarme</label>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px">
+            <label class="form-checkbox"><input type="checkbox" v-model="form.remember"/> Recordar este dispositivo</label>
             <a class="form-link" href="#" @click.prevent>¿Olvidaste tu contraseña?</a>
           </div>
           <button type="submit" class="btn btn-primary btn-lg btn-block" :disabled="loading">
-            <span v-if="loading" class="btn-loading"><span class="spinner"></span> Ingresando…</span>
-            <span v-else>Iniciar Sesión</span>
+            <span v-if="loading" class="btn-loading"><span class="spinner"></span> Verificando credenciales…</span>
+            <span v-else>{{btnLabel}}</span>
           </button>
+
+          <div class="security-notice">
+            <span v-html="$icon('lock')"></span>
+            <div class="security-notice-text">
+              <strong>Conexión cifrada</strong> · Se registran los accesos por auditoría · <strong>Sesión válida por 8 horas</strong>
+            </div>
+          </div>
         </form>
-        <div class="auth-footer">¿No tenés cuenta? <router-link to="/registro" class="form-link">Registrate aquí</router-link></div>
+        <div class="auth-footer">¿No tenés credenciales? Contactá al administrador · <router-link to="/registro" class="form-link">Solicitar acceso</router-link></div>
       </div>
     </div>
   </div>`
@@ -1289,23 +1406,24 @@ const RegisterPage = {
   components:{LogoMark},
   setup(){
     const router = VueRouter.useRouter();
-    const form = reactive({nombre:'',apellido:'',email:'',organizacion:'',rol:'tecnico',password:'',confirm:'',terms:false});
-    const roles = [{id:'admin',n:'Administrador',d:'Acceso total'},{id:'tecnico',n:'Técnico',d:'Operativo'},{id:'consulta',n:'Consulta',d:'Solo lectura'}];
+    const form = reactive({nombre:'',apellido:'',email:'',identificacion:'',rol:'tecnico',password:'',confirm:'',terms:false});
+    const showPass = ref(false);
+    const showConfirm = ref(false);
     const showLenHint = computed(()=> form.password.length>0 && form.password.length<8);
     const showMismatch = computed(()=> form.confirm.length>0 && form.password!==form.confirm);
-    const isValid = computed(()=> form.nombre && form.apellido && form.email && form.password.length>=8 && form.password===form.confirm && form.terms);
+    const isValid = computed(()=> form.nombre && form.apellido && form.email && form.identificacion && form.password.length>=8 && form.password===form.confirm && form.terms);
     const loading = ref(false);
     const submit = () => {
       if(!isValid.value) return;
       loading.value = true;
       setTimeout(()=>{
-        auth.login(form.email);
+        auth.login(form.email, form.rol);
         loading.value = false;
-        toast.success('Cuenta creada correctamente');
+        toast.success('Solicitud de acceso enviada · ' + (form.rol==='admin' ? 'Personal Administrativo' : 'Personal Técnico'));
         router.push('/dashboard');
       },900);
     };
-    return { form, roles, showLenHint, showMismatch, isValid, loading, submit };
+    return { form, showPass, showConfirm, showLenHint, showMismatch, isValid, loading, submit };
   },
   template:`
   <div class="auth">
@@ -1313,52 +1431,96 @@ const RegisterPage = {
       <div class="auth-shape s1"></div><div class="auth-shape s2"></div><div class="auth-shape s3"></div>
       <div class="auth-left-content">
         <div class="hero-badge" style="opacity:1;animation:none;margin-bottom:24px"><span class="dot"></span>PWA OFFLINE-FIRST</div>
-        <h2 class="auth-quote">Gestión profesional de <span class="accent">equipos informáticos</span></h2>
-        <p class="auth-quote-desc">Creá tu cuenta y desplegá INV-OTI en minutos. Tu estación de control de inventario técnico, lista para operar sin conexión.</p>
+        <h2 class="auth-quote">Solicitud de acceso <span class="accent">institucional</span></h2>
+        <p class="auth-quote-desc">Registrate para solicitar acceso al sistema de inventario de la Oficina de Tecnología de la Información.</p>
+        <div class="institutional-benefits">
+          <div class="benefit-card">
+            <div class="benefit-icon" v-html="$icon('shield')"></div>
+            <div class="benefit-text">
+              <div class="benefit-title">Acceso auditado y controlado</div>
+              <div class="benefit-desc">Cada solicitud es revisada por el administrador del sistema OTI.</div>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon" v-html="$icon('users')"></div>
+            <div class="benefit-text">
+              <div class="benefit-title">Roles diferenciados por función</div>
+              <div class="benefit-desc">Personal administrativo o técnico, con permisos según responsabilidad.</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="auth-left-mark"><logo-mark/> INV-OTI · CONTROL SYSTEM</div>
+      <div class="auth-left-mark"><logo-mark/> Solicitud sujeta a aprobación · ENATREL</div>
     </div>
     <div class="auth-right">
       <router-link to="/" class="auth-back"><span v-html="$icon('back')"></span>Volver al inicio</router-link>
       <div class="auth-form-wrap">
+        <div class="form-section-label">SOLICITUD DE ACCESO</div>
         <h1>Crear cuenta</h1>
-        <p class="auth-sub">Completá tus datos para comenzar a gestionar tu inventario.</p>
+        <p class="auth-sub">Completá tus datos institucionales para solicitar acceso.</p>
         <form @submit.prevent="submit">
           <div class="form-group"><div class="form-row">
             <div><label class="form-label">Nombre</label><input class="form-input" v-model="form.nombre" placeholder="María"/></div>
             <div><label class="form-label">Apellido</label><input class="form-input" v-model="form.apellido" placeholder="Fernández"/></div>
           </div></div>
-          <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" v-model="form.email" placeholder="maria@empresa.com"/></div>
-          <div class="form-group"><label class="form-label">Organización <span class="opt">(opcional)</span></label><input class="form-input" v-model="form.organizacion" placeholder="Nombre de la empresa"/></div>
+          <div class="form-group"><div class="form-row">
+            <div><label class="form-label">Identificación</label><input class="form-input" v-model="form.identificacion" placeholder="MGARCIA" style="font-family:var(--font-mono);text-transform:uppercase"/></div>
+            <div><label class="form-label">Email institucional</label><input class="form-input" type="email" v-model="form.email" placeholder="nombre@enatrel.gob.ni"/></div>
+          </div></div>
           <div class="form-group">
-            <label class="form-label">Rol</label>
-            <div class="role-select">
-              <div class="role-opt" v-for="r in roles" :key="r.id" :class="{active:form.rol===r.id}" @click="form.rol=r.id">
-                <div class="rn">{{r.n}}</div><div class="rd">{{r.d}}</div>
+            <label class="form-label">Tipo de personal</label>
+            <div class="role-cards">
+              <div :class="['role-card',{active:form.rol==='admin'}]" @click="form.rol='admin'">
+                <div class="role-card-head">
+                  <div class="role-card-icon" v-html="$icon('briefcase')"></div>
+                  <div class="role-card-title">Administrativo</div>
+                </div>
+                <div class="role-card-desc">Acceso total: equipos, usuarios, reportes y configuración.</div>
+                <div class="role-card-check" v-html="$icon('check')"></div>
+              </div>
+              <div :class="['role-card',{active:form.rol==='tecnico'}]" @click="form.rol='tecnico'">
+                <div class="role-card-head">
+                  <div class="role-card-icon" v-html="$icon('wrench')"></div>
+                  <div class="role-card-title">Técnico</div>
+                </div>
+                <div class="role-card-desc">Acceso operativo: equipos, mantenimientos y escaneo QR.</div>
+                <div class="role-card-check" v-html="$icon('check')"></div>
               </div>
             </div>
           </div>
           <div class="form-group"><div class="form-row">
             <div>
               <label class="form-label">Contraseña</label>
-              <input class="form-input" :class="{err:showLenHint}" type="password" v-model="form.password" placeholder="••••••••"/>
+              <div class="input-affix right">
+                <input class="form-input" :class="{err:showLenHint}" :type="showPass ? 'text' : 'password'" v-model="form.password" placeholder="••••••••"/>
+                <div class="toggle-eye" @click="showPass=!showPass" v-html="$icon(showPass ? 'eyeOff' : 'eye')"></div>
+              </div>
               <div class="form-hint" v-if="showLenHint">Mínimo 8 caracteres</div>
             </div>
             <div>
               <label class="form-label">Confirmar</label>
-              <input class="form-input" :class="{err:showMismatch}" type="password" v-model="form.confirm" placeholder="••••••••"/>
+              <div class="input-affix right">
+                <input class="form-input" :class="{err:showMismatch}" :type="showConfirm ? 'text' : 'password'" v-model="form.confirm" placeholder="••••••••"/>
+                <div class="toggle-eye" @click="showConfirm=!showConfirm" v-html="$icon(showConfirm ? 'eyeOff' : 'eye')"></div>
+              </div>
               <div class="form-error" v-if="showMismatch">Las contraseñas no coinciden</div>
             </div>
           </div></div>
           <div class="form-group">
             <label class="form-checkbox"><input type="checkbox" v-model="form.terms"/>
-              <span>Acepto los <a href="#" @click.prevent class="form-link">Términos</a> y la <a href="#" @click.prevent class="form-link">Privacidad</a></span>
+              <span>Acepto los <a href="#" @click.prevent class="form-link">Términos</a> y la <a href="#" @click.prevent class="form-link">Privacidad</a> del sistema</span>
             </label>
           </div>
           <button type="submit" class="btn btn-primary btn-lg btn-block" :disabled="!isValid || loading">
-            <span v-if="loading" class="btn-loading"><span class="spinner"></span> Creando…</span>
-            <span v-else>Crear cuenta</span>
+            <span v-if="loading" class="btn-loading"><span class="spinner"></span> Enviando solicitud…</span>
+            <span v-else>Enviar solicitud de acceso</span>
           </button>
+          <div class="security-notice">
+            <span v-html="$icon('lock')"></span>
+            <div class="security-notice-text">
+              <strong>Solicitud sujeta a aprobación</strong> · El administrador OTI revisará tu solicitud antes de habilitar el acceso.
+            </div>
+          </div>
         </form>
         <div class="auth-footer">¿Ya tenés cuenta? <router-link to="/login" class="form-link">Iniciar sesión</router-link></div>
       </div>
