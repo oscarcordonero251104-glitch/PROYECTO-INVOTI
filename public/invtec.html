@@ -6,6 +6,8 @@
 <title>INVTEC — Sistema de Inventario de Equipos Informáticos</title>
 <meta name="description" content="INVTEC — PWA offline-first para la gestión profesional de inventario de equipos informáticos." />
 <meta name="theme-color" content="#030810" />
+<link rel="icon" type="image/png" href="/logo-enatrel.png" />
+<link rel="apple-touch-icon" href="/logo-enatrel.png" />
 <link rel="manifest" href="/manifest.json" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -98,10 +100,9 @@ img,svg{display:block}
 .splash{position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at center,var(--bg-primary) 0%,var(--bg-void) 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .splash .scanline{position:absolute;left:0;right:0;height:2px;top:-3px;background:linear-gradient(90deg,transparent,var(--blue-500) 50%,transparent);opacity:0.12;animation:scanline 4.2s linear infinite}
 .splash-content{display:flex;flex-direction:column;align-items:center;gap:28px}
-.splash-logo{width:120px;height:120px;overflow:visible}
-.splash-logo .hex{fill:none;stroke-linejoin:round;stroke-linecap:round}
-.splash-logo .hex-outer{stroke:var(--blue-400);stroke-width:1.2;stroke-dasharray:100;stroke-dashoffset:100;animation:drawStroke 1.2s var(--ease-expo) 0.1s forwards}
-.splash-logo .hex-inner{stroke:var(--blue-500);stroke-width:1;stroke-dasharray:100;stroke-dashoffset:100;animation:drawStroke 1s var(--ease-expo) 0.35s forwards}
+.splash-logo{width:120px;height:120px;background:var(--white);border-radius:16px;padding:16px;object-fit:contain;border:1px solid var(--gray-700);opacity:0;animation:fadeIn 0.8s var(--ease-expo) 0.2s forwards, floatY 4s var(--ease-sine) 1s infinite}
+.splash-logo-wrap{position:relative}
+.splash-logo-wrap::after{content:"";position:absolute;inset:-12px;border:1px solid rgba(59,130,246,0.25);border-radius:20px;animation:fadeIn 0.6s var(--ease-expo) 0.5s forwards;opacity:0}
 .splash-logo .conn{stroke:var(--gray-700);stroke-width:0.6;stroke-dasharray:100;stroke-dashoffset:100;animation:drawStroke 0.7s var(--ease-expo) 0.6s forwards}
 .splash-logo .node{fill:var(--blue-400);opacity:0;transform-origin:center;transform-box:fill-box;animation:nodeAppear 0.45s var(--ease-back) forwards}
 .splash-logo .node-center{fill:var(--white);animation-delay:1.7s}
@@ -123,7 +124,7 @@ img,svg{display:block}
 .navbar.scrolled{background:rgba(6,13,26,0.85);border-bottom-color:var(--gray-700)}
 .navbar-inner{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .navbar-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:0.04em;color:var(--white)}
-.navbar-brand .logo-mark{width:26px;height:26px;color:var(--blue-400)}
+.navbar-brand .logo-mark{width:32px;height:32px;background:var(--white);border-radius:6px;padding:3px;object-fit:contain;border:1px solid var(--gray-700)}
 .navbar-brand .brand-v{color:var(--blue-400)}
 .navbar-links{display:flex;align-items:center;gap:2rem;flex:1;justify-content:center}
 .nav-link{position:relative;font-size:13px;font-weight:500;color:var(--gray-300);padding:4px 0;transition:color 0.3s var(--ease-expo);cursor:pointer}
@@ -198,7 +199,7 @@ img,svg{display:block}
 .footer{border-top:1px solid var(--gray-700);background:var(--bg-deep);padding:48px 0 28px;margin-top:auto}
 .footer-inner{max-width:var(--maxw);margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
 .footer-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--white);margin-bottom:12px}
-.footer-brand .brand-v{color:var(--blue-400)}.footer-brand .logo-mark{width:24px;height:24px;color:var(--blue-400)}
+.footer-brand .brand-v{color:var(--blue-400)}.footer-brand .logo-mark{width:30px;height:30px;background:var(--white);border-radius:6px;padding:3px;object-fit:contain;border:1px solid var(--gray-700)}
 .footer-desc{color:var(--gray-500);font-size:13px;max-width:280px;line-height:1.6}
 .footer-col h4{font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:14px}
 .footer-col a{display:block;font-size:13px;color:var(--gray-400);padding:5px 0;transition:color 0.3s var(--ease-expo);cursor:pointer}
@@ -218,7 +219,7 @@ img,svg{display:block}
 .auth-quote .accent{color:var(--blue-300)}
 .auth-quote-desc{color:var(--gray-400);font-size:14px;line-height:1.7}
 .auth-left-mark{position:relative;z-index:2;margin-top:auto;display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;color:var(--gray-500);text-transform:uppercase}
-.auth-left-mark .logo-mark{width:22px;height:22px;color:var(--blue-400)}
+.auth-left-mark .logo-mark{width:26px;height:26px;background:var(--white);border-radius:5px;padding:2px;object-fit:contain;border:1px solid var(--gray-700)}
 .auth-right{background:var(--bg-deep);padding:3rem;display:flex;flex-direction:column;justify-content:center;position:relative}
 .auth-back{position:absolute;top:2rem;left:3rem;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;color:var(--gray-500);text-transform:uppercase;transition:color 0.3s var(--ease-expo);cursor:pointer}
 .auth-back:hover{color:var(--blue-300)}.auth-back svg{width:14px;height:14px}
@@ -241,7 +242,7 @@ img,svg{display:block}
 .sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--bg-primary);border-right:1px solid var(--gray-700);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;transition:width 0.3s var(--ease-expo)}
 .sidebar.collapsed{width:var(--sidebar-w-collapsed)}
 .sidebar-brand{height:var(--header-h);display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--gray-700);font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--white);letter-spacing:0.04em;flex-shrink:0;overflow:hidden}
-.sidebar-brand .logo-mark{width:26px;height:26px;color:var(--blue-400);flex-shrink:0}
+.sidebar-brand .logo-mark{width:30px;height:30px;background:var(--white);border-radius:6px;padding:3px;object-fit:contain;border:1px solid var(--gray-700);flex-shrink:0}
 .sidebar-brand .brand-text{white-space:nowrap;transition:opacity 0.2s var(--ease-expo)}
 .sidebar-brand .brand-v{color:var(--blue-400)}
 .sidebar.collapsed .sidebar-brand .brand-text{opacity:0;width:0}
@@ -1016,7 +1017,7 @@ function generateQR(text, size=21) {
 /* ============================================================
    SHARED COMPONENTS
    ============================================================ */
-const LogoMark = { template:`<svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,12 82.91,31 82.91,69 50,88 17.09,69 17.09,31" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>` };
+const LogoMark = { template:`<img class="logo-mark" src="/logo-enatrel.png" alt="ENATREL"/>` };
 
 const ToastHost = {
   setup(){
@@ -1044,23 +1045,9 @@ const SplashScreen = {
   <div class="splash">
     <div class="scanline"></div>
     <div class="splash-content">
-      <svg class="splash-logo" viewBox="0 0 100 100" aria-hidden="true">
-        <polygon class="hex hex-outer" points="50,12 82.91,31 82.91,69 50,88 17.09,69 17.09,31" pathLength="100"/>
-        <polygon class="hex hex-inner" points="50,32 65.59,41 65.59,59 50,68 34.41,59 34.41,41" pathLength="100"/>
-        <line class="conn" x1="50" y1="50" x2="50" y2="12" pathLength="100"/>
-        <line class="conn" x1="50" y1="50" x2="82.91" y2="31" pathLength="100"/>
-        <line class="conn" x1="50" y1="50" x2="82.91" y2="69" pathLength="100"/>
-        <line class="conn" x1="50" y1="50" x2="50" y2="88" pathLength="100"/>
-        <line class="conn" x1="50" y1="50" x2="17.09" y2="69" pathLength="100"/>
-        <line class="conn" x1="50" y1="50" x2="17.09" y2="31" pathLength="100"/>
-        <circle class="node" cx="50" cy="12" r="2.4" style="animation-delay:0.85s"/>
-        <circle class="node" cx="82.91" cy="31" r="2.4" style="animation-delay:1.02s"/>
-        <circle class="node" cx="82.91" cy="69" r="2.4" style="animation-delay:1.19s"/>
-        <circle class="node" cx="50" cy="88" r="2.4" style="animation-delay:1.36s"/>
-        <circle class="node" cx="17.09" cy="69" r="2.4" style="animation-delay:1.53s"/>
-        <circle class="node" cx="17.09" cy="31" r="2.4" style="animation-delay:1.7s"/>
-        <circle class="node node-center" cx="50" cy="50" r="3.2"/>
-      </svg>
+      <div class="splash-logo-wrap">
+        <img class="splash-logo" src="/logo-enatrel.png" alt="ENATREL"/>
+      </div>
       <div class="splash-title">
         <span class="letter" style="animation-delay:1.8s">I</span>
         <span class="letter" style="animation-delay:1.88s">N</span>
