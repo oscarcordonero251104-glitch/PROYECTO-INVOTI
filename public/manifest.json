@@ -1,6 +1,6 @@
 {
-  "name": "INVTEC — Sistema de Inventario de Equipos",
-  "short_name": "INVTEC",
+  "name": "INV-OTI — Sistema de Inventario de Equipos",
+  "short_name": "INV-OTI",
   "description": "PWA offline-first para la gestión profesional de inventario de equipos informáticos.",
   "start_url": "/invtec.html",
   "scope": "/",

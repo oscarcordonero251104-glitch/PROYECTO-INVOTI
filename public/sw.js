@@ -1,5 +1,5 @@
-/* INVTEC Service Worker — offline-first PWA */
-const CACHE = 'invtec-v4';
+/* INV-OTI Service Worker — offline-first PWA */
+const CACHE = 'inv-oti-v1';
 const ASSETS = [
   '/invtec.html',
   '/manifest.json',

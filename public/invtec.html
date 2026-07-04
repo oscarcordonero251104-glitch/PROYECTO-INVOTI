@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>INVTEC — Sistema de Inventario de Equipos Informáticos</title>
-<meta name="description" content="INVTEC — PWA offline-first para la gestión profesional de inventario de equipos informáticos." />
+<title>INV-OTI — Sistema de Inventario de Equipos Informáticos</title>
+<meta name="description" content="INV-OTI — PWA offline-first para la gestión profesional de inventario de equipos informáticos. Oficina de Tecnología de la Información." />
 <meta name="theme-color" content="#030810" />
 <link rel="icon" type="image/png" href="/logo-enatrel.png" />
 <link rel="apple-touch-icon" href="/logo-enatrel.png" />
 <link rel="manifest" href="/manifest.json" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="INVTEC" />
+<meta name="apple-mobile-web-app-title" content="INV-OTI" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
@@ -21,7 +21,7 @@
 <script src="https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"></script>
 <style>
 /* ============================================================
-   INVTEC — Design System
+   INV-OTI — Design System
    ============================================================ */
 :root{
   --bg-void:#030810; --bg-deep:#060d1a; --bg-primary:#0a1628;
@@ -1052,11 +1052,12 @@ const SplashScreen = {
         <span class="letter" style="animation-delay:1.8s">I</span>
         <span class="letter" style="animation-delay:1.88s">N</span>
         <span class="letter accent" style="animation-delay:1.96s">V</span>
-        <span class="letter" style="animation-delay:2.04s">T</span>
-        <span class="letter" style="animation-delay:2.12s">E</span>
-        <span class="letter accent" style="animation-delay:2.2s">C</span>
+        <span class="letter" style="animation-delay:2.04s;opacity:0.5">-</span>
+        <span class="letter accent" style="animation-delay:2.12s">O</span>
+        <span class="letter" style="animation-delay:2.2s">T</span>
+        <span class="letter" style="animation-delay:2.28s">I</span>
       </div>
-      <p class="splash-subtitle">SISTEMA DE INVENTARIO DE EQUIPOS</p>
+      <p class="splash-subtitle">SISTEMA DE INVENTARIO · OFICINA DE TECNOLOGÍA DE LA INFORMACIÓN</p>
       <div class="splash-progress"><div class="splash-progress-fill"></div></div>
     </div>
   </div>`
@@ -1078,7 +1079,7 @@ const NavBar = {
   template:`
   <nav class="navbar" :class="{scrolled}">
     <div class="navbar-inner">
-      <router-link to="/" class="navbar-brand"><logo-mark/><span>IN<span class="brand-v">V</span>TEC</span></router-link>
+      <router-link to="/" class="navbar-brand"><logo-mark/><span>INV<span class="brand-v">-</span>OTI</span></router-link>
       <div class="navbar-links">
         <a class="nav-link" @click="goTo('features')">Funcionalidades</a>
         <a class="nav-link" @click="goTo('stats')">Estadísticas</a>
@@ -1122,7 +1123,7 @@ const LandingPage = {
             <span class="line l2">DE EQUIPOS</span>
             <span class="line l3">INFORMÁTICOS</span>
           </h1>
-          <p class="hero-desc">INVTEC es la estación de control para tu flota de equipos. Escaneo QR, operación sin conexión y sincronización inteligente en una interfaz técnica de grado industrial.</p>
+          <p class="hero-desc">INV-OTI es la estación de control para tu flota de equipos. Escaneo QR, operación sin conexión y sincronización inteligente en una interfaz técnica de grado industrial.</p>
           <div class="hero-actions">
             <router-link to="/registro" class="btn btn-primary btn-lg">Comenzar ahora</router-link>
             <button class="btn btn-outline btn-lg" @click="$root.scrollToId('features')">Conocer más</button>
@@ -1135,7 +1136,7 @@ const LandingPage = {
           <div class="mockup-window">
             <div class="mockup-titlebar">
               <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-              <span class="tt">INVTEC — Dashboard</span>
+              <span class="tt">INV-OTI — Dashboard</span>
             </div>
             <div class="mockup-body">
               <div class="mockup-stats">
@@ -1184,7 +1185,7 @@ const LandingPage = {
     <section class="section cta" id="contacto">
       <div class="section-inner">
         <h2 class="cta-title">Empezá a controlar tu inventario hoy</h2>
-        <p class="cta-desc">Desplegá INVTEC en minutos. Sin servidores, sin configuración de red, sin fricción. Tu flota, bajo control.</p>
+        <p class="cta-desc">Desplegá INV-OTI en minutos. Sin servidores, sin configuración de red, sin fricción. Tu flota, bajo control.</p>
         <div class="cta-actions">
           <router-link to="/registro" class="btn btn-primary btn-lg">Crear cuenta gratis</router-link>
           <router-link to="/login" class="btn btn-outline btn-lg">Ya tengo cuenta</router-link>
@@ -1194,7 +1195,7 @@ const LandingPage = {
     <footer class="footer">
       <div class="footer-inner">
         <div class="footer-col">
-          <div class="footer-brand"><logo-mark/><span>IN<span class="brand-v">V</span>TEC</span></div>
+          <div class="footer-brand"><logo-mark/><span>INV<span class="brand-v">-</span>OTI</span></div>
           <p class="footer-desc">Sistema de inventario de equipos informáticos. PWA offline-first de grado industrial.</p>
         </div>
         <div class="footer-col">
@@ -1213,7 +1214,7 @@ const LandingPage = {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2025 INVTEC — INVENTARIO TÉCNICO</span>
+        <span>© 2025 INV-OTI — OFICINA DE TECNOLOGÍA DE LA INFORMACIÓN</span>
         <span>v1.0.0 · BUILD 0042 · OFFLINE-READY</span>
       </div>
     </footer>
@@ -1250,7 +1251,7 @@ const LoginPage = {
         <h2 class="auth-quote">Controlá tu inventario <span class="accent">desde cualquier lugar</span></h2>
         <p class="auth-quote-desc">Accedé a tu estación de control de equipos informáticos. Operación completa sin conexión, sincronización automática al recuperar la red.</p>
       </div>
-      <div class="auth-left-mark"><logo-mark/> INVTEC · CONTROL SYSTEM</div>
+      <div class="auth-left-mark"><logo-mark/> INV-OTI · CONTROL SYSTEM</div>
     </div>
     <div class="auth-right">
       <router-link to="/" class="auth-back"><span v-html="$icon('back')"></span>Volver al inicio</router-link>
@@ -1313,9 +1314,9 @@ const RegisterPage = {
       <div class="auth-left-content">
         <div class="hero-badge" style="opacity:1;animation:none;margin-bottom:24px"><span class="dot"></span>PWA OFFLINE-FIRST</div>
         <h2 class="auth-quote">Gestión profesional de <span class="accent">equipos informáticos</span></h2>
-        <p class="auth-quote-desc">Creá tu cuenta y desplegá INVTEC en minutos. Tu estación de control de inventario técnico, lista para operar sin conexión.</p>
+        <p class="auth-quote-desc">Creá tu cuenta y desplegá INV-OTI en minutos. Tu estación de control de inventario técnico, lista para operar sin conexión.</p>
       </div>
-      <div class="auth-left-mark"><logo-mark/> INVTEC · CONTROL SYSTEM</div>
+      <div class="auth-left-mark"><logo-mark/> INV-OTI · CONTROL SYSTEM</div>
     </div>
     <div class="auth-right">
       <router-link to="/" class="auth-back"><span v-html="$icon('back')"></span>Volver al inicio</router-link>
@@ -1397,7 +1398,7 @@ const Sidebar = {
   template:`
   <aside class="sidebar" :class="{collapsed:ui.sidebarCollapsed, 'mobile-open':ui.sidebarMobileOpen}">
     <div class="sidebar-brand">
-      <logo-mark/><span class="brand-text">IN<span class="brand-v">V</span>TEC</span>
+      <logo-mark/><span class="brand-text">INV<span class="brand-v">-</span>OTI</span>
     </div>
     <div class="sidebar-nav">
       <div class="sidebar-section-label">NAVEGACIÓN</div>
