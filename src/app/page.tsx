@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 export default function Home() {
   useEffect(() => {
-    window.location.replace('/invtec.html')
+    window.location.replace('/invtec.html#/login')
   }, [])
 
   return (
@@ -22,7 +22,7 @@ export default function Home() {
         letterSpacing: '0.1em',
       }}
     >
-      <span>CARGANDO INVTEC…</span>
+      <span>CARGANDO INV-OTI…</span>
     </div>
   )
 }
