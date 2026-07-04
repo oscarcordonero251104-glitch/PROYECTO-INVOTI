@@ -6,11 +6,17 @@
 <title>INVTEC — Sistema de Inventario de Equipos Informáticos</title>
 <meta name="description" content="INVTEC — PWA offline-first para la gestión profesional de inventario de equipos informáticos." />
 <meta name="theme-color" content="#030810" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="INVTEC" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
 <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js"></script>
+<script src="https://unpkg.com/dexie@3/dist/dexie.min.js"></script>
+<script src="https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"></script>
 <style>
 /* ============================================================
    INVTEC — Design System
@@ -603,6 +609,39 @@ table.data-table{width:100%;border-collapse:collapse;font-size:13px;min-width:90
 .dropzone .dz-title{font-size:14px;color:var(--gray-300);margin-bottom:4px}
 .dropzone .dz-sub{font-size:12px;color:var(--gray-500)}
 
+/* ---- QR Scanner ---- */
+.qr-scanner{position:fixed;inset:0;background:rgba(3,8,16,0.92);backdrop-filter:blur(10px);z-index:5500;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.25s var(--ease-expo)}
+.qr-scanner-box{background:var(--bg-surface);border:1px solid var(--gray-700);border-radius:10px;width:100%;max-width:480px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.6);animation:scaleIn 0.35s var(--ease-back)}
+.qr-scanner-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--gray-700)}
+.qr-scanner-head h3{font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--white);display:flex;align-items:center;gap:10px}
+.qr-scanner-body{padding:20px}
+.qr-video-wrap{position:relative;background:var(--bg-void);border-radius:8px;overflow:hidden;border:1px solid var(--gray-700);aspect-ratio:1;max-width:340px;margin:0 auto}
+.qr-video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.qr-scan-overlay{position:absolute;inset:0;pointer-events:none}
+.qr-scan-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70%;height:70%;border:2px solid var(--blue-400);border-radius:8px;box-shadow:0 0 0 9999px rgba(3,8,16,0.55)}
+.qr-scan-frame::before,.qr-scan-frame::after{content:"";position:absolute;width:24px;height:24px;border:3px solid var(--blue-400)}
+.qr-scan-frame::before{top:-3px;left:-3px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+.qr-scan-frame::after{bottom:-3px;right:-3px;border-left:none;border-top:none;border-radius:0 0 6px 0}
+.qr-scan-line{position:absolute;left:50%;top:0;width:70%;height:2px;background:linear-gradient(90deg,transparent,var(--blue-400),transparent);transform:translateX(-50%);animation:scanlineY 2s var(--ease-sine) infinite}
+.qr-scanner-hint{text-align:center;font-size:13px;color:var(--gray-400);margin-top:14px}
+.qr-scanner-result{background:var(--bg-deep);border:1px solid var(--gray-700);border-radius:6px;padding:14px;margin-top:14px}
+.qr-scanner-result .rlabel{font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.qr-scanner-result .rval{font-family:var(--font-mono);font-size:14px;color:var(--blue-300);word-break:break-all}
+.qr-scanner-actions{display:flex;gap:10px;margin-top:16px}
+.qr-scanner-error{text-align:center;padding:40px 20px;color:var(--status-retired);font-size:14px}
+.qr-scanner-error svg{width:40px;height:40px;margin:0 auto 12px}
+@keyframes scanlineY{0%,100%{top:0}50%{top:100%}}
+
+/* ---- Sync indicator ---- */
+.sync-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;font-weight:500;transition:all 0.3s var(--ease-expo);cursor:pointer;border:1px solid transparent}
+.sync-badge.online{background:rgba(34,197,94,0.12);color:var(--status-active);border-color:rgba(34,197,94,0.3)}
+.sync-badge.offline{background:rgba(239,68,68,0.12);color:var(--status-retired);border-color:rgba(239,68,68,0.3)}
+.sync-badge.syncing{background:var(--blue-glow);color:var(--blue-300);border-color:rgba(59,130,246,0.3)}
+.sync-badge .sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sync-badge.online .sdot{background:var(--status-active);animation:pulse 2.4s var(--ease-sine) infinite}
+.sync-badge.offline .sdot{background:var(--status-retired)}
+.sync-badge.syncing .sdot{background:var(--blue-400);animation:spin 1s linear infinite;border-radius:50%}
+
 /* ---- QR ---- */
 .qr-wrap{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px}
 .qr-svg{background:var(--white);padding:16px;border-radius:8px;border:1px solid var(--gray-700)}
@@ -727,7 +766,7 @@ const typeIcon = (tipo) => {
 /* ============================================================
    SEED DATABASE — realistic data, SN-AAAA-TIPO-NNNN format
    ============================================================ */
-const DB = {
+const SEED_DATA = {
   equipos: [
     {id:1,tipo:'Laptop',marca:'Dell',modelo:'Latitude 5440',sn:'SN-2024-LP-0001',codigoInterno:'INV-LP-001',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Sistemas'},responsable:'María García',proveedor:'Dell Technologies',factura:'FAC-2024-0142',costo:16500,fechaAdquisicion:'2024-01-10',fechaGarantia:'2027-01-10',vidaUtil:5,especificaciones:{cpu:'Intel Core i7-1365U',ram:'16GB DDR5',ssd:'512GB NVMe',pantalla:'14" FHD 1920x1080'},notas:'Equipo principal del área de sistemas.'},
     {id:2,tipo:'Laptop',marca:'Lenovo',modelo:'ThinkPad X1 Carbon Gen 11',sn:'SN-2024-LP-0002',codigoInterno:'INV-LP-002',estado:'activo',ubicacion:{edificio:'Edificio A',piso:'Piso 2',sala:'Desarrollo'},responsable:'Carlos Pérez',proveedor:'Lenovo Argentina',factura:'FAC-2024-0089',costo:24000,fechaAdquisicion:'2024-02-05',fechaGarantia:'2027-02-05',vidaUtil:5,especificaciones:{cpu:'Intel Core i7-1365U',ram:'32GB DDR5',ssd:'1TB NVMe',pantalla:'14" WUXGA 1920x1200'},notas:''},
@@ -796,6 +835,97 @@ const DB = {
 };
 
 /* ============================================================
+   INDEXEDDB (Dexie) — offline-first persistence
+   ============================================================ */
+const dexie = new Dexie('invtec_db');
+dexie.version(1).stores({
+  equipos: '++id, sn, tipo, estado, marca, responsable',
+  syncQueue: '++id, op, createdAt',
+  meta: 'key',
+});
+
+/* Reactive in-memory store hydrated from IndexedDB */
+const DB = reactive({
+  equipos: [],
+  movimientos: [...SEED_DATA.movimientos],
+  mantenimientos: [...SEED_DATA.mantenimientos],
+  usuarios: [...SEED_DATA.usuarios],
+  ubicaciones: [...SEED_DATA.ubicaciones],
+  actividades: [...SEED_DATA.actividades],
+  alertas: [...SEED_DATA.alertas],
+  ready: false,
+});
+
+const syncState = reactive({
+  online: navigator.onLine,
+  pending: 0,
+  syncing: false,
+  lastSync: null,
+});
+
+async function initDB() {
+  const count = await dexie.equipos.count();
+  if (count === 0) {
+    await dexie.equipos.bulkAdd(SEED_DATA.equipos.map(e => ({...e})));
+  }
+  const all = await dexie.equipos.toArray();
+  DB.equipos = all;
+  const pending = await dexie.syncQueue.toArray();
+  syncState.pending = pending.length;
+  syncState.lastSync = (await dexie.meta.get('lastSync'))?.value || null;
+  DB.ready = true;
+}
+
+async function addEquipo(data) {
+  const id = await dexie.equipos.add({...data});
+  DB.equipos.push({...data, id});
+  await enqueueSync({op:'create', equipoId:id, data:{...data, id}});
+  return id;
+}
+async function updateEquipo(id, data) {
+  await dexie.equipos.update(id, data);
+  const idx = DB.equipos.findIndex(e => e.id === id);
+  if (idx > -1) Object.assign(DB.equipos[idx], data);
+  await enqueueSync({op:'update', equipoId:id, data});
+}
+async function deleteEquipo(id) {
+  await dexie.equipos.delete(id);
+  const idx = DB.equipos.findIndex(e => e.id === id);
+  if (idx > -1) DB.equipos.splice(idx, 1);
+  await enqueueSync({op:'delete', equipoId:id});
+}
+
+async function enqueueSync(op) {
+  await dexie.syncQueue.add({...op, createdAt: Date.now()});
+  syncState.pending = await dexie.syncQueue.count();
+  if (syncState.online) flushSync();
+}
+
+async function flushSync() {
+  if (syncState.syncing || !syncState.online) return;
+  const pending = await dexie.syncQueue.toArray();
+  if (!pending.length) return;
+  syncState.syncing = true;
+  // Simulate network sync delay
+  await new Promise(r => setTimeout(r, 900));
+  await dexie.syncQueue.clear();
+  syncState.pending = 0;
+  syncState.syncing = false;
+  syncState.lastSync = new Date().toISOString();
+  await dexie.meta.put({key:'lastSync', value: syncState.lastSync});
+  toast.success(pending.length + ' cambio(s) sincronizado(s)');
+}
+
+function setOnline(v) {
+  syncState.online = v;
+  if (v) { toast.success('Conexión restablecida'); flushSync(); }
+  else toast.warning('Sin conexión — cambios en cola');
+}
+
+window.addEventListener('online', () => setOnline(true));
+window.addEventListener('offline', () => setOnline(false));
+
+/* ============================================================
    AUTH STORE (provide/inject)
    ============================================================ */
 const AUTH_KEY = Symbol('auth');
@@ -842,7 +972,7 @@ const ui = reactive({
   sidebarCollapsed: localStorage.getItem('invtec_sidebar') === '1',
   sidebarMobileOpen: false,
   searchOpen: false,
-  online: true,
+  qrScannerOpen: false,
 });
 function toggleSidebar(){ ui.sidebarCollapsed = !ui.sidebarCollapsed; localStorage.setItem('invtec_sidebar', ui.sidebarCollapsed ? '1' : '0'); }
 function toggleMobileSidebar(){ ui.sidebarMobileOpen = !ui.sidebarMobileOpen; }
@@ -1275,7 +1405,7 @@ const Sidebar = {
     };
     const isActive = (to) => route.path === to || (to !== '/dashboard' && route.path.startsWith(to));
     const onNav = () => { ui.sidebarMobileOpen = false; };
-    return { navItems, doLogout, isActive, onNav, auth, ui };
+    return { navItems, doLogout, isActive, onNav, auth, ui, syncState };
   },
   template:`
   <aside class="sidebar" :class="{collapsed:ui.sidebarCollapsed, 'mobile-open':ui.sidebarMobileOpen}">
@@ -1291,8 +1421,8 @@ const Sidebar = {
       </router-link>
     </div>
     <div class="sidebar-bottom">
-      <div class="connection-indicator online">
-        <span class="ci-dot"></span><span class="ci-label">En línea</span>
+      <div :class="['connection-indicator', syncState.online ? 'online' : 'offline']" @click="$root.toggleOnline()">
+        <span class="ci-dot"></span><span class="ci-label">{{syncState.online ? 'En línea' : 'Sin conexión'}}{{syncState.pending ? ' · '+syncState.pending+' pend.' : ''}}</span>
       </div>
       <div class="user-block">
         <div class="user-avatar">{{auth.user ? auth.user.nombre.charAt(0) : 'I'}}</div>
@@ -1328,7 +1458,16 @@ const AppHeader = {
       return out;
     });
     const openSearch = () => { ui.searchOpen = true; };
-    return { crumbs, openSearch, auth, ui, toggleMobileSidebar };
+    const openQR = () => { ui.qrScannerOpen = true; };
+    const syncBadgeCls = computed(() => syncState.syncing ? 'syncing' : (syncState.online ? 'online' : 'offline'));
+    const syncLabel = computed(() => {
+      if(syncState.syncing) return 'Sincronizando…';
+      if(!syncState.online) return 'Sin conexión';
+      if(syncState.pending) return syncState.pending+' pendiente';
+      return 'Sincronizado';
+    });
+    const forceSync = () => { if(syncState.online) flushSync(); else toast.warning('Sin conexión — imposible sincronizar'); };
+    return { crumbs, openSearch, openQR, auth, ui, toggleMobileSidebar, syncState, syncBadgeCls, syncLabel, forceSync };
   },
   template:`
   <header class="app-header">
@@ -1346,9 +1485,11 @@ const AppHeader = {
       <span class="kbd">Ctrl K</span>
     </div>
     <div class="header-actions">
-      <div class="header-btn" title="Sincronización pendiente">
-        <span v-html="$icon('refresh')"></span>
-        <span class="badge sync">3</span>
+      <div class="header-btn" title="Escanear QR" @click="openQR">
+        <span v-html="$icon('qr')"></span>
+      </div>
+      <div :class="['sync-badge', syncBadgeCls]" @click="forceSync" :title="syncLabel">
+        <span class="sdot"></span>{{syncLabel}}
       </div>
       <div class="header-btn" title="Notificaciones">
         <span v-html="$icon('bell')"></span>
@@ -1398,6 +1539,7 @@ const DashboardView = {
   setup(){
     const loading = ref(true);
     onMounted(()=>{ setTimeout(()=> loading.value=false, 700); });
+    watch(()=>DB.ready, (r)=>{ if(r) loading.value=false; });
 
     const totalEquipos = computed(()=> DB.equipos.length);
     const activos = computed(()=> DB.equipos.filter(e=>e.estado==='activo').length);
@@ -1639,7 +1781,7 @@ const EquiposListView = {
     const goNew = () => router.push('/equipos/nuevo');
     const goDetail = (id) => router.push('/equipos/'+id);
     const editEq = (id,e) => { e.stopPropagation(); router.push('/equipos/'+id+'/editar'); };
-    const delEq = (id,e) => { e.stopPropagation(); toast.warning('Función de eliminación no disponible en demo'); };
+    const delEq = async (id,e) => { e.stopPropagation(); await deleteEquipo(id); toast.success('Equipo eliminado — en cola para sincronización'); };
     const goToPage = (p) => { if(p>=1 && p<=totalPages.value) page.value=p; };
 
     return { DB, loading, viewMode, filters, tipoOptions, estadoOptions, pisosForEdificio, salasForPiso,
@@ -1660,6 +1802,7 @@ const EquiposListView = {
           <div :class="['vt',{active:viewMode==='table'}]" @click="viewMode='table'" v-html="$icon('list')"></div>
           <div :class="['vt',{active:viewMode==='grid'}]" @click="viewMode='grid'" v-html="$icon('grid')"></div>
         </div>
+        <button class="btn btn-outline" @click="$root.ui.qrScannerOpen=true"><span class="ic" v-html="$icon('qr')"></span>Escanear QR</button>
         <button class="btn btn-primary" @click="goNew"><span class="ic" v-html="$icon('plus')"></span>Nuevo equipo</button>
       </div>
     </div>
@@ -1980,10 +2123,29 @@ const EquipoFormView = {
     };
 
     const saving = ref(false);
-    const save = () => {
+    const buildData = () => {
+      let espec = {};
+      try { espec = form.especificaciones ? JSON.parse(form.especificaciones) : {}; } catch(e){ espec = {}; }
+      return {
+        tipo:form.tipo, marca:form.marca, modelo:form.modelo, sn:form.sn,
+        codigoInterno:form.codigoInterno || ('INV-'+form.tipo.slice(0,2).toUpperCase()+'-'+Math.floor(Math.random()*900+100)),
+        estado:form.estado,
+        ubicacion:{edificio:form.edificio||'',piso:form.piso||'',sala:form.sala||''},
+        responsable:form.responsable||'—', proveedor:form.proveedor||'', factura:form.factura||'',
+        costo:Number(form.costo)||0, fechaAdquisicion:form.fechaAdquisicion||'', fechaGarantia:form.fechaGarantia||'',
+        vidaUtil:Number(form.vidaUtil)||5, especificaciones:espec, notas:form.notas||''
+      };
+    };
+    const save = async () => {
       if(!isValid.value){ toast.error('Revisá los campos del formulario'); return; }
       saving.value = true;
-      setTimeout(()=>{ saving.value=false; toast.success(isEdit.value?'Equipo actualizado':'Equipo registrado'); router.push('/equipos'); }, 800);
+      const data = buildData();
+      try {
+        if(isEdit.value){ await updateEquipo(existing.value.id, data); toast.success('Equipo actualizado y sincronizado'); }
+        else { await addEquipo(data); toast.success('Equipo registrado y encolado para sincronización'); }
+        saving.value = false;
+        router.push('/equipos');
+      } catch(e){ saving.value=false; toast.error('Error al guardar: '+e.message); }
     };
     return { DB, form, isEdit, tipoOptions, estadoOptions, pisosForEdificio, salasForPiso, errors, isValid, snToUpper, genCodigo, save, saving, goBack:()=>router.back() };
   },
@@ -2403,26 +2565,159 @@ const SearchModal = {
 };
 
 /* ============================================================
+   QR SCANNER (real camera + jsQR decoding)
+   ============================================================ */
+const QRScanner = {
+  setup(){
+    const router = VueRouter.useRouter();
+    const videoEl = ref(null);
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently:true });
+    const scanning = ref(false);
+    const error = ref('');
+    const result = ref('');
+    const foundEquipo = ref(null);
+    let stream = null;
+    let rafId = null;
+
+    const startCamera = async () => {
+      error.value = '';
+      result.value = '';
+      foundEquipo.value = null;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' }
+        });
+        await nextTick();
+        if (videoEl.value) {
+          videoEl.value.srcObject = stream;
+          videoEl.value.setAttribute('playsinline', true);
+          await videoEl.value.play();
+          scanning.value = true;
+          tick();
+        }
+      } catch(e) {
+        error.value = 'No se pudo acceder a la cámara. Verificá los permisos del navegador.';
+        toast.error('Cámara no disponible');
+      }
+    };
+
+    const tick = () => {
+      if (!scanning.value || !videoEl.value) return;
+      if (videoEl.value.readyState === videoEl.value.HAVE_ENOUGH_DATA) {
+        canvas.height = videoEl.value.videoHeight;
+        canvas.width = videoEl.value.videoWidth;
+        ctx.drawImage(videoEl.value, 0, 0, canvas.width, canvas.height);
+        try {
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const code = (typeof jsQR !== 'undefined') ? jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts:'attemptBoth' }) : null;
+          if (code && code.data) {
+            handleResult(code.data);
+            return;
+          }
+        } catch(e) {}
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const handleResult = (data) => {
+      result.value = data;
+      const eq = DB.equipos.find(e => e.sn === data || e.codigoInterno === data);
+      foundEquipo.value = eq || null;
+      scanning.value = false;
+      stopCamera();
+      if (eq) toast.success('Equipo encontrado: ' + eq.marca + ' ' + eq.modelo);
+      else toast.info('QR leído: ' + data);
+    };
+
+    const stopCamera = () => {
+      scanning.value = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+    };
+
+    const close = () => { stopCamera(); ui.qrScannerOpen = false; result.value=''; foundEquipo.value=null; error.value=''; };
+    const goToEquipo = () => { const id = foundEquipo.value.id; close(); router.push('/equipos/'+id); };
+    const manualMode = () => { stopCamera(); scanning.value = false; };
+
+    onMounted(()=>{ startCamera(); });
+    onBeforeUnmount(()=>{ stopCamera(); });
+
+    return { videoEl, scanning, error, result, foundEquipo, close, goToEquipo, manualMode, startCamera };
+  },
+  template:`
+  <div class="qr-scanner" @click.self="close">
+    <div class="qr-scanner-box">
+      <div class="qr-scanner-head">
+        <h3><span v-html="$icon('qr')"></span>Escanear QR de equipo</h3>
+        <button class="modal-close" @click="close" v-html="$icon('x')"></button>
+      </div>
+      <div class="qr-scanner-body">
+        <div v-if="error" class="qr-scanner-error">
+          <span v-html="$icon('alert')"></span>
+          <div>{{error}}</div>
+          <button class="btn btn-outline btn-sm" style="margin-top:14px" @click="startCamera">Reintentar</button>
+        </div>
+        <template v-else>
+          <div class="qr-video-wrap" v-show="!result">
+            <video ref="videoEl" muted></video>
+            <div class="qr-scan-overlay">
+              <div class="qr-scan-frame"></div>
+              <div class="qr-scan-line"></div>
+            </div>
+          </div>
+          <div class="qr-scanner-hint" v-if="!result">Enfocá el código QR del equipo dentro del marco</div>
+          <div v-if="result" class="qr-scanner-result">
+            <div class="rlabel">CÓDIGO LEÍDO</div>
+            <div class="rval">{{result}}</div>
+            <div v-if="foundEquipo" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--gray-700)">
+              <div class="rlabel">EQUIPO ENCONTRADO</div>
+              <div style="font-size:15px;color:var(--white);font-weight:600;margin-top:4px">{{foundEquipo.marca}} {{foundEquipo.modelo}}</div>
+              <div style="font-size:13px;color:var(--gray-400);margin-top:2px">{{foundEquipo.tipo}} · {{foundEquipo.ubicacion.sala}}</div>
+            </div>
+            <div v-else style="margin-top:12px;padding-top:12px;border-top:1px solid var(--gray-700);font-size:13px;color:var(--gray-500)">
+              No se encontró un equipo con ese identificador en el inventario.
+            </div>
+          </div>
+          <div class="qr-scanner-actions" v-if="result">
+            <button class="btn btn-outline btn-block" @click="result=''; foundEquipo=null; startCamera()">Escanear otro</button>
+            <button v-if="foundEquipo" class="btn btn-primary btn-block" @click="goToEquipo">Ver ficha del equipo</button>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>`
+};
+
+/* ============================================================
    ROOT APP
    ============================================================ */
 const App = {
-  components:{SplashScreen,ToastHost,SearchModal},
+  components:{SplashScreen,ToastHost,SearchModal,QRScanner},
   setup(){
     provide(AUTH_KEY, auth);
     provide(TOAST_KEY, toast);
     const showSplash = ref(true);
-    onMounted(()=>{ setTimeout(()=>{ showSplash.value=false; }, 4000); });
+    onMounted(()=>{
+      setTimeout(()=>{ showSplash.value=false; }, 4000);
+      initDB();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(()=>{});
+      }
+    });
     const scrollToId = (id) => { const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); };
     const iconSvg = (name) => iconFor(name);
     const typeIconHtml = (tipo) => typeIcon(tipo);
     const qrCells = (text) => generateQR(text);
-    return { showSplash, scrollToId, iconSvg, typeIconHtml, qrCells, toggleSidebar, toastStore, ui, db:DB };
+    const toggleOnline = () => setOnline(!syncState.online);
+    return { showSplash, scrollToId, iconSvg, typeIconHtml, qrCells, toggleSidebar, toggleOnline, toastStore, ui, db:DB };
   },
   template:`
   <div class="noise-overlay"></div>
   <transition name="splash"><splash-screen v-if="showSplash"></splash-screen></transition>
   <toast-host v-if="!showSplash"></toast-host>
   <search-modal v-if="ui.searchOpen && !showSplash"></search-modal>
+  <q-r-scanner v-if="ui.qrScannerOpen && !showSplash"></q-r-scanner>
   <router-view v-if="!showSplash" v-slot="{ Component, route }">
     <transition name="page" mode="out-in">
       <component :is="Component" :key="route.path"></component>
