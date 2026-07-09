@@ -234,9 +234,9 @@ img,svg{display:block}
 .footer-bottom{max-width:var(--maxw);margin:32px auto 0;padding:20px 2rem 0;border-top:1px solid var(--gray-700);font-family:var(--font-mono);font-size:11px;color:var(--gray-600);letter-spacing:0.04em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 /* ---- Auth pages ---- */
-.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg-deep);padding:2rem 1rem}
+.auth{min-height:100vh;display:flex;align-items:stretch;justify-content:stretch;background:var(--bg-deep);padding:0}
 .auth-left{display:none}
-.auth-right{background:var(--bg-deep);padding:0;display:flex;flex-direction:column;justify-content:center;position:relative;width:100%;max-width:480px}
+.auth-right{background:var(--bg-deep);padding:3rem;display:flex;flex-direction:column;justify-content:center;position:relative;width:100%;max-width:none;min-height:100vh}
 .auth-shape{position:absolute;border:1px solid rgba(59,130,246,0.22);border-radius:8px;animation:floatY var(--dur,7s) var(--ease-sine) infinite;animation-delay:var(--delay,0s)}
 .auth-shape.s1{width:180px;height:180px;top:14%;right:10%;transform:rotate(18deg);--dur:7s;--delay:0s}
 .auth-shape.s2{width:120px;height:120px;bottom:18%;left:8%;transform:rotate(-12deg);--dur:5.5s;--delay:0.8s}
@@ -247,9 +247,9 @@ img,svg{display:block}
 .auth-quote-desc{color:var(--gray-400);font-size:14px;line-height:1.7}
 .auth-left-mark{position:relative;z-index:2;margin-top:auto;display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;color:var(--gray-500);text-transform:uppercase}
 .auth-left-mark .logo-mark{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(59,130,246,0.2))}
-.auth-back{position:absolute;top:-2.5rem;left:0;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;color:var(--gray-500);text-transform:uppercase;transition:color 0.3s var(--ease-expo);cursor:pointer}
+.auth-back{position:absolute;top:2rem;left:3rem;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;color:var(--gray-500);text-transform:uppercase;transition:color 0.3s var(--ease-expo);cursor:pointer}
 .auth-back:hover{color:var(--blue-300)}.auth-back svg{width:14px;height:14px}
-.auth-form-wrap{width:100%;max-width:400px;margin:0 auto}
+.auth-form-wrap{width:100%;max-width:520px;margin:0 auto}
 .auth-form-wrap h1{font-family:var(--font-display);font-weight:800;font-size:28px;color:var(--white);margin-bottom:6px;letter-spacing:-0.01em}
 .auth-sub{color:var(--gray-400);font-size:14px;margin-bottom:30px}
 .auth-footer{margin-top:24px;text-align:center;font-size:13px;color:var(--gray-400)}
