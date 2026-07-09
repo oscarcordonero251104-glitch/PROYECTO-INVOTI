@@ -1342,19 +1342,6 @@ const LoginPage = {
             <span v-if="loading" class="btn-loading"><span class="spinner"></span> Verificando credenciales…</span>
             <span v-else>{{btnLabel}}</span>
           </button>
-
-          <div class="security-notice">
-            <span v-html="$icon('lock')"></span>
-            <div class="security-notice-text">
-              <strong>Conexión cifrada</strong> · Se registran los accesos por auditoría · <strong>Sesión válida por 8 horas</strong>
-              <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--gray-800);font-size:10px">
-                <span style="color:var(--gray-600)">Demo:</span>
-                <a href="#" @click.prevent="fillDemo('ADMIN')" style="color:var(--blue-400);text-decoration:underline">ADMIN</a><span style="color:var(--gray-500)">/admin123 (Admin)</span>
-                <span style="color:var(--gray-600)"> · </span>
-                <a href="#" @click.prevent="fillDemo('TECNICO')" style="color:var(--blue-400);text-decoration:underline">TECNICO</a><span style="color:var(--gray-500)">/tecnico123 (Técnico)</span>
-              </div>
-            </div>
-          </div>
         </form>
         <div class="auth-footer">¿No tenés credenciales? Contactá al administrador · <router-link to="/registro" class="form-link">Solicitar acceso</router-link></div>
       </div>
