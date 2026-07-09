@@ -137,22 +137,22 @@ img,svg{display:block}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 75% 30%,var(--blue-glow) 0%,transparent 60%);pointer-events:none}
 
 /* ---- Corporate/enterprise portal styles ---- */
-.portal-hero{min-height:calc(100vh - var(--nav-h) - 56px);display:flex;align-items:center;justify-content:center;padding:3rem 1.5rem 4rem;position:relative}
+.portal-hero{min-height:calc(100vh - var(--nav-h) - 56px);display:flex;align-items:center;justify-content:center;padding:calc(var(--nav-h) + 2rem) 1.5rem 2rem;position:relative;box-sizing:border-box}
 .portal-content{max-width:880px;width:100%;text-align:center;position:relative;z-index:2}
 .portal-restricted-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#f87171;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);padding:7px 14px;border-radius:4px;margin-bottom:32px;opacity:0;animation:fadeInUp 0.6s var(--ease-expo) 0.1s forwards}
 .portal-restricted-badge svg{width:13px;height:13px}
 .portal-restricted-badge .pulse-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pulse 2s var(--ease-sine) infinite}
-.portal-title{font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5.5vw,64px);line-height:1.05;letter-spacing:-0.02em;color:var(--white);margin-bottom:20px;opacity:0;animation:fadeInUp 0.7s var(--ease-expo) 0.2s forwards}
+.portal-title{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-0.02em;color:var(--white);margin-bottom:16px;opacity:0;animation:fadeInUp 0.7s var(--ease-expo) 0.2s forwards}
 .portal-title .accent{color:var(--blue-300)}
-.portal-subtitle{font-family:var(--font-body);font-size:16px;color:var(--gray-400);line-height:1.7;max-width:620px;margin:0 auto 40px;opacity:0;animation:fadeInUp 0.7s var(--ease-expo) 0.35s forwards}
+.portal-subtitle{font-family:var(--font-body);font-size:15px;color:var(--gray-400);line-height:1.6;max-width:600px;margin:0 auto 28px;opacity:0;animation:fadeInUp 0.7s var(--ease-expo) 0.35s forwards}
 .portal-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeInUp 0.7s var(--ease-expo) 0.5s forwards}
-.portal-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:780px;margin:56px auto 0;opacity:0;animation:fadeInUp 0.7s var(--ease-expo) 0.65s forwards}
-.portal-info-card{background:var(--bg-surface);border:1px solid var(--gray-700);border-left:2px solid var(--blue-500);border-radius:6px;padding:18px 16px;text-align:left}
+.portal-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:780px;margin:36px auto 0;opacity:0;animation:fadeInUp 0.7s var(--ease-expo) 0.65s forwards}
+.portal-info-card{background:var(--bg-surface);border:1px solid var(--gray-700);border-left:2px solid var(--blue-500);border-radius:6px;padding:14px 14px;text-align:left}
 .portal-info-card .icn{width:28px;height:28px;border-radius:6px;background:var(--blue-glow);display:flex;align-items:center;justify-content:center;color:var(--blue-400);margin-bottom:10px}
 .portal-info-card .icn svg{width:15px;height:15px}
 .portal-info-card .ttl{font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--gray-100);margin-bottom:4px}
 .portal-info-card .dsc{font-size:11.5px;color:var(--gray-500);line-height:1.5}
-.portal-notice{max-width:560px;margin:36px auto 0;padding:14px 18px;background:var(--bg-deep);border:1px solid var(--gray-700);border-radius:6px;display:flex;align-items:flex-start;gap:10px;opacity:0;animation:fadeInUp 0.7s var(--ease-expo) 0.8s forwards}
+.portal-notice{max-width:560px;margin:28px auto 0;padding:12px 16px;background:var(--bg-deep);border:1px solid var(--gray-700);border-radius:6px;display:flex;align-items:flex-start;gap:10px;opacity:0;animation:fadeInUp 0.7s var(--ease-expo) 0.8s forwards}
 .portal-notice svg{width:15px;height:15px;color:var(--blue-400);flex-shrink:0;margin-top:1px}
 .portal-notice-text{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.04em;color:var(--gray-500);line-height:1.6;text-align:left}
 .portal-notice-text strong{color:var(--gray-300);font-weight:500}
