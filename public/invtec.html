@@ -1134,7 +1134,6 @@ const NavBar = {
       <router-link to="/" class="navbar-brand"><logo-mark/><span>INV<span class="brand-v">-</span>OTI</span></router-link>
       <div class="navbar-links">
         <a class="nav-link" @click="goTo('features')">Funcionalidades</a>
-        <a class="nav-link" @click="goTo('stats')">Estadísticas</a>
         <a class="nav-link" @click="goTo('contacto')">Contacto</a>
       </div>
       <div class="navbar-actions">
@@ -1221,18 +1220,6 @@ const LandingPage = {
         </div>
       </div>
     </section>
-    <section class="section" id="stats" style="padding-top:2rem">
-      <div class="section-inner">
-        <div class="section-label">MÉTRICAS</div>
-        <h2 class="section-title">Rendimiento diseñado para escala industrial</h2>
-        <div class="stats-wrap">
-          <div class="stat-cell" v-for="(s,i) in stats" :key="i">
-            <div class="stat-num">{{s.n}}<span class="unit" v-if="s.unit">{{s.unit}}</span></div>
-            <div class="stat-label">{{s.l}}</div>
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="section cta" id="contacto">
       <div class="section-inner">
         <h2 class="cta-title">Empezá a controlar tu inventario hoy</h2>
@@ -1252,7 +1239,6 @@ const LandingPage = {
         <div class="footer-col">
           <h4>Producto</h4>
           <a @click="$root.scrollToId('features')">Funcionalidades</a>
-          <a @click="$root.scrollToId('stats')">Estadísticas</a>
           <router-link to="/registro">Crear cuenta</router-link>
           <router-link to="/login">Iniciar sesión</router-link>
         </div>
