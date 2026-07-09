@@ -234,9 +234,10 @@ img,svg{display:block}
 .footer-bottom{max-width:var(--maxw);margin:32px auto 0;padding:20px 2rem 0;border-top:1px solid var(--gray-700);font-family:var(--font-mono);font-size:11px;color:var(--gray-600);letter-spacing:0.04em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 /* ---- Auth pages ---- */
-.auth{min-height:100vh;display:flex;align-items:stretch;justify-content:stretch;background:var(--bg-deep);padding:0}
+.auth{min-height:100vh;display:flex;align-items:stretch;justify-content:stretch;background:var(--bg-deep);padding:0;position:relative;overflow:hidden}
+.auth::before{content:"";position:absolute;inset:0;background-image:url('/logo-enatrel.png');background-repeat:no-repeat;background-position:center;background-size:min(65vh,65vw);opacity:0.12;pointer-events:none;z-index:0}
 .auth-left{display:none}
-.auth-right{background:var(--bg-deep);padding:3rem;display:flex;flex-direction:column;justify-content:center;position:relative;width:100%;max-width:none;min-height:100vh}
+.auth-right{background:transparent;padding:3rem;display:flex;flex-direction:column;justify-content:center;position:relative;width:100%;max-width:none;min-height:100vh;z-index:1}
 .auth-shape{position:absolute;border:1px solid rgba(59,130,246,0.22);border-radius:8px;animation:floatY var(--dur,7s) var(--ease-sine) infinite;animation-delay:var(--delay,0s)}
 .auth-shape.s1{width:180px;height:180px;top:14%;right:10%;transform:rotate(18deg);--dur:7s;--delay:0s}
 .auth-shape.s2{width:120px;height:120px;bottom:18%;left:8%;transform:rotate(-12deg);--dur:5.5s;--delay:0.8s}
