@@ -1153,13 +1153,13 @@ const LandingPage = {
   setup(){
     const features = [
       {ic:'qr',t:'Escaneo QR',d:'Captura instantánea de equipos mediante códigos QR generados y validados localmente, sin dependencia de red.'},
-      {ic:'offline',t:'Funciona Offline',d:'Toda la operativa permanece disponible sin conexión. Los datos persisten en el dispositivo de forma segura.'},
-      {ic:'sync',t:'Sincronización Inteligente',d:'Los conflictos se resuelven automáticamente mediante marcas temporales cuando la conexión se restablece.'},
+      {ic:'alert',t:'Alertas Automáticas',d:'Notificaciones proactivas de garantías por vencer, mantenimientos pendientes y equipos sin movimiento.'},
+      {ic:'shield',t:'Auditoría Completa',d:'Registro detallado de todos los movimientos, mantenimientos y cambios de estado de cada equipo.'},
       {ic:'report',t:'Reportes en Tiempo Real',d:'Dashboards actualizados al instante con métricas operativas, estado de flota y alertas críticas.'},
       {ic:'wrench',t:'Mantenimiento Preventivo',d:'Calendarios y alertas configurables para mantenimiento programado, evitando fallas en equipos críticos.'},
       {ic:'shield',t:'Control por Roles',d:'Permisos granulares diferenciados para administradores, técnicos y consultores con auditoría completa.'},
     ];
-    const stats = [{n:'10',unit:'K+',l:'Equipos soportados'},{n:'100',unit:'%',l:'Funcionalidad offline'},{n:'<2',unit:'s',l:'Tiempo de carga'},{n:'0',unit:'',l:'Configuración de red'}];
+    const stats = [{n:'10',unit:'K+',l:'Equipos soportados'},{n:'24',unit:'/7',l:'Disponibilidad'},{n:'<2',unit:'s',l:'Tiempo de carga'},{n:'6',unit:'',l:'Módulos integrados'}];
     const bars = [62,88,46,95,71,54,82];
     return { features, stats, bars };
   },
@@ -1174,7 +1174,7 @@ const LandingPage = {
             <span class="line l2">DE EQUIPOS</span>
             <span class="line l3">INFORMÁTICOS</span>
           </h1>
-          <p class="hero-desc">INV-OTI es la estación de control para tu flota de equipos. Escaneo QR, operación sin conexión y sincronización inteligente en una interfaz técnica de grado industrial.</p>
+          <p class="hero-desc">INV-OTI es la estación de control para tu flota de equipos. Escaneo QR, trazabilidad completa y reportes en tiempo real en una interfaz técnica de grado industrial.</p>
           <div class="hero-actions">
             <router-link to="/registro" class="btn btn-primary btn-lg">Comenzar ahora</router-link>
             <button class="btn btn-outline btn-lg" @click="$root.scrollToId('features')">Conocer más</button>
@@ -1247,7 +1247,7 @@ const LandingPage = {
       <div class="footer-inner">
         <div class="footer-col">
           <div class="footer-brand"><logo-mark/><span>INV<span class="brand-v">-</span>OTI</span></div>
-          <p class="footer-desc">Sistema de inventario de equipos informáticos. PWA offline-first de grado industrial.</p>
+          <p class="footer-desc">Sistema de inventario de equipos informáticos. Plataforma de gestión técnica de grado industrial.</p>
         </div>
         <div class="footer-col">
           <h4>Producto</h4>
@@ -1266,7 +1266,7 @@ const LandingPage = {
       </div>
       <div class="footer-bottom">
         <span>© 2025 INV-OTI — OFICINA DE TECNOLOGÍA DE LA INFORMACIÓN</span>
-        <span>v1.0.0 · BUILD 0042 · OFFLINE-READY</span>
+        <span>v1.0.0 · BUILD 0042 · SISTEMA ACTIVO</span>
       </div>
     </footer>
   </div>`
