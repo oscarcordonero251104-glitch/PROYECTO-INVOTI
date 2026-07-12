@@ -25,6 +25,13 @@ export async function POST(request: Request) {
       )
     }
 
+    if (user.estado === 'pendiente') {
+      return NextResponse.json(
+        { error: 'Tu solicitud de acceso está pendiente de aprobación. Esperá a que un administrador la autorice.' },
+        { status: 403 }
+      )
+    }
+
     if (user.estado !== 'activo') {
       return NextResponse.json(
         { error: 'Usuario inactivo — contactá al administrador' },

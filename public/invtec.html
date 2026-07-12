@@ -290,6 +290,19 @@ img,svg{display:block}
 .security-notice-text{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.04em;color:var(--gray-500);line-height:1.6}
 .security-notice-text strong{color:var(--gray-400);font-weight:500}
 
+/* ---- Pending approval screen ---- */
+.pending-approval{text-align:center;padding:1rem 0}
+.pending-icon{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:var(--status-repair);display:flex;align-items:center;justify-content:center}
+.pending-icon svg{width:36px;height:36px}
+.pending-approval h1{font-family:var(--font-display);font-weight:800;font-size:32px;color:var(--white);margin-bottom:8px}
+.pending-box{background:var(--bg-deep);border:1px solid var(--gray-700);border-radius:8px;padding:18px;margin:24px 0;text-align:left}
+.pending-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;font-size:14px;color:var(--gray-300);border-bottom:1px solid var(--gray-800)}
+.pending-row:last-child{border-bottom:none}
+.pending-label{font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray-500)}
+.pending-notice{display:flex;align-items:flex-start;gap:10px;padding:14px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.25);border-radius:6px;margin-top:16px;text-align:left}
+.pending-notice svg{width:16px;height:16px;color:var(--blue-400);flex-shrink:0;margin-top:1px}
+.pending-notice div{font-size:13px;color:var(--gray-300);line-height:1.6}
+
 /* ---- Institutional benefits (left panel) ---- */
 .institutional-benefits{display:flex;flex-direction:column;gap:14px;margin-top:32px;max-width:420px;position:relative;z-index:2}
 .benefit-card{display:flex;align-items:flex-start;gap:14px;padding:16px;background:rgba(15,29,50,0.6);border:1px solid var(--gray-700);border-left:2px solid var(--blue-500);border-radius:6px;backdrop-filter:blur(8px)}
@@ -1404,25 +1417,37 @@ const RegisterPage = {
     const showMismatch = computed(()=> form.confirm.length>0 && form.password!==form.confirm);
     const isValid = computed(()=> form.nombre && form.apellido && form.usuario && form.password.length>=8 && form.password===form.confirm && form.terms);
     const loading = ref(false);
+    const pendingApproval = ref(null);
     const submit = async () => {
       if(!isValid.value) return;
       loading.value = true;
       try {
-        const user = await auth.register({
-          usuario: form.usuario,
-          password: form.password,
-          nombre: form.nombre + ' ' + form.apellido,
-          rol: form.rol,
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            usuario: form.usuario,
+            password: form.password,
+            nombre: form.nombre + ' ' + form.apellido,
+            rol: form.rol,
+          }),
         });
+        const data = await res.json();
         loading.value = false;
-        toast.success('Cuenta creada · ' + (user.rol==='admin' ? 'Personal Administrativo' : 'Personal Técnico'));
-        router.push('/dashboard');
+        if (res.ok) {
+          toast.success('Solicitud enviada · Esperá la aprobación del administrador');
+          // Mostrar pantalla de "esperando aprobación" en vez de loguear
+          pendingApproval.value = { usuario: form.usuario, nombre: form.nombre + ' ' + form.apellido, rol: form.rol };
+        } else {
+          toast.error(data.error || 'Error al registrar');
+        }
       } catch(e) {
         loading.value = false;
-        toast.error(e.message || 'Error al registrar');
+        toast.error('Error de conexión');
       }
     };
-    return { form, showPass, showConfirm, showLenHint, showMismatch, isValid, loading, submit };
+    const goToLogin = () => { router.push('/login'); };
+    return { form, showPass, showConfirm, showLenHint, showMismatch, isValid, loading, submit, pendingApproval, goToLogin };
   },
   template:`
   <div class="auth">
@@ -1454,6 +1479,26 @@ const RegisterPage = {
     <div class="auth-right">
       <router-link to="/" class="auth-back"><span v-html="$icon('back')"></span>Volver al inicio</router-link>
       <div class="auth-form-wrap">
+        <!-- Pantalla de espera de aprobación -->
+        <div v-if="pendingApproval" class="pending-approval">
+          <div class="pending-icon" v-html="$icon('clock')"></div>
+          <h1>Solicitud enviada</h1>
+          <p class="auth-sub">Tu solicitud de acceso fue registrada correctamente.</p>
+          <div class="pending-box">
+            <div class="pending-row"><span class="pending-label">Usuario:</span> <strong>{{pendingApproval.usuario}}</strong></div>
+            <div class="pending-row"><span class="pending-label">Nombre:</span> {{pendingApproval.nombre}}</div>
+            <div class="pending-row"><span class="pending-label">Rol solicitado:</span> {{pendingApproval.rol === 'admin' ? 'Administrativo' : 'Técnico'}}</div>
+            <div class="pending-row"><span class="pending-label">Estado:</span> <span class="badge repair" style="margin-left:4px"><span class="bdot"></span>PENDIENTE DE APROBACIÓN</span></div>
+          </div>
+          <div class="pending-notice">
+            <span v-html="$icon('info')"></span>
+            <div>Un <strong>administrador del sistema</strong> debe aprobar tu solicitud antes de que puedas ingresar. Te avisaremos cuando esté lista.</div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" @click="goToLogin" style="margin-top:24px">Volver al inicio de sesión</button>
+        </div>
+
+        <!-- Formulario normal de registro -->
+        <template v-else>
         <div class="form-section-label">SOLICITUD DE ACCESO</div>
         <h1>Crear cuenta</h1>
         <p class="auth-sub">Completá tus datos institucionales para solicitar acceso.</p>
@@ -1523,6 +1568,7 @@ const RegisterPage = {
           </div>
         </form>
         <div class="auth-footer">¿Ya tenés cuenta? <router-link to="/login" class="form-link">Iniciar sesión</router-link></div>
+        </template>
       </div>
     </div>
   </div>`
@@ -2604,53 +2650,106 @@ const ReportesView = {
 const UsuariosView = {
   setup(){
     const loading = ref(true);
-    onMounted(()=>{ setTimeout(()=> loading.value=false, 400); });
-    const rolBadge = (r) => ({admin:'blue',tecnico:'active',consulta:'gray'}[r]||'gray');
-    const rolLabel = (r) => ({admin:'Administrador',tecnico:'Técnico',consulta:'Consulta'}[r]||r);
-    const nuevo = () => { toast.info('Modal de creación (demo)'); };
-    return { DB, loading, rolBadge, rolLabel, nuevo };
+    const users = ref([]);
+    const tab = ref('pendientes');
+    const loadUsers = async () => {
+      try {
+        const data = await apiFetch('/api/usuarios');
+        users.value = data.users;
+      } catch(e) { toast.error('Error al cargar usuarios'); }
+      loading.value = false;
+    };
+    onMounted(()=>{ loadUsers(); });
+    const counts = computed(() => ({
+      pendientes: users.value.filter(u => u.estado === 'pendiente').length,
+      activos: users.value.filter(u => u.estado === 'activo').length,
+      todos: users.value.length,
+    }));
+    const filtered = computed(() => {
+      if (tab.value === 'todos') return users.value;
+      if (tab.value === 'activos') return users.value.filter(u => u.estado === 'activo');
+      return users.value.filter(u => u.estado === 'pendiente');
+    });
+    const rolBadge = (r) => ({admin:'blue',tecnico:'active'}[r]||'gray');
+    const rolLabel = (r) => ({admin:'Administrativo',tecnico:'Técnico'}[r]||r);
+    const estadoBadge = (e) => ({activo:'active',pendiente:'repair',inactivo:'gray'}[e]||'gray');
+    const estadoLabel = (e) => ({activo:'Activo',pendiente:'Pendiente',inactivo:'Inactivo'}[e]||e);
+    const aprobar = async (id) => {
+      try {
+        await apiFetch('/api/usuarios/' + id, { method:'PATCH', body: JSON.stringify({ accion:'aprobar' }) });
+        toast.success('Solicitud aprobada · Usuario activado');
+        loadUsers();
+      } catch(e) { toast.error(e.message); }
+    };
+    const rechazar = async (id) => {
+      try {
+        await apiFetch('/api/usuarios/' + id, { method:'PATCH', body: JSON.stringify({ accion:'rechazar' }) });
+        toast.info('Solicitud rechazada');
+        loadUsers();
+      } catch(e) { toast.error(e.message); }
+    };
+    const desactivar = async (id) => {
+      try {
+        await apiFetch('/api/usuarios/' + id, { method:'PATCH', body: JSON.stringify({ accion:'desactivar' }) });
+        toast.info('Usuario desactivado');
+        loadUsers();
+      } catch(e) { toast.error(e.message); }
+    };
+    const formatDate = (d) => new Date(d).toLocaleString('es-AR', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+    return { loading, users, tab, counts, filtered, rolBadge, rolLabel, estadoBadge, estadoLabel, aprobar, rechazar, desactivar, formatDate };
   },
   template:`
   <div>
     <div class="page-head">
       <div>
-        <div class="page-title">Usuarios</div>
-        <div class="page-subtitle">Gestión de usuarios y permisos del sistema</div>
+        <div class="page-title">Usuarios y Solicitudes</div>
+        <div class="page-subtitle">Gestión de accesos y aprobación de solicitudes pendientes</div>
       </div>
-      <div class="page-actions">
-        <button class="btn btn-primary" @click="nuevo"><span class="ic" v-html="$icon('plus')"></span>Nuevo usuario</button>
-      </div>
+    </div>
+
+    <div class="tabs">
+      <div :class="['tab',{active:tab==='pendientes'}]" @click="tab='pendientes'">Pendientes ({{counts.pendientes}})</div>
+      <div :class="['tab',{active:tab==='activos'}]" @click="tab='activos'">Activos ({{counts.activos}})</div>
+      <div :class="['tab',{active:tab==='todos'}]" @click="tab='todos'">Todos ({{counts.todos}})</div>
     </div>
 
     <template v-if="loading">
       <div class="panel" style="padding:16px">
-        <div class="skeleton sk-row" v-for="i in 5" :key="i"></div>
+        <div class="skeleton sk-row" v-for="i in 4" :key="i"></div>
       </div>
     </template>
 
     <template v-else>
-      <div class="table-wrap">
+      <div v-if="!filtered.length" class="panel">
+        <div class="empty-state">
+          <span v-html="$icon('users')"></span>
+          <div class="et">No hay usuarios en esta categoría</div>
+          <div class="es">Las solicitudes de acceso pendientes aparecerán aquí</div>
+        </div>
+      </div>
+      <div v-else class="table-wrap">
         <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Último acceso</th><th style="text-align:right">Acciones</th></tr>
+              <tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Estado</th><th>Solicitud</th><th style="text-align:right">Acciones</th></tr>
             </thead>
             <tbody>
-              <tr v-for="u in DB.usuarios" :key="u.id">
+              <tr v-for="u in filtered" :key="u.id">
+                <td><span class="sn-tag">{{u.usuario}}</span></td>
                 <td>
                   <div style="display:flex;align-items:center;gap:10px">
                     <div class="user-avatar" style="width:30px;height:30px;font-size:13px">{{u.nombre.charAt(0)}}</div>
                     <strong style="color:var(--gray-100)">{{u.nombre}}</strong>
                   </div>
                 </td>
-                <td style="font-family:var(--font-mono);font-size:12.5px">{{u.email}}</td>
                 <td><span :class="['badge', rolBadge(u.rol)]"><span class="bdot"></span>{{rolLabel(u.rol)}}</span></td>
-                <td><span :class="['badge', u.estado==='activo'?'active':'gray']"><span class="bdot"></span>{{u.estado==='activo'?'Activo':'Inactivo'}}</span></td>
-                <td style="font-family:var(--font-mono);font-size:12px;color:var(--gray-400)">{{u.ultimoAcceso}}</td>
+                <td><span :class="['badge', estadoBadge(u.estado)]"><span class="bdot"></span>{{estadoLabel(u.estado)}}</span></td>
+                <td style="font-family:var(--font-mono);font-size:12px;color:var(--gray-400)">{{formatDate(u.createdAt)}}</td>
                 <td style="text-align:right">
                   <div class="row-actions" style="justify-content:flex-end">
-                    <div class="ra" title="Editar" v-html="$icon('edit')"></div>
-                    <div class="ra danger" title="Eliminar" v-html="$icon('trash')"></div>
+                    <button v-if="u.estado==='pendiente'" class="btn btn-primary btn-sm" @click="aprobar(u.id)"><span v-html="$icon('check')"></span>Aprobar</button>
+                    <button v-if="u.estado==='pendiente'" class="btn btn-danger btn-sm" @click="rechazar(u.id)"><span v-html="$icon('x')"></span>Rechazar</button>
+                    <button v-if="u.estado==='activo'" class="btn btn-outline btn-sm" @click="desactivar(u.id)">Desactivar</button>
                   </div>
                 </td>
               </tr>

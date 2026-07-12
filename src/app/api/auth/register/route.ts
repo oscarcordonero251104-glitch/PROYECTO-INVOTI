@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { hashPassword, generateToken } from '@/lib/auth'
+import { hashPassword } from '@/lib/auth'
 
 export async function POST(request: Request) {
   try {
@@ -39,26 +39,16 @@ export async function POST(request: Request) {
         password: hashedPassword,
         nombre,
         rol: rol || 'tecnico',
-        estado: 'activo',
+        estado: 'pendiente', // Pendiente de aprobación del administrador
       },
-    })
-
-    const token = generateToken({
-      id: user.id,
-      usuario: user.usuario,
-      nombre: user.nombre,
-      rol: user.rol,
-      estado: user.estado,
     })
 
     return NextResponse.json({
-      token,
-      user: {
-        id: user.id,
-        usuario: user.usuario,
-        nombre: user.nombre,
-        rol: user.rol,
-      },
+      success: true,
+      message: 'Solicitud de acceso enviada. Un administrador revisará tu solicitud.',
+      usuario: user.usuario,
+      nombre: user.nombre,
+      estado: user.estado,
     })
   } catch (error) {
     console.error('Register error:', error)
