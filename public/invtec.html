@@ -939,35 +939,47 @@ const syncState = reactive({
 });
 
 async function initDB() {
-  const count = await dexie.equipos.count();
-  if (count === 0) {
-    await dexie.equipos.bulkAdd(SEED_DATA.equipos.map(e => ({...e})));
+  try {
+    const data = await apiFetch('/api/equipos');
+    DB.equipos = data.equipos.map(transformEquipo);
+    DB.ready = true;
+  } catch(e) {
+    DB.ready = true;
   }
-  const all = await dexie.equipos.toArray();
-  DB.equipos = all;
-  const pending = await dexie.syncQueue.toArray();
-  syncState.pending = pending.length;
-  syncState.lastSync = (await dexie.meta.get('lastSync'))?.value || null;
-  DB.ready = true;
+}
+
+function transformEquipo(eq) {
+  return {
+    ...eq,
+    ubicacion: {
+      edificio: eq.ubicacionEdificio || '',
+      piso: eq.ubicacionPiso || '',
+      sala: eq.ubicacionSala || '',
+    },
+    especificaciones: eq.especificaciones ? (typeof eq.especificaciones === 'string' ? JSON.parse(eq.especificaciones) : eq.especificaciones) : {},
+  };
 }
 
 async function addEquipo(data) {
-  const id = await dexie.equipos.add({...data});
-  DB.equipos.push({...data, id});
-  await enqueueSync({op:'create', equipoId:id, data:{...data, id}});
-  return id;
+  const res = await apiFetch('/api/equipos', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+  DB.equipos.unshift(transformEquipo(res.equipo));
+  return res.equipo.id;
 }
 async function updateEquipo(id, data) {
-  await dexie.equipos.update(id, data);
+  const res = await apiFetch('/api/equipos/' + id, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
   const idx = DB.equipos.findIndex(e => e.id === id);
-  if (idx > -1) Object.assign(DB.equipos[idx], data);
-  await enqueueSync({op:'update', equipoId:id, data});
+  if (idx > -1) DB.equipos[idx] = transformEquipo(res.equipo);
 }
 async function deleteEquipo(id) {
-  await dexie.equipos.delete(id);
+  await apiFetch('/api/equipos/' + id, { method: 'DELETE' });
   const idx = DB.equipos.findIndex(e => e.id === id);
   if (idx > -1) DB.equipos.splice(idx, 1);
-  await enqueueSync({op:'delete', equipoId:id});
 }
 
 async function enqueueSync(op) {
@@ -1001,25 +1013,57 @@ window.addEventListener('online', () => setOnline(true));
 window.addEventListener('offline', () => setOnline(false));
 
 /* ============================================================
-   AUTH STORE (provide/inject)
+   API HELPER
+   ============================================================ */
+async function apiFetch(url, options = {}) {
+  const token = localStorage.getItem('inv-oti-token');
+  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(url, { ...options, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    // Si es 401 en una ruta protegida (no login/register), limpiar sesión
+    if (res.status === 401 && !url.includes('/auth/')) {
+      localStorage.removeItem('inv-oti-token');
+      localStorage.removeItem('invtec_user');
+      if (location.hash !== '#/login') location.hash = '#/login';
+    }
+    throw new Error(data.error || 'Error en la petición');
+  }
+  return data;
+}
+
+/* ============================================================
+   AUTH STORE (provide/inject) — Backend real con JWT
    ============================================================ */
 const AUTH_KEY = Symbol('auth');
-const DEMO_USERS = [
-  { usuario:'ADMIN', password:'admin123', nombre:'Administrador del Sistema', rol:'admin' },
-  { usuario:'TECNICO', password:'tecnico123', nombre:'Técnico de Campo', rol:'tecnico' },
-];
 const auth = reactive({
   user: (() => { try { return JSON.parse(localStorage.getItem('invtec_user') || 'null'); } catch(e){ return null; } })(),
-  login(usuario, password, rol) {
-    const demo = DEMO_USERS.find(u => u.usuario === usuario && u.password === password);
-    const selectedRol = (demo && (!rol || rol !== demo.rol)) ? demo.rol : (rol || 'admin');
-    const user = demo ? { id:0, nombre:demo.nombre, usuario:demo.usuario, rol:demo.rol }
-                      : { id:0, nombre:'Invitado Demo', usuario, rol:selectedRol };
-    this.user = user;
-    localStorage.setItem('invtec_user', JSON.stringify(user));
-    return user;
+  async login(usuario, password) {
+    const data = await apiFetch('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ usuario, password }),
+    });
+    this.user = data.user;
+    localStorage.setItem('invtec_user', JSON.stringify(data.user));
+    localStorage.setItem('inv-oti-token', data.token);
+    return data.user;
   },
-  logout() { this.user = null; localStorage.removeItem('invtec_user'); }
+  async register(userData) {
+    const data = await apiFetch('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(userData),
+    });
+    this.user = data.user;
+    localStorage.setItem('invtec_user', JSON.stringify(data.user));
+    localStorage.setItem('inv-oti-token', data.token);
+    return data.user;
+  },
+  logout() {
+    this.user = null;
+    localStorage.removeItem('invtec_user');
+    localStorage.removeItem('inv-oti-token');
+  }
 });
 
 /* ============================================================
@@ -1244,18 +1288,21 @@ const LoginPage = {
     const btnLabel = computed(()=> 'Ingresar como ' + (form.rol==='admin' ? 'Administrativo' : 'Técnico'));
     const selectRol = (r) => { form.rol = r; };
     const fillDemo = (u) => { form.usuario = u; };
-    const submit = () => {
+    const submit = async () => {
       if(!form.usuario || !form.password){
         toast.error('Completá usuario y contraseña');
         return;
       }
       loading.value = true;
-      setTimeout(()=>{
-        auth.login(form.usuario, form.password, form.rol);
+      try {
+        const user = await auth.login(form.usuario, form.password);
         loading.value = false;
-        toast.success('Acceso concedido · ' + (form.rol==='admin' ? 'Personal Administrativo' : 'Personal Técnico'));
+        toast.success('Acceso concedido · ' + (user.rol==='admin' ? 'Personal Administrativo' : 'Personal Técnico'));
         router.push('/dashboard');
-      },900);
+      } catch(e) {
+        loading.value = false;
+        toast.error(e.message || 'Error al iniciar sesión');
+      }
     };
     return { form, loading, showPass, btnLabel, selectRol, fillDemo, submit };
   },
@@ -1364,15 +1411,23 @@ const RegisterPage = {
     const showMismatch = computed(()=> form.confirm.length>0 && form.password!==form.confirm);
     const isValid = computed(()=> form.nombre && form.apellido && form.usuario && form.password.length>=8 && form.password===form.confirm && form.terms);
     const loading = ref(false);
-    const submit = () => {
+    const submit = async () => {
       if(!isValid.value) return;
       loading.value = true;
-      setTimeout(()=>{
-        auth.login(form.usuario, form.password, form.rol);
+      try {
+        const user = await auth.register({
+          usuario: form.usuario,
+          password: form.password,
+          nombre: form.nombre + ' ' + form.apellido,
+          rol: form.rol,
+        });
         loading.value = false;
-        toast.success('Solicitud de acceso enviada · ' + (form.rol==='admin' ? 'Personal Administrativo' : 'Personal Técnico'));
+        toast.success('Cuenta creada · ' + (user.rol==='admin' ? 'Personal Administrativo' : 'Personal Técnico'));
         router.push('/dashboard');
-      },900);
+      } catch(e) {
+        loading.value = false;
+        toast.error(e.message || 'Error al registrar');
+      }
     };
     return { form, showPass, showConfirm, showLenHint, showMismatch, isValid, loading, submit };
   },
@@ -1614,6 +1669,8 @@ const AppLayout = {
       };
       window.addEventListener('keydown', onKey);
       onBeforeUnmount(()=>window.removeEventListener('keydown', onKey));
+      // Cargar equipos desde la API cuando el usuario está autenticado
+      initDB();
     });
     return { ui };
   },
@@ -2802,7 +2859,6 @@ const App = {
     const showSplash = ref(true);
     onMounted(()=>{
       setTimeout(()=>{ showSplash.value=false; }, 4000);
-      initDB();
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js').catch(()=>{});
       }
