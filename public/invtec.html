@@ -2651,7 +2651,7 @@ const UsuariosView = {
   setup(){
     const loading = ref(true);
     const users = ref([]);
-    const tab = ref('pendientes');
+    const tab = ref('todos');
     const loadUsers = async () => {
       try {
         const data = await apiFetch('/api/usuarios');
@@ -2724,7 +2724,7 @@ const UsuariosView = {
         <div class="empty-state">
           <span v-html="$icon('users')"></span>
           <div class="et">No hay usuarios en esta categoría</div>
-          <div class="es">Las solicitudes de acceso pendientes aparecerán aquí</div>
+          <div class="es">Cambiá de pestaña para ver Activos o Todos los usuarios</div>
         </div>
       </div>
       <div v-else class="table-wrap">
