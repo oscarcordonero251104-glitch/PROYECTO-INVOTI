@@ -2652,6 +2652,7 @@ const UsuariosView = {
     const loading = ref(true);
     const users = ref([]);
     const tab = ref('todos');
+    let refreshTimer = null;
     const loadUsers = async () => {
       try {
         const data = await apiFetch('/api/usuarios');
@@ -2659,7 +2660,14 @@ const UsuariosView = {
       } catch(e) { toast.error('Error al cargar usuarios'); }
       loading.value = false;
     };
-    onMounted(()=>{ loadUsers(); });
+    onMounted(()=>{
+      loadUsers();
+      // Auto-refresh cada 10 segundos para detectar nuevas solicitudes
+      refreshTimer = setInterval(loadUsers, 10000);
+    });
+    onBeforeUnmount(()=>{ if(refreshTimer) clearInterval(refreshTimer); });
+    const refresh = () => { loading.value = true; loadUsers(); toast.info('Lista actualizada'); };
+    const selectTab = (t) => { tab.value = t; loadUsers(); };
     const counts = computed(() => ({
       pendientes: users.value.filter(u => u.estado === 'pendiente').length,
       activos: users.value.filter(u => u.estado === 'activo').length,
@@ -2696,7 +2704,7 @@ const UsuariosView = {
       } catch(e) { toast.error(e.message); }
     };
     const formatDate = (d) => new Date(d).toLocaleString('es-AR', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
-    return { loading, users, tab, counts, filtered, rolBadge, rolLabel, estadoBadge, estadoLabel, aprobar, rechazar, desactivar, formatDate };
+    return { loading, users, tab, counts, filtered, rolBadge, rolLabel, estadoBadge, estadoLabel, aprobar, rechazar, desactivar, formatDate, refresh, selectTab };
   },
   template:`
   <div>
@@ -2705,12 +2713,15 @@ const UsuariosView = {
         <div class="page-title">Usuarios y Solicitudes</div>
         <div class="page-subtitle">Gestión de accesos y aprobación de solicitudes pendientes</div>
       </div>
+      <div class="page-actions">
+        <button class="btn btn-outline" @click="refresh"><span class="ic" v-html="$icon('refresh')"></span>Actualizar</button>
+      </div>
     </div>
 
     <div class="tabs">
-      <div :class="['tab',{active:tab==='pendientes'}]" @click="tab='pendientes'">Pendientes ({{counts.pendientes}})</div>
-      <div :class="['tab',{active:tab==='activos'}]" @click="tab='activos'">Activos ({{counts.activos}})</div>
-      <div :class="['tab',{active:tab==='todos'}]" @click="tab='todos'">Todos ({{counts.todos}})</div>
+      <div :class="['tab',{active:tab==='pendientes'}]" @click="selectTab('pendientes')">Pendientes ({{counts.pendientes}})</div>
+      <div :class="['tab',{active:tab==='activos'}]" @click="selectTab('activos')">Activos ({{counts.activos}})</div>
+      <div :class="['tab',{active:tab==='todos'}]" @click="selectTab('todos')">Todos ({{counts.todos}})</div>
     </div>
 
     <template v-if="loading">
