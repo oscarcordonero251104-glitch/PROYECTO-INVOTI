@@ -2652,7 +2652,6 @@ const UsuariosView = {
     const loading = ref(true);
     const users = ref([]);
     const tab = ref('todos');
-    let refreshTimer = null;
     const loadUsers = async () => {
       try {
         const data = await apiFetch('/api/usuarios');
@@ -2660,14 +2659,14 @@ const UsuariosView = {
       } catch(e) { toast.error('Error al cargar usuarios'); }
       loading.value = false;
     };
-    onMounted(()=>{
-      loadUsers();
-      // Auto-refresh cada 10 segundos para detectar nuevas solicitudes
-      refreshTimer = setInterval(loadUsers, 10000);
-    });
-    onBeforeUnmount(()=>{ if(refreshTimer) clearInterval(refreshTimer); });
-    const refresh = () => { loading.value = true; loadUsers(); toast.info('Lista actualizada'); };
-    const selectTab = (t) => { tab.value = t; loadUsers(); };
+    onMounted(()=>{ loadUsers(); });
+    // Botón manual: el admin hace clic y se actualiza la lista al instante
+    const refresh = async () => {
+      loading.value = true;
+      await loadUsers();
+      toast.success('Lista actualizada');
+    };
+    const selectTab = (t) => { tab.value = t; };
     const counts = computed(() => ({
       pendientes: users.value.filter(u => u.estado === 'pendiente').length,
       activos: users.value.filter(u => u.estado === 'activo').length,
@@ -2682,25 +2681,27 @@ const UsuariosView = {
     const rolLabel = (r) => ({admin:'Administrativo',tecnico:'Técnico'}[r]||r);
     const estadoBadge = (e) => ({activo:'active',pendiente:'repair',inactivo:'gray'}[e]||'gray');
     const estadoLabel = (e) => ({activo:'Activo',pendiente:'Pendiente',inactivo:'Inactivo'}[e]||e);
+    // Aprobar: cambia a activo → desaparece de pendientes, aparece en activos
     const aprobar = async (id) => {
       try {
         await apiFetch('/api/usuarios/' + id, { method:'PATCH', body: JSON.stringify({ accion:'aprobar' }) });
         toast.success('Solicitud aprobada · Usuario activado');
-        loadUsers();
+        await loadUsers();
       } catch(e) { toast.error(e.message); }
     };
+    // Rechazar: elimina el usuario → desaparece de pendientes
     const rechazar = async (id) => {
       try {
         await apiFetch('/api/usuarios/' + id, { method:'PATCH', body: JSON.stringify({ accion:'rechazar' }) });
-        toast.info('Solicitud rechazada');
-        loadUsers();
+        toast.info('Solicitud rechazada · Usuario eliminado');
+        await loadUsers();
       } catch(e) { toast.error(e.message); }
     };
     const desactivar = async (id) => {
       try {
         await apiFetch('/api/usuarios/' + id, { method:'PATCH', body: JSON.stringify({ accion:'desactivar' }) });
         toast.info('Usuario desactivado');
-        loadUsers();
+        await loadUsers();
       } catch(e) { toast.error(e.message); }
     };
     const formatDate = (d) => new Date(d).toLocaleString('es-AR', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
@@ -2714,7 +2715,7 @@ const UsuariosView = {
         <div class="page-subtitle">Gestión de accesos y aprobación de solicitudes pendientes</div>
       </div>
       <div class="page-actions">
-        <button class="btn btn-outline" @click="refresh"><span class="ic" v-html="$icon('refresh')"></span>Actualizar</button>
+        <button class="btn btn-primary" @click="refresh"><span class="ic" v-html="$icon('refresh')"></span>Actualizar lista</button>
       </div>
     </div>
 
