@@ -2667,15 +2667,20 @@ const UsuariosView = {
       toast.success('Lista actualizada');
     };
     const selectTab = (t) => { tab.value = t; };
-    const counts = computed(() => ({
-      pendientes: users.value.filter(u => u.estado === 'pendiente').length,
-      activos: users.value.filter(u => u.estado === 'activo').length,
-      todos: users.value.length,
-    }));
+    const counts = computed(() => {
+      const pendientes = users.value.filter(u => u.estado === 'pendiente').length;
+      const activos = users.value.filter(u => u.estado === 'activo').length;
+      return {
+        pendientes,
+        activos,
+        todos: pendientes + activos,
+      };
+    });
     const filtered = computed(() => {
-      if (tab.value === 'todos') return users.value;
       if (tab.value === 'activos') return users.value.filter(u => u.estado === 'activo');
-      return users.value.filter(u => u.estado === 'pendiente');
+      if (tab.value === 'pendientes') return users.value.filter(u => u.estado === 'pendiente');
+      // "todos" muestra solo pendientes y activos (coincide con el conteo)
+      return users.value.filter(u => u.estado === 'activo' || u.estado === 'pendiente');
     });
     const rolBadge = (r) => ({admin:'blue',tecnico:'active'}[r]||'gray');
     const rolLabel = (r) => ({admin:'Administrativo',tecnico:'Técnico'}[r]||r);
