@@ -2964,7 +2964,8 @@ const App = {
     onMounted(()=>{
       setTimeout(()=>{ showSplash.value=false; }, 4000);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js').catch(()=>{});
+        // Service Worker desactivado para evitar problemas de cache durante desarrollo
+        // navigator.serviceWorker.register('/sw.js').catch(()=>{});
       }
     });
     const scrollToId = (id) => { const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); };
