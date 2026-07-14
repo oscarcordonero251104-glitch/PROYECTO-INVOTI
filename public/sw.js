@@ -1,5 +1,5 @@
 /* INV-OTI Service Worker — offline-first PWA */
-const CACHE = 'inv-oti-v6';
+const CACHE = 'inv-oti-v7-forzar-update';
 const ASSETS = [
   '/invtec.html',
   '/manifest.json',
